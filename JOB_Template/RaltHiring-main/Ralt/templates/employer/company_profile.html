@@ -1,0 +1,34 @@
+{% extends "base_employer.html" %}
+{% block title %}Company Profile Management — CareerBridge{% endblock %}
+{% block body_page %}employer-company-profile{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Company Profile</h4><p class="text-muted-cb mb-0 small">A complete company profile attracts 2x more qualified applicants.</p></div><a href="{% url 'careerbridge:company_profile' %}" class="btn btn-cb-outline btn-cb-sm" target="_blank"><i class="bi bi-eye me-1"></i>Preview Public Profile</a></div>
+  <form data-form="company-manage"><div class="row g-3">
+    <div class="col-lg-8">
+      <div class="dash-card mb-3"><div class="head"><h5>Company Information</h5></div><div class="body"><div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Company Name <span class="req">*</span></label><input class="form-control form-control-cb" name="name" value="Infosys Limited" required=""></div>
+        <div class="col-md-6"><label class="form-label">Industry</label><select class="form-select form-select-cb" name="industry"><option selected="">IT &amp; Software</option><option>E-Commerce &amp; Cloud</option><option>Consulting &amp; IT</option><option>Consulting</option><option>E-Commerce</option><option>Food Tech</option><option>Banking &amp; Finance</option><option>FinTech</option><option>Healthcare</option><option>Telecom</option><option>Education</option></select></div>
+        <div class="col-md-6"><label class="form-label">Company Size</label><select class="form-select form-select-cb" name="size"><option>1–50 employees</option><option>50–200 employees</option><option>200–1,000 employees</option><option>1,000–5,000 employees</option><option selected="">10,000+ employees</option></select></div>
+        <div class="col-md-6"><label class="form-label">Headquarters</label><input class="form-control form-control-cb" name="hq" value="Bengaluru, India"></div>
+        <div class="col-md-6"><label class="form-label">Founded</label><input class="form-control form-control-cb" name="founded" value="1981"></div>
+        <div class="col-md-6"><label class="form-label">Website</label><input class="form-control form-control-cb" name="website" value="career.infosys.com"></div>
+        <div class="col-12"><label class="form-label">Tagline</label><input class="form-control form-control-cb" name="tagline" value="Navigate your next with digital innovation."></div>
+        <div class="col-12"><label class="form-label">About Company</label><textarea class="form-control form-control-cb" rows="4" name="about">Infosys is a global leader in next-generation digital services and consulting, helping clients in 50+ countries navigate their digital transformation with cloud, AI and automation.</textarea></div>
+      </div></div></div>
+      <div class="dash-card"><div class="head"><h5>Culture &amp; Benefits</h5></div><div class="body">
+        <label class="form-label">Work Culture (one per line)</label><textarea class="form-control form-control-cb mb-3" rows="3" name="culture">Infosys Springboard learning
+Zero-distance leadership
+Inclusive workplace</textarea>
+        <label class="form-label">Benefits &amp; Perks (one per line)</label><textarea class="form-control form-control-cb" rows="4" name="benefits">Medical &amp; life insurance
+Performance bonuses
+Global assignments
+Continuous learning</textarea>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="dash-card mb-3"><div class="head"><h5>Company Logo</h5></div><div class="body text-center"><div class="co-logo-box mx-auto mb-3" style="width:96px;height:96px"><span class="lg-text" style="font-size:20px;color:#007cc3;font-weight:500;letter-spacing:-.5px">Infosys<sup style="font-size:.35em">®</sup></span></div><input type="file" class="form-control form-control-cb" accept="image/*"><div class="small text-muted-cb mt-2">PNG or JPG, min 200×200 px</div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Profile Completeness</h5></div><div class="body"><div class="d-flex justify-content-between small mb-1"><span>Completed</span><b>88%</b></div><div class="progress-cb mb-3"><span style="width:88%"></span></div><div class="small text-muted-cb"><i class="bi bi-info-circle me-1"></i>Add office photos to reach 100%.</div></div></div>
+      <div class="dash-card p-3"><button class="btn btn-cb w-100 py-2"><i class="bi bi-check2-circle me-1"></i>Save Company Profile</button></div>
+    </div>
+  </div></form>
+{% endblock %}

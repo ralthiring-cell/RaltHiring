@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CareerBridge — a modern job portal template. Connect, apply and grow your career.">
+<title>Browse Jobs — CareerBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="jobs">
+<div id="publicShell">
+<header class="cb-header sticky-top">
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+<a class="cb-logo" href="index.html"><svg width="44" height="40" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"/><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#1a6bf0" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="23.5" r="8.2" fill="#fff"/><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><div><div class="brand-name">Career<span>Bridge</span></div><div class="brand-tag">Connect • Apply • Grow</div></div></a>
+<div class="d-flex align-items-center gap-2 order-lg-3">
+<div class="dropdown"><button class="notif-btn" data-bs-toggle="dropdown" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notif-badge">3</span></button><div class="dropdown-menu dropdown-menu-end notif-menu"><div class="notif-head"><strong class="text-navy">Notifications</strong><a class="small text-cb fw-600" href="candidate-notifications.html">View all</a></div><div style="max-height:340px;overflow:auto"><a class="notif-item unread" href="job-details.html"><span class="notif-ico" style="background:#e2f8ea;color:#17834a"><i class="bi bi-check2-circle"></i></span><span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Application shortlisted</span><span class="d-block text-muted-cb" style="font-size:13px">Your profile was shortlisted for Senior Software Engineer.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 hours ago</span></span></a><a class="notif-item unread" href="jobs.html"><span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span><span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">12 new jobs match your skills</span><span class="d-block text-muted-cb" style="font-size:13px">Fresh React and frontend roles posted today.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">5 hours ago</span></span></a><a class="notif-item" href="candidate-applications.html"><span class="notif-ico" style="background:#f2e9ff;color:#7c3aed"><i class="bi bi-calendar-event"></i></span><span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Interview scheduled</span><span class="d-block text-muted-cb" style="font-size:13px">Google · Tomorrow at 10:30 AM.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span></a></div></div></div>
+<div class="d-none d-lg-flex align-items-center gap-2"><a class="cb-login" href="login.html">Login</a><a class="cb-signup" href="register.html">Sign Up</a></div>
+<button class="navbar-toggler border-0 shadow-none ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+</div>
+<div class="collapse navbar-collapse order-lg-2" id="mainNav">
+<ul class="navbar-nav mx-lg-auto ms-lg-5 align-items-lg-center gap-lg-1">
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle active" role="button" data-bs-toggle="dropdown">Jobs</a><ul class="dropdown-menu cb-dropdown"><li><a class="dropdown-item" href="jobs.html"><i class="bi bi-briefcase"></i>Browse All Jobs</a></li><li><a class="dropdown-item" href="advanced-search.html"><i class="bi bi-sliders"></i>Advanced Search</a></li><li><a class="dropdown-item" href="jobs.html"><i class="bi bi-house-door"></i>Remote Jobs</a></li><li><a class="dropdown-item" href="jobs.html"><i class="bi bi-mortarboard"></i>Fresher Jobs</a></li><li><a class="dropdown-item" href="jobs.html"><i class="bi bi-journal-code"></i>Internships</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="companies.html"><i class="bi bi-buildings"></i>Browse Companies</a></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="companies.html">Companies</a></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Career Advice</a><ul class="dropdown-menu cb-dropdown"><li><a class="dropdown-item" href="faq.html"><i class="bi bi-question-circle"></i>Career FAQs</a></li><li><a class="dropdown-item" href="pricing.html"><i class="bi bi-tag"></i>Pricing &amp; Plans</a></li><li><a class="dropdown-item" href="about.html"><i class="bi bi-info-circle"></i>About CareerBridge</a></li><li><a class="dropdown-item" href="contact.html"><i class="bi bi-headset"></i>Contact Support</a></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+</ul>
+<div class="d-lg-none mt-3 pb-2 d-flex gap-2"><a class="cb-login flex-fill text-center" href="login.html">Login</a><a class="cb-signup flex-fill text-center" href="register.html">Sign Up</a></div>
+</div>
+</div></nav>
+</header>
+<main id="publicMain"><section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb-cb"><a href="index.html">Home</a> / <span>Jobs</span></div>
+      <h1>Browse Jobs</h1>
+      <p class="text-muted-cb mb-4">Explore 28 verified openings from top employers across India</p>
+      <form class="hero-search shadow-sm" data-form="hero-search" style="box-shadow:var(--cb-shadow)">
+        <div class="hs-field"><i class="bi bi-search"></i><input type="text" name="q" data-filter="q" value="" placeholder="Job title, skills or keyword..."></div>
+        <div class="hs-field"><i class="bi bi-geo-alt-fill"></i><input type="text" name="loc" data-filter="loc" value="" placeholder="Location..."></div>
+        <div class="hs-field dropdown" style="flex:0 1 210px">
+          <i class="bi bi-briefcase-fill"></i>
+          <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" id="heroExpLabel">Experience</button>
+          <ul class="dropdown-menu cb-dropdown w-100">
+            <li><a class="dropdown-item" data-action="hero-exp" data-val="">Any Experience</a></li>
+            <li><a class="dropdown-item" data-action="hero-exp" data-val="Fresher">Fresher</a></li><li><a class="dropdown-item" data-action="hero-exp" data-val="1–3 Years">1–3 Years</a></li><li><a class="dropdown-item" data-action="hero-exp" data-val="3–5 Years">3–5 Years</a></li><li><a class="dropdown-item" data-action="hero-exp" data-val="5+ Years">5+ Years</a></li>
+          </ul>
+        </div>
+        <button class="btn btn-cb hs-btn" type="submit"><i class="bi bi-search"></i> Search Jobs</button>
+      </form>
+      <div class="pop-searches">
+        <span class="lbl"><i class="bi bi-fire"></i>Popular:</span>
+        <a class="cb-chip" data-action="quick-chip" data-val="Remote">Remote</a><a class="cb-chip" data-action="quick-chip" data-val="Fresher">Fresher</a><a class="cb-chip" data-action="quick-chip" data-val="Data Scientist">Data Scientist</a><a class="cb-chip" data-action="quick-chip" data-val="React">React</a><a class="cb-chip" data-action="quick-chip" data-val="Bengaluru">Bengaluru</a><a class="cb-chip" data-action="quick-chip" data-val="Internship">Internship</a>
+      </div>
+    </div>
+  </section>
+  <section class="section-sm">
+    <div class="container">
+      <div class="d-lg-none mb-3">
+        <button class="btn btn-cb-outline w-100" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas"><i class="bi bi-sliders me-2"></i>Filters </button>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-3 d-none d-lg-block"><div class="sticky-lg-top" style="top:96px" id="jobsFilters"><div class="filter-card"><div class="filter-head"><span><i class="bi bi-funnel-fill me-2"></i>Advanced Filters</span><a data-action="clear-filters">Clear All</a></div><div class="filter-body"><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-type" aria-expanded="true"><span>Job Type</span><i class="bi bi-chevron-down"></i></button><div class="collapse show" id="jf-type"><div class="pt-2"><label class="cb-check"><input type="checkbox" data-filter="type" value="Full Time"><span>Full Time</span><em>8,520</em></label><label class="cb-check"><input type="checkbox" data-filter="type" value="Part Time"><span>Part Time</span><em>420</em></label><label class="cb-check"><input type="checkbox" data-filter="type" value="Contract"><span>Contract</span><em>310</em></label><label class="cb-check"><input type="checkbox" data-filter="type" value="Internship"><span>Internship</span><em>210</em></label></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-exp" aria-expanded="true"><span>Experience Level</span><i class="bi bi-chevron-down"></i></button><div class="collapse show" id="jf-exp"><div class="pt-2"><label class="cb-check"><input type="checkbox" data-filter="exp" value="Fresher"><span>Fresher</span><em>1,250</em></label><label class="cb-check"><input type="checkbox" data-filter="exp" value="1–3 Years"><span>1–3 Years</span><em>3,420</em></label><label class="cb-check"><input type="checkbox" data-filter="exp" value="3–5 Years"><span>3–5 Years</span><em>2,840</em></label><label class="cb-check"><input type="checkbox" data-filter="exp" value="5+ Years"><span>5+ Years</span><em>1,230</em></label></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-loc" aria-expanded="false"><span>Location</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="jf-loc"><div class="pt-2"><select class="form-select form-select-cb" data-filter="loc"><option value="">Select Location</option><option value="Ahmedabad">Ahmedabad</option><option value="Bengaluru">Bengaluru</option><option value="Chennai">Chennai</option><option value="Gurugram">Gurugram</option><option value="Hyderabad">Hyderabad</option><option value="Mumbai">Mumbai</option><option value="Noida">Noida</option><option value="Pune">Pune</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-sal" aria-expanded="false"><span>Salary Range</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="jf-sal"><div class="pt-2"><select class="form-select form-select-cb" data-filter="sal"><option value="">Select Range</option><option value="0-5">₹0 – 5 LPA</option><option value="5-10">₹5 – 10 LPA</option><option value="10-20">₹10 – 20 LPA</option><option value="20-30">₹20 – 30 LPA</option><option value="30+">₹30+ LPA</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-mode" aria-expanded="true"><span>Work Mode</span><i class="bi bi-chevron-down"></i></button><div class="collapse show" id="jf-mode"><div class="pt-2"><label class="cb-check"><input type="checkbox" data-filter="mode" value="Remote"><span>Remote</span></label><label class="cb-check"><input type="checkbox" data-filter="mode" value="Hybrid"><span>Hybrid</span></label><label class="cb-check"><input type="checkbox" data-filter="mode" value="On-site"><span>On-site</span></label></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-ind" aria-expanded="false"><span>Industry</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="jf-ind"><div class="pt-2"><select class="form-select form-select-cb" data-filter="industry"><option value="">All Industries</option><option value="Banking &amp; Finance">Banking &amp; Finance</option><option value="Consulting">Consulting</option><option value="Consulting &amp; IT">Consulting &amp; IT</option><option value="E-Commerce">E-Commerce</option><option value="E-Commerce &amp; Cloud">E-Commerce &amp; Cloud</option><option value="Education">Education</option><option value="FinTech">FinTech</option><option value="Food Tech">Food Tech</option><option value="Healthcare">Healthcare</option><option value="IT &amp; Software">IT &amp; Software</option><option value="Telecom">Telecom</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-dept" aria-expanded="false"><span>Department</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="jf-dept"><div class="pt-2"><select class="form-select form-select-cb" data-filter="dept"><option value="">All Departments</option><option value="Analytics">Analytics</option><option value="Cloud">Cloud</option><option value="Consulting">Consulting</option><option value="Content">Content</option><option value="Data Science">Data Science</option><option value="Design">Design</option><option value="Engineering">Engineering</option><option value="Finance">Finance</option><option value="Human Resources">Human Resources</option><option value="Marketing">Marketing</option><option value="Product">Product</option><option value="Quality">Quality</option><option value="Sales">Sales</option><option value="Security">Security</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-edu" aria-expanded="false"><span>Education</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="jf-edu"><div class="pt-2"><select class="form-select form-select-cb" data-filter="edu"><option value="">Any Education</option><option value="Bachelor's Degree">Bachelor's Degree</option><option value="Master's Degree">Master's Degree</option><option value="Diploma">Diploma</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-comp" aria-expanded="false"><span>Company</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="jf-comp"><div class="pt-2"><select class="form-select form-select-cb" data-filter="company"><option value="">All Companies</option><option value="google">Google</option><option value="microsoft">Microsoft</option><option value="tcs">TCS</option><option value="amazon">Amazon</option><option value="infosys">Infosys Limited</option><option value="accenture">Accenture</option><option value="deloitte">Deloitte India</option><option value="wipro">Wipro</option><option value="cognizant">Cognizant</option><option value="hcl">HCLTech</option><option value="capgemini">Capgemini</option><option value="flipkart">Flipkart</option><option value="swiggy">Swiggy</option><option value="zomato">Zomato</option><option value="hdfc">HDFC Bank</option><option value="adobe">Adobe</option><option value="ibm">IBM</option><option value="oracle">Oracle</option><option value="salesforce">Salesforce</option><option value="zoho">Zoho</option><option value="paytm">Paytm</option><option value="apollo">Apollo Hospitals</option><option value="icici">ICICI Bank</option><option value="tata">Tata Communications</option><option value="byjus">BYJU'S</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#jf-date" aria-expanded="false"><span>Date Posted</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="jf-date"><div class="pt-2"><select class="form-select form-select-cb" data-filter="date"><option value="">Any Time</option><option value="1">Last 24 hours</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div></div></div><button class="btn btn-cb w-100 mt-3" data-action="apply-filters"><i class="bi bi-search me-1"></i>Apply Filters</button></div></div></div></div>
+        <div class="col-lg-9"><div id="jobResults"><div class="results-bar">
+      <div class="fw-600 text-navy">Showing 1 – 8 of <span class="text-cb">28</span> jobs</div>
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <span class="text-muted-cb small">Sort by:</span>
+        <select class="form-select form-select-cb" style="width:auto" data-filter="sort">
+          <option value="relevance" selected="">Most Relevant</option>
+          <option value="date">Newest First</option>
+          <option value="salary">Highest Salary</option>
+          <option value="applicants">Most Popular</option>
+        </select>
+        <div class="d-none d-md-flex"><button class="view-btn active" data-action="view" data-view="list"><i class="bi bi-list"></i></button><button class="view-btn " data-action="view" data-view="grid"><i class="bi bi-grid"></i></button></div>
+      </div>
+    </div>
+    
+    <div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="job-details.html" class="job-logo flex-shrink-0"><svg width="40" height="40" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.5 2.6 30 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.8 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.9-2.2 5.4-4.7 7.1l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.6-.8-3.3-.8-5s.3-3.4.8-5l-7.9-6.1C1 16.3 0 20 0 23.7s1 7.4 2.6 11.1l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.3-5.7c-2.2 1.5-5.1 2.4-8.7 2.4-6.2 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="job-details.html">Senior Software Engineer</a></h3>
+            <div class="job-company">Google <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn saved" data-action="toggle-save" data-id="4" title="Remove from saved"><i class="bi bi-bookmark-check-fill"></i></button>
+            <div class="text-end d-none d-md-block">
+              <a href="candidate-applications.html" class="btn btn-cb-soft btn-cb-sm"><i class="bi bi-check2-circle me-1"></i>Applied</a>
+              <div class="posted">Posted 5 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Bengaluru</span>
+          <span><i class="bi bi-briefcase-fill"></i>3–6 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹25 – 40 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Design and build large-scale distributed systems that power products used by billions of users worldwide.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">Java</span><span class="skill-chip">Distributed Systems</span><span class="skill-chip more">+2</span><span class="tag-chip tag-top"><i class="bi bi-star-fill"></i>Top Hiring</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 5 hours ago</span>
+          <a href="candidate-applications.html" class="btn btn-cb-soft btn-cb-sm">Applied</a>
+        </div>
+      </div>
+    </div>
+  </div><div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="job-details.html" class="job-logo flex-shrink-0"><svg width="36" height="36" viewBox="0 0 23 23"><rect width="10.5" height="10.5" fill="#f25022"></rect><rect x="12" width="10.5" height="10.5" fill="#7fba00"></rect><rect y="12" width="10.5" height="10.5" fill="#00a4ef"></rect><rect x="12" y="12" width="10.5" height="10.5" fill="#ffb900"></rect></svg></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="job-details.html">Product Manager</a></h3>
+            <div class="job-company">Microsoft <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn " data-action="toggle-save" data-id="5" title="Save job"><i class="bi bi-bookmark"></i></button>
+            <div class="text-end d-none d-md-block">
+              <button class="btn btn-cb btn-cb-sm px-4" data-action="apply" data-id="5" data-title="Product Manager">Apply Now</button>
+              <div class="posted">Posted 6 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Hyderabad</span>
+          <span><i class="bi bi-briefcase-fill"></i>4–8 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹30 – 50 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Own the product vision and roadmap for cloud developer tools, working closely with engineering, design and customers.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">Product Strategy</span><span class="skill-chip">Azure</span><span class="skill-chip more">+2</span><span class="tag-chip tag-remote"><i class="bi bi-leaf-fill"></i>Remote</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 6 hours ago</span>
+          <button class="btn btn-cb btn-cb-sm" data-action="apply" data-id="5" data-title="Product Manager">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </div><div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="job-details.html" class="job-logo flex-shrink-0"><span class="lg-text" style="font-size:26px;color:#e2001a;font-weight:700;letter-spacing:-1.5px">tcs</span></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="job-details.html">Data Scientist</a></h3>
+            <div class="job-company">TCS <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn " data-action="toggle-save" data-id="6" title="Save job"><i class="bi bi-bookmark"></i></button>
+            <div class="text-end d-none d-md-block">
+              <button class="btn btn-cb btn-cb-sm px-4" data-action="apply" data-id="6" data-title="Data Scientist">Apply Now</button>
+              <div class="posted">Posted 8 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Mumbai</span>
+          <span><i class="bi bi-briefcase-fill"></i>2–5 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹18 – 35 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Build and deploy machine learning models for retail and banking clients, turning complex data into business value.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">Python</span><span class="skill-chip">Machine Learning</span><span class="skill-chip more">+2</span><span class="tag-chip tag-urgent"><i class="bi bi-lightning-charge-fill"></i>Urgent</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 8 hours ago</span>
+          <button class="btn btn-cb btn-cb-sm" data-action="apply" data-id="6" data-title="Data Scientist">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </div><div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="job-details.html" class="job-logo flex-shrink-0"><span class="lg-text" style="font-size:35.1px;color:#111;font-weight:800;position:relative;display:inline-block;padding:0 6px 6px">a<svg viewBox="0 0 60 12" style="position:absolute;left:-2%;bottom:0;width:104%;height:11px"><path d="M2 3C15 13 45 13 58 3" stroke="#ff9900" stroke-width="3.4" fill="none" stroke-linecap="round"></path></svg></span></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="job-details.html">Full Stack Developer</a></h3>
+            <div class="job-company">Amazon <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn saved" data-action="toggle-save" data-id="7" title="Remove from saved"><i class="bi bi-bookmark-check-fill"></i></button>
+            <div class="text-end d-none d-md-block">
+              <button class="btn btn-cb btn-cb-sm px-4" data-action="apply" data-id="7" data-title="Full Stack Developer">Apply Now</button>
+              <div class="posted">Posted 10 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Pune</span>
+          <span><i class="bi bi-briefcase-fill"></i>3–7 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹20 – 45 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Build customer-facing web applications end-to-end with modern JavaScript frameworks and cloud-native services.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">React</span><span class="skill-chip">Node.js</span><span class="skill-chip more">+2</span><span class="tag-chip tag-wfh"><i class="bi bi-house-heart-fill"></i>Work From Home</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 10 hours ago</span>
+          <button class="btn btn-cb btn-cb-sm" data-action="apply" data-id="7" data-title="Full Stack Developer">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </div><div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="job-details.html" class="job-logo flex-shrink-0"><span class="lg-text" style="font-size:26px;color:#007cc3;font-weight:500;letter-spacing:-.5px">Infosys<sup style="font-size:.35em">®</sup></span></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="job-details.html">System Engineer</a></h3>
+            <div class="job-company">Infosys Limited <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn " data-action="toggle-save" data-id="1" title="Save job"><i class="bi bi-bookmark"></i></button>
+            <div class="text-end d-none d-md-block">
+              <button class="btn btn-cb btn-cb-sm px-4" data-action="apply" data-id="1" data-title="System Engineer">Apply Now</button>
+              <div class="posted">Posted 2 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Pune</span>
+          <span><i class="bi bi-briefcase-fill"></i>1–3 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹6 – 12 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Provide L2/L3 technical support for enterprise infrastructure, troubleshoot incidents and ensure SLA compliance for global clients.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">IT Support</span><span class="skill-chip">Technical Support</span><span class="skill-chip more">+2</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 2 hours ago</span>
+          <button class="btn btn-cb btn-cb-sm" data-action="apply" data-id="1" data-title="System Engineer">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </div><div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="job-details.html" class="job-logo flex-shrink-0"><span class="lg-text" style="font-size:21.32px;color:#000;font-weight:700;letter-spacing:-.6px">accenture<sup style="color:#a100ff;font-size:.8em">›</sup></span></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="job-details.html">Consultant – Technology</a></h3>
+            <div class="job-company">Accenture <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn " data-action="toggle-save" data-id="2" title="Save job"><i class="bi bi-bookmark"></i></button>
+            <div class="text-end d-none d-md-block">
+              <a href="candidate-applications.html" class="btn btn-cb-soft btn-cb-sm"><i class="bi bi-check2-circle me-1"></i>Applied</a>
+              <div class="posted">Posted 3 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Bengaluru</span>
+          <span><i class="bi bi-briefcase-fill"></i>2–5 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹12 – 25 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Partner with enterprise clients to design and deliver technology transformation roadmaps across cloud, data and digital platforms.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">Consulting</span><span class="skill-chip">Technology</span><span class="skill-chip more">+2</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 3 hours ago</span>
+          <a href="candidate-applications.html" class="btn btn-cb-soft btn-cb-sm">Applied</a>
+        </div>
+      </div>
+    </div>
+  </div><div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="job-details.html" class="job-logo flex-shrink-0"><span class="lg-text" style="font-size:22.88px;color:#111;font-weight:800;letter-spacing:-.6px">Deloitte<span style="color:#86bc25">.</span></span></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="job-details.html">Business Analyst</a></h3>
+            <div class="job-company">Deloitte India <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn " data-action="toggle-save" data-id="3" title="Save job"><i class="bi bi-bookmark"></i></button>
+            <div class="text-end d-none d-md-block">
+              <button class="btn btn-cb btn-cb-sm px-4" data-action="apply" data-id="3" data-title="Business Analyst">Apply Now</button>
+              <div class="posted">Posted 4 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Mumbai</span>
+          <span><i class="bi bi-briefcase-fill"></i>2–4 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹10 – 20 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Translate business requirements into data solutions, build dashboards and enable leadership decisions for Fortune 500 clients.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">Analytics</span><span class="skill-chip">Business Intelligence</span><span class="skill-chip more">+2</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 4 hours ago</span>
+          <button class="btn btn-cb btn-cb-sm" data-action="apply" data-id="3" data-title="Business Analyst">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </div><div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="job-details.html" class="job-logo flex-shrink-0"><span class="lg-text" style="font-size:26px;color:#007cc3;font-weight:500;letter-spacing:-.5px">Infosys<sup style="font-size:.35em">®</sup></span></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="job-details.html">Java Backend Developer</a></h3>
+            <div class="job-company">Infosys Limited <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn " data-action="toggle-save" data-id="26" title="Save job"><i class="bi bi-bookmark"></i></button>
+            <div class="text-end d-none d-md-block">
+              <button class="btn btn-cb btn-cb-sm px-4" data-action="apply" data-id="26" data-title="Java Backend Developer">Apply Now</button>
+              <div class="posted">Posted 12 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Pune</span>
+          <span><i class="bi bi-briefcase-fill"></i>3–6 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹10 – 20 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Build high-throughput backend services for a global banking platform.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">Java</span><span class="skill-chip">Spring Boot</span><span class="skill-chip more">+2</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 12 hours ago</span>
+          <button class="btn btn-cb btn-cb-sm" data-action="apply" data-id="26" data-title="Java Backend Developer">Apply Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+    <nav class="mt-4"><ul class="pagination cb-pagination justify-content-center mb-0"><li class="page-item disabled"><a class="page-link" data-action="jobs-page" data-page="0"><i class="bi bi-chevron-left"></i></a></li><li class="page-item active"><a class="page-link" data-action="jobs-page" data-page="1">1</a></li><li class="page-item "><a class="page-link" data-action="jobs-page" data-page="2">2</a></li><li class="page-item "><a class="page-link" data-action="jobs-page" data-page="3">3</a></li><li class="page-item "><a class="page-link" data-action="jobs-page" data-page="4">4</a></li><li class="page-item "><a class="page-link" data-action="jobs-page" data-page="2"><i class="bi bi-chevron-right"></i></a></li></ul></nav></div></div>
+      </div>
+    </div>
+  </section>
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="filterOffcanvas" style="width:320px">
+    <div class="offcanvas-header border-bottom"><h5 class="offcanvas-title fw-bold">Filters</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+    <div class="offcanvas-body p-3" id="offcanvasFilters"><div class="filter-card"><div class="filter-head"><span><i class="bi bi-funnel-fill me-2"></i>Advanced Filters</span><a data-action="clear-filters">Clear All</a></div><div class="filter-body"><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-type" aria-expanded="true"><span>Job Type</span><i class="bi bi-chevron-down"></i></button><div class="collapse show" id="of-type"><div class="pt-2"><label class="cb-check"><input type="checkbox" data-filter="type" value="Full Time"><span>Full Time</span><em>8,520</em></label><label class="cb-check"><input type="checkbox" data-filter="type" value="Part Time"><span>Part Time</span><em>420</em></label><label class="cb-check"><input type="checkbox" data-filter="type" value="Contract"><span>Contract</span><em>310</em></label><label class="cb-check"><input type="checkbox" data-filter="type" value="Internship"><span>Internship</span><em>210</em></label></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-exp" aria-expanded="true"><span>Experience Level</span><i class="bi bi-chevron-down"></i></button><div class="collapse show" id="of-exp"><div class="pt-2"><label class="cb-check"><input type="checkbox" data-filter="exp" value="Fresher"><span>Fresher</span><em>1,250</em></label><label class="cb-check"><input type="checkbox" data-filter="exp" value="1–3 Years"><span>1–3 Years</span><em>3,420</em></label><label class="cb-check"><input type="checkbox" data-filter="exp" value="3–5 Years"><span>3–5 Years</span><em>2,840</em></label><label class="cb-check"><input type="checkbox" data-filter="exp" value="5+ Years"><span>5+ Years</span><em>1,230</em></label></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-loc" aria-expanded="false"><span>Location</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="of-loc"><div class="pt-2"><select class="form-select form-select-cb" data-filter="loc"><option value="">Select Location</option><option value="Ahmedabad">Ahmedabad</option><option value="Bengaluru">Bengaluru</option><option value="Chennai">Chennai</option><option value="Gurugram">Gurugram</option><option value="Hyderabad">Hyderabad</option><option value="Mumbai">Mumbai</option><option value="Noida">Noida</option><option value="Pune">Pune</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-sal" aria-expanded="false"><span>Salary Range</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="of-sal"><div class="pt-2"><select class="form-select form-select-cb" data-filter="sal"><option value="">Select Range</option><option value="0-5">₹0 – 5 LPA</option><option value="5-10">₹5 – 10 LPA</option><option value="10-20">₹10 – 20 LPA</option><option value="20-30">₹20 – 30 LPA</option><option value="30+">₹30+ LPA</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-mode" aria-expanded="true"><span>Work Mode</span><i class="bi bi-chevron-down"></i></button><div class="collapse show" id="of-mode"><div class="pt-2"><label class="cb-check"><input type="checkbox" data-filter="mode" value="Remote"><span>Remote</span></label><label class="cb-check"><input type="checkbox" data-filter="mode" value="Hybrid"><span>Hybrid</span></label><label class="cb-check"><input type="checkbox" data-filter="mode" value="On-site"><span>On-site</span></label></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-ind" aria-expanded="false"><span>Industry</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="of-ind"><div class="pt-2"><select class="form-select form-select-cb" data-filter="industry"><option value="">All Industries</option><option value="Banking &amp; Finance">Banking &amp; Finance</option><option value="Consulting">Consulting</option><option value="Consulting &amp; IT">Consulting &amp; IT</option><option value="E-Commerce">E-Commerce</option><option value="E-Commerce &amp; Cloud">E-Commerce &amp; Cloud</option><option value="Education">Education</option><option value="FinTech">FinTech</option><option value="Food Tech">Food Tech</option><option value="Healthcare">Healthcare</option><option value="IT &amp; Software">IT &amp; Software</option><option value="Telecom">Telecom</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-dept" aria-expanded="false"><span>Department</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="of-dept"><div class="pt-2"><select class="form-select form-select-cb" data-filter="dept"><option value="">All Departments</option><option value="Analytics">Analytics</option><option value="Cloud">Cloud</option><option value="Consulting">Consulting</option><option value="Content">Content</option><option value="Data Science">Data Science</option><option value="Design">Design</option><option value="Engineering">Engineering</option><option value="Finance">Finance</option><option value="Human Resources">Human Resources</option><option value="Marketing">Marketing</option><option value="Product">Product</option><option value="Quality">Quality</option><option value="Sales">Sales</option><option value="Security">Security</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-edu" aria-expanded="false"><span>Education</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="of-edu"><div class="pt-2"><select class="form-select form-select-cb" data-filter="edu"><option value="">Any Education</option><option value="Bachelor's Degree">Bachelor's Degree</option><option value="Master's Degree">Master's Degree</option><option value="Diploma">Diploma</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-comp" aria-expanded="false"><span>Company</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="of-comp"><div class="pt-2"><select class="form-select form-select-cb" data-filter="company"><option value="">All Companies</option><option value="google">Google</option><option value="microsoft">Microsoft</option><option value="tcs">TCS</option><option value="amazon">Amazon</option><option value="infosys">Infosys Limited</option><option value="accenture">Accenture</option><option value="deloitte">Deloitte India</option><option value="wipro">Wipro</option><option value="cognizant">Cognizant</option><option value="hcl">HCLTech</option><option value="capgemini">Capgemini</option><option value="flipkart">Flipkart</option><option value="swiggy">Swiggy</option><option value="zomato">Zomato</option><option value="hdfc">HDFC Bank</option><option value="adobe">Adobe</option><option value="ibm">IBM</option><option value="oracle">Oracle</option><option value="salesforce">Salesforce</option><option value="zoho">Zoho</option><option value="paytm">Paytm</option><option value="apollo">Apollo Hospitals</option><option value="icici">ICICI Bank</option><option value="tata">Tata Communications</option><option value="byjus">BYJU'S</option></select></div></div></div><div class="filter-section"><button class="filter-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#of-date" aria-expanded="false"><span>Date Posted</span><i class="bi bi-chevron-down"></i></button><div class="collapse " id="of-date"><div class="pt-2"><select class="form-select form-select-cb" data-filter="date"><option value="">Any Time</option><option value="1">Last 24 hours</option><option value="3">Last 3 days</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div></div></div><button class="btn btn-cb w-100 mt-3" data-action="apply-filters"><i class="bi bi-search me-1"></i>Apply Filters</button></div></div></div>
+  </div></main>
+<footer class="cb-footer">
+<div class="container">
+<div class="row g-4">
+<div class="col-lg-3 col-md-6"><a class="cb-logo mb-3" href="index.html"><svg width="44" height="40" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"/><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#4c93ff" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="23.5" r="8.2" fill="#fff"/><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><div><div class="brand-name">Career<span>Bridge</span></div><div class="brand-tag" style="color:#aab6cf">Connect • Apply • Grow</div></div></a><p class="mt-3 mb-0" style="max-width:230px;color:#b9c4da">Your trusted job portal for a better career and brighter future.</p></div>
+<div class="col-lg-2 col-md-6 col-6"><h6>Quick Links</h6><a href="jobs.html">Jobs</a><a href="companies.html">Companies</a><a href="faq.html">Career Advice</a><a href="about.html">About Us</a><a href="pricing.html">Pricing</a></div>
+<div class="col-lg-2 col-md-6 col-6"><h6>Support</h6><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a><a href="faq.html">Privacy Policy</a><a href="faq.html">Terms &amp; Conditions</a></div>
+<div class="col-lg-2 col-md-6 col-6"><h6>For Employers</h6><a href="employer-post-job.html">Post a Job</a><a href="employer-dashboard.html">Employer Dashboard</a><a href="pricing.html">Plans</a><a href="login.html">Employer Login</a></div>
+<div class="col-lg-3 col-md-6"><h6>Stay Connected</h6><div class="footer-social"><a class="social-btn" href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a><a class="social-btn" href="#" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a><a class="social-btn" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a class="social-btn" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a class="social-btn" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></div><form class="footer-nl" data-form="newsletter"><input type="email" name="email" placeholder="Enter your email address" required><button type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button></form><div class="small mt-2" style="color:#8fa3c4">Follow us for daily job updates.</div></div>
+</div>
+<div class="footer-pages"><h6>Explore All 31 Pages</h6><div class="row g-3"><div class="col-lg-3 col-md-6"><h6 class="mb-2" style="color:#fff;font-size:14px">Public Website</h6><a href="index.html">Homepage</a><a href="jobs.html">Job Listing</a><a href="job-details.html">Job Details</a><a href="advanced-search.html">Advanced Search</a><a href="companies.html">Company Listing</a><a href="company-profile.html">Company Profile</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="faq.html">FAQ</a><a href="pricing.html">Pricing</a></div><div class="col-lg-3 col-md-6"><h6 class="mb-2" style="color:#fff;font-size:14px">Authentication</h6><a href="login.html">Login</a><a href="register.html">Registration Selection</a><a href="register-candidate.html">Candidate Registration</a><a href="register-employer.html">Employer Registration</a><a href="forgot-password.html">Forgot Password</a><a href="reset-password.html">Reset Password</a></div><div class="col-lg-3 col-md-6"><h6 class="mb-2" style="color:#fff;font-size:14px">Candidate Dashboard</h6><a href="candidate-dashboard.html">Dashboard</a><a href="candidate-profile.html">Candidate Profile</a><a href="candidate-edit-profile.html">Edit Profile</a><a href="candidate-applications.html">My Applications</a><a href="candidate-saved-jobs.html">Saved Jobs</a><a href="candidate-recommended-jobs.html">Recommended Jobs</a><a href="candidate-resume.html">Resume Management</a><a href="candidate-notifications.html">Notifications</a></div><div class="col-lg-3 col-md-6"><h6 class="mb-2" style="color:#fff;font-size:14px">Employer Dashboard</h6><a href="employer-dashboard.html">Dashboard</a><a href="employer-company-profile.html">Company Profile</a><a href="employer-post-job.html">Post a New Job</a><a href="employer-manage-jobs.html">Manage Jobs</a><a href="employer-applicants.html">Applicants</a><a href="employer-applicant-details.html">Applicant Details</a><a href="employer-edit-job.html">Edit Posted Job</a></div></div></div>
+</div>
+<div class="footer-bottom"><div class="container d-flex justify-content-between align-items-center flex-wrap gap-2"><div>© 2025 CareerBridge. All rights reserved.</div><div class="tagline-end">Dream. Apply. Achieve. <svg width="44" height="10" viewBox="0 0 44 10" style="margin-left:4px"><path d="M2 7C14 2 30 2 42 6" stroke="#f6a723" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></div></div>
+</footer>
+</div>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1090" id="toastBox"></div>
+<div class="modal fade" id="applyModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><div><h5 class="modal-title fw-bold mb-0">Apply for <span id="applyJobTitle" class="text-cb"></span></h5><div class="small text-muted-cb" id="applyJobMeta"></div></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><form data-form="apply" id="applyForm"><div class="modal-body"><input type="hidden" name="jobId" id="applyJobId"><div class="row g-3"><div class="col-md-6"><label class="form-label">Full Name <span class="req">*</span></label><input class="form-control form-control-cb" name="name" required></div><div class="col-md-6"><label class="form-label">Email <span class="req">*</span></label><input type="email" class="form-control form-control-cb" name="email" required></div><div class="col-md-6"><label class="form-label">Phone <span class="req">*</span></label><input class="form-control form-control-cb" name="phone" required></div><div class="col-md-6"><label class="form-label">Current Location</label><input class="form-control form-control-cb" name="location"></div><div class="col-md-6"><label class="form-label">Total Experience</label><select class="form-select form-select-cb" name="exp"><option>Fresher</option><option>1–3 Years</option><option>3–5 Years</option><option>5+ Years</option></select></div><div class="col-md-6"><label class="form-label">Notice Period</label><select class="form-select form-select-cb" name="notice"><option>Immediate</option><option>15 days</option><option>30 days</option><option>60+ days</option></select></div><div class="col-12"><label class="form-label">Resume <span class="req">*</span></label><select class="form-select form-select-cb" name="resume" required><option>My_Resume.pdf (Primary)</option><option>Upload a new resume</option></select></div><div class="col-12"><label class="form-label">Cover Letter / Message</label><textarea class="form-control form-control-cb" rows="3" name="cover" placeholder="Tell the recruiter why you're a great fit..."></textarea></div><div class="col-12"><label class="cb-check"><input type="checkbox" required> <span>I confirm that the information provided is accurate and I agree to share my profile with the employer.</span></label></div></div></div><div class="modal-footer"><button type="button" class="btn btn-cb-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-cb"><i class="bi bi-send me-1"></i>Submit Application</button></div></form></div></div></div>
+<div class="modal fade" id="genericModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="genericTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="genericBody"></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

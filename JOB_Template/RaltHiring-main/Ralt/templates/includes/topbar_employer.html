@@ -1,0 +1,21 @@
+<div class="dash-topbar">
+    <button class="btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar"><i class="bi bi-list fs-5"></i></button>
+    <div class="flex-grow-1 min-w-0"><div class="dash-title text-truncate">{{ dash_title|default:"Employer Dashboard" }}</div></div>
+    <div class="d-none d-md-block" style="width:260px"><div class="hs-field py-1 px-3 border rounded-3" style="border-color:var(--cb-border)!important"><i class="bi bi-search"></i><input type="text" placeholder="{{ dash_search|default:'Search applicants...' }}" id="dashSearch"></div></div>
+    <div class="dropdown"><button class="notif-btn" data-bs-toggle="dropdown"><i class="bi bi-bell"></i><span class="notif-badge">2</span></button>
+      <div class="dropdown-menu dropdown-menu-end notif-menu"><div class="notif-head"><strong>Notifications</strong><a class="small text-cb fw-600" data-action="mark-all-read" style="cursor:pointer">Mark all read</a></div><div style="max-height:320px;overflow:auto"><a class="notif-item unread" href="{% url 'careerbridge:employer_applicants' %}" data-action="notif-open" data-id="e1">
+    <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-person-plus"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">12 new applicants</span><span class="d-block text-muted-cb" style="font-size:13px">System Engineer received 12 new applications today.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">1 hour ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item unread" href="{% url 'careerbridge:employer_applicant_details' %}" data-action="notif-open" data-id="e2">
+    <span class="notif-ico" style="background:#e2f8ea;color:#17834a"><i class="bi bi-check2-circle"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Interview confirmed</span><span class="d-block text-muted-cb" style="font-size:13px">Rohan Mehta confirmed the interview slot for tomorrow.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">4 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item " href="{% url 'careerbridge:employer_manage_jobs' %}" data-action="notif-open" data-id="e3">
+    <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Job expiring soon</span><span class="d-block text-muted-cb" style="font-size:13px">Senior QA Engineer closes in 5 days.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span>
+    </a></div></div></div>
+    <div class="dropdown"><button class="user-chip" data-bs-toggle="dropdown"><span class="avatar avatar-sm">PN<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><span class="d-none d-sm-inline">Priya Nair</span><i class="bi bi-chevron-down small"></i></button>
+      <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
+        <li class="px-3 py-2 border-bottom mb-1"><div class="fw-bold">Priya Nair</div><div class="small text-muted-cb">priya.nair@infosys-demo.com</div></li>
+        <li><a class="dropdown-item" href="{% url 'careerbridge:employer_company_profile' %}"><i class="bi bi-building"></i>Company Profile</a></li><li><a class="dropdown-item" href="{% url 'careerbridge:employer_manage_jobs' %}"><i class="bi bi-list-check"></i>Manage Jobs</a></li>
+        <li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right text-danger"></i>Logout</a></li>
+      </ul></div></div>

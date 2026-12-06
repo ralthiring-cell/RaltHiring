@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CareerBridge — a modern job portal template. Connect, apply and grow your career.">
+<title>Saved Jobs — CareerBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="candidate-saved-jobs">
+<div id="dashShell"><div class="dash-wrap"><aside class="dash-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="dashSidebar"><div class="offcanvas-header d-lg-none border-bottom"><span class="fw-bold">CareerBridge</span><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button></div><div class="offcanvas-body p-0 d-flex flex-column">
+    <div class="side-head d-none d-lg-block"><a class="cb-logo" href="index.html"><svg width="38" height="34" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"></rect><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#1a6bf0" stroke-width="3.2" stroke-linecap="round"></path><circle cx="22" cy="23.5" r="8.2" fill="#fff"></circle><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg><div><div class="brand-name" style="font-size:21px">Career<span>Bridge</span></div></div></a></div>
+    <nav class="dash-nav flex-grow-1">
+      <div class="lbl">Candidate Menu</div>
+      <a class="dash-link " href="candidate-dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a><a class="dash-link " href="candidate-profile.html"><i class="bi bi-person-fill"></i>My Profile</a><a class="dash-link " href="candidate-edit-profile.html"><i class="bi bi-pencil-square"></i>Edit Profile</a><a class="dash-link " href="candidate-applications.html"><i class="bi bi-briefcase-fill"></i>My Applications<span class="badge">6</span></a><a class="dash-link active" href="candidate-saved-jobs.html"><i class="bi bi-bookmark-fill"></i>Saved Jobs<span class="badge">4</span></a><a class="dash-link " href="candidate-recommended-jobs.html"><i class="bi bi-stars"></i>Recommended Jobs</a><a class="dash-link " href="candidate-resume.html"><i class="bi bi-file-earmark-text-fill"></i>Resume Management</a><a class="dash-link " href="candidate-notifications.html"><i class="bi bi-bell-fill"></i>Notifications<span class="badge">2</span></a>
+      <div class="lbl mt-3">Account</div>
+      <a class="dash-link" href="index.html"><i class="bi bi-box-arrow-up-right"></i>Back to Website</a>
+      <a class="dash-link" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right"></i>Logout</a>
+    </nav>
+    <div class="p-3"><div class="p-3 rounded-4" style="background:linear-gradient(140deg,#1a6bf0,#0b2f86);color:#fff"><div class="fw-bold small mb-1">Profile strength</div><div class="small mb-2" style="color:#d5e4ff">78% complete</div><div class="progress-cb mb-2" style="background:rgba(255,255,255,.25)"><span style="width:78%;background:#fff"></span></div><a href="candidate-edit-profile.html" class="btn btn-light btn-xs w-100 text-cb fw-600">Complete Profile</a></div></div></div></aside><div class="dash-main"><div class="dash-topbar">
+    <button class="btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar"><i class="bi bi-list fs-5"></i></button>
+    <div class="flex-grow-1 min-w-0"><div class="dash-title text-truncate">Saved Jobs</div></div>
+    <div class="d-none d-md-block" style="width:260px"><div class="hs-field py-1 px-3 border rounded-3" style="border-color:var(--cb-border)!important"><i class="bi bi-search"></i><input type="text" placeholder="Search jobs..." id="dashSearch"></div></div>
+    <div class="dropdown"><button class="notif-btn" data-bs-toggle="dropdown"><i class="bi bi-bell"></i><span class="notif-badge">2</span></button>
+      <div class="dropdown-menu dropdown-menu-end notif-menu"><div class="notif-head"><strong>Notifications</strong><a class="small text-cb fw-600" data-action="mark-all-read" style="cursor:pointer">Mark all read</a></div><div style="max-height:320px;overflow:auto"><a class="notif-item unread" href="candidate-applications.html" data-action="notif-open" data-id="n1">
+    <span class="notif-ico" style="background:#e2f8ea;color:#17834a"><i class="bi bi-check2-circle"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">You have been shortlisted!</span><span class="d-block text-muted-cb" style="font-size:13px">Google shortlisted your application for Senior Software Engineer.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item unread" href="job-details.html" data-action="notif-open" data-id="n2">
+    <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">New job match: Full Stack Developer</span><span class="d-block text-muted-cb" style="font-size:13px">Amazon is hiring for a role matching your profile (92% match).</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">5 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item " href="candidate-applications.html" data-action="notif-open" data-id="n3">
+    <span class="notif-ico" style="background:#f2e9ff;color:#7c3aed"><i class="bi bi-calendar-event"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Interview scheduled</span><span class="d-block text-muted-cb" style="font-size:13px">Wipro scheduled a technical interview for Cloud Architect on Friday, 4:00 PM.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span>
+    </a><a class="notif-item " href="candidate-profile.html" data-action="notif-open" data-id="n4">
+    <span class="notif-ico" style="background:#fff4dc;color:#a56a00"><i class="bi bi-eye"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Profile viewed</span><span class="d-block text-muted-cb" style="font-size:13px">Your profile was viewed by 6 recruiters this week.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 days ago</span></span>
+    </a></div></div></div>
+    <div class="dropdown"><button class="user-chip" data-bs-toggle="dropdown"><span class="avatar avatar-sm">AS<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><span class="d-none d-sm-inline">Aarav Sharma</span><i class="bi bi-chevron-down small"></i></button>
+      <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
+        <li class="px-3 py-2 border-bottom mb-1"><div class="fw-bold">Aarav Sharma</div><div class="small text-muted-cb">aarav.sharma@example.com</div></li>
+        <li><a class="dropdown-item" href="candidate-profile.html"><i class="bi bi-person"></i>My Profile</a></li><li><a class="dropdown-item" href="candidate-resume.html"><i class="bi bi-file-earmark-text"></i>Resume</a></li>
+        <li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right text-danger"></i>Logout</a></li>
+      </ul></div></div><div class="dash-content"><div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Saved Jobs</h4><p class="text-muted-cb mb-0 small">You have 4 saved jobs.</p></div></div>
+  <div class="row g-3"><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <a href="job-details.html" class="co-logo-box"><svg width="30" height="30" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.5 2.6 30 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.8 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.9-2.2 5.4-4.7 7.1l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.6-.8-3.3-.8-5s.3-3.4.8-5l-7.9-6.1C1 16.3 0 20 0 23.7s1 7.4 2.6 11.1l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.3-5.7c-2.2 1.5-5.1 2.4-8.7 2.4-6.2 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg></a>
+      <button class="bookmark-btn saved" data-action="toggle-save" data-id="4"><i class="bi bi-bookmark-check-fill"></i></button>
+    </div>
+    <h3 class="job-title" style="font-size:17px"><a href="job-details.html">Senior Software Engineer</a></h3>
+    <div class="job-company mb-2">Google <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0 mb-2" style="font-size:13.5px">
+      <span><i class="bi bi-geo-alt-fill"></i>Bengaluru</span>
+      <span><i class="bi bi-briefcase-fill"></i>3–6 Yrs · Hybrid</span>
+      <span><i class="bi bi-currency-rupee"></i>₹25 – 40 LPA</span>
+    </div>
+    <div class="job-desc-preview">Design and build large-scale distributed systems that power products used by billions of users worldwide.</div>
+    <div class="d-flex flex-wrap gap-1 mt-3"><span class="skill-chip">Java</span><span class="skill-chip">Distributed Systems</span><span class="skill-chip">GCP</span></div>
+    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+      <span class="posted mt-0">5 hours ago</span>
+      <span class="btn btn-cb-soft btn-xs">Applied</span>
+    </div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <a href="job-details.html" class="co-logo-box"><span class="lg-text" style="font-size:20.25px;color:#111;font-weight:800;position:relative;display:inline-block;padding:0 6px 6px">a<svg viewBox="0 0 60 12" style="position:absolute;left:-2%;bottom:0;width:104%;height:11px"><path d="M2 3C15 13 45 13 58 3" stroke="#ff9900" stroke-width="3.4" fill="none" stroke-linecap="round"></path></svg></span></a>
+      <button class="bookmark-btn saved" data-action="toggle-save" data-id="7"><i class="bi bi-bookmark-check-fill"></i></button>
+    </div>
+    <h3 class="job-title" style="font-size:17px"><a href="job-details.html">Full Stack Developer</a></h3>
+    <div class="job-company mb-2">Amazon <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0 mb-2" style="font-size:13.5px">
+      <span><i class="bi bi-geo-alt-fill"></i>Pune</span>
+      <span><i class="bi bi-briefcase-fill"></i>3–7 Yrs · Remote</span>
+      <span><i class="bi bi-currency-rupee"></i>₹20 – 45 LPA</span>
+    </div>
+    <div class="job-desc-preview">Build customer-facing web applications end-to-end with modern JavaScript frameworks and cloud-native services.</div>
+    <div class="d-flex flex-wrap gap-1 mt-3"><span class="skill-chip">React</span><span class="skill-chip">Node.js</span><span class="skill-chip">AWS</span></div>
+    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+      <span class="posted mt-0">10 hours ago</span>
+      <button class="btn btn-cb btn-xs px-3" data-action="apply" data-id="7">Apply Now</button>
+    </div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <a href="job-details.html" class="co-logo-box"><span class="lg-text" style="font-size:10.200000000000001px;color:#0b5cab;font-weight:800;font-style:italic;letter-spacing:-.4px">Wipro</span></a>
+      <button class="bookmark-btn saved" data-action="toggle-save" data-id="9"><i class="bi bi-bookmark-check-fill"></i></button>
+    </div>
+    <h3 class="job-title" style="font-size:17px"><a href="job-details.html">Cloud Architect</a></h3>
+    <div class="job-company mb-2">Wipro <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0 mb-2" style="font-size:13.5px">
+      <span><i class="bi bi-geo-alt-fill"></i>Hyderabad</span>
+      <span><i class="bi bi-briefcase-fill"></i>6–10 Yrs · Hybrid</span>
+      <span><i class="bi bi-currency-rupee"></i>₹28 – 45 LPA</span>
+    </div>
+    <div class="job-desc-preview">Lead cloud migration and architecture programs for global enterprises with a focus on security, cost and resilience.</div>
+    <div class="d-flex flex-wrap gap-1 mt-3"><span class="skill-chip">AWS</span><span class="skill-chip">Azure</span><span class="skill-chip">Kubernetes</span></div>
+    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+      <span class="posted mt-0">18 hours ago</span>
+      <span class="btn btn-cb-soft btn-xs">Applied</span>
+    </div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <a href="job-details.html" class="co-logo-box"><span class="lg-text" style="font-size:10.200000000000001px;color:#0072bc;font-weight:800;;letter-spacing:-.4px">Apollo</span></a>
+      <button class="bookmark-btn saved" data-action="toggle-save" data-id="17"><i class="bi bi-bookmark-check-fill"></i></button>
+    </div>
+    <h3 class="job-title" style="font-size:17px"><a href="job-details.html">HR Business Partner</a></h3>
+    <div class="job-company mb-2">Apollo Hospitals <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0 mb-2" style="font-size:13.5px">
+      <span><i class="bi bi-geo-alt-fill"></i>Chennai</span>
+      <span><i class="bi bi-briefcase-fill"></i>5–8 Yrs · On-site</span>
+      <span><i class="bi bi-currency-rupee"></i>₹10 – 18 LPA</span>
+    </div>
+    <div class="job-desc-preview">Partner with hospital leadership on talent strategy, engagement and organizational development.</div>
+    <div class="d-flex flex-wrap gap-1 mt-3"><span class="skill-chip">Talent Management</span><span class="skill-chip">Employee Engagement</span><span class="skill-chip">HRIS</span></div>
+    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+      <span class="posted mt-0">3 days ago</span>
+      <span class="btn btn-cb-soft btn-xs">Applied</span>
+    </div>
+  </div></div></div></div></div></div></div>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1090" id="toastBox"></div>
+<div class="modal fade" id="genericModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="genericTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="genericBody"></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

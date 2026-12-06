@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CareerBridge — a modern job portal template. Connect, apply and grow your career.">
+<title>Edit Posted Job — CareerBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="employer-edit-job">
+<div id="dashShell"><div class="dash-wrap"><aside class="dash-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="dashSidebar"><div class="offcanvas-header d-lg-none border-bottom"><span class="fw-bold">CareerBridge</span><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button></div><div class="offcanvas-body p-0 d-flex flex-column">
+    <div class="side-head d-none d-lg-block"><a class="cb-logo" href="index.html"><svg width="38" height="34" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"></rect><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#1a6bf0" stroke-width="3.2" stroke-linecap="round"></path><circle cx="22" cy="23.5" r="8.2" fill="#fff"></circle><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg><div><div class="brand-name" style="font-size:21px">Career<span>Bridge</span></div></div></a></div>
+    <nav class="dash-nav flex-grow-1">
+      <div class="lbl">Employer Menu</div>
+      <a class="dash-link " href="employer-dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a><a class="dash-link " href="employer-company-profile.html"><i class="bi bi-building-fill"></i>Company Profile</a><a class="dash-link " href="employer-post-job.html"><i class="bi bi-plus-circle-fill"></i>Post a New Job</a><a class="dash-link " href="employer-manage-jobs.html"><i class="bi bi-list-check"></i>Manage Jobs<span class="badge">4</span></a><a class="dash-link " href="employer-applicants.html"><i class="bi bi-people-fill"></i>Applicants<span class="badge">9</span></a>
+      <div class="lbl mt-3">Account</div>
+      <a class="dash-link" href="index.html"><i class="bi bi-box-arrow-up-right"></i>Back to Website</a>
+      <a class="dash-link" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right"></i>Logout</a>
+    </nav>
+    <div class="p-3"><div class="p-3 rounded-4" style="background:linear-gradient(140deg,#1a6bf0,#0b2f86);color:#fff"><div class="fw-bold small mb-1">Hiring plan</div><div class="small mb-2" style="color:#d5e4ff">Growth plan · 10 jobs</div><a href="pricing.html" class="btn btn-light btn-xs w-100 text-cb fw-600">Upgrade Plan</a></div></div></div></aside><div class="dash-main"><div class="dash-topbar">
+    <button class="btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar"><i class="bi bi-list fs-5"></i></button>
+    <div class="flex-grow-1 min-w-0"><div class="dash-title text-truncate">Dashboard</div></div>
+    <div class="d-none d-md-block" style="width:260px"><div class="hs-field py-1 px-3 border rounded-3" style="border-color:var(--cb-border)!important"><i class="bi bi-search"></i><input type="text" placeholder="Search applicants..." id="dashSearch"></div></div>
+    <div class="dropdown"><button class="notif-btn" data-bs-toggle="dropdown"><i class="bi bi-bell"></i><span class="notif-badge">2</span></button>
+      <div class="dropdown-menu dropdown-menu-end notif-menu"><div class="notif-head"><strong>Notifications</strong><a class="small text-cb fw-600" data-action="mark-all-read" style="cursor:pointer">Mark all read</a></div><div style="max-height:320px;overflow:auto"><a class="notif-item unread" href="employer-applicants.html" data-action="notif-open" data-id="e1">
+    <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-person-plus"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">12 new applicants</span><span class="d-block text-muted-cb" style="font-size:13px">System Engineer received 12 new applications today.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">1 hour ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item unread" href="employer-applicant-details.html" data-action="notif-open" data-id="e2">
+    <span class="notif-ico" style="background:#e2f8ea;color:#17834a"><i class="bi bi-check2-circle"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Interview confirmed</span><span class="d-block text-muted-cb" style="font-size:13px">Rohan Mehta confirmed the interview slot for tomorrow.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">4 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item " href="employer-manage-jobs.html" data-action="notif-open" data-id="e3">
+    <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Job expiring soon</span><span class="d-block text-muted-cb" style="font-size:13px">Senior QA Engineer closes in 5 days.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span>
+    </a></div></div></div>
+    <div class="dropdown"><button class="user-chip" data-bs-toggle="dropdown"><span class="avatar avatar-sm">PN<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><span class="d-none d-sm-inline">Priya Nair</span><i class="bi bi-chevron-down small"></i></button>
+      <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
+        <li class="px-3 py-2 border-bottom mb-1"><div class="fw-bold">Priya Nair</div><div class="small text-muted-cb">priya.nair@infosys-demo.com</div></li>
+        <li><a class="dropdown-item" href="employer-company-profile.html"><i class="bi bi-building"></i>Company Profile</a></li><li><a class="dropdown-item" href="employer-manage-jobs.html"><i class="bi bi-list-check"></i>Manage Jobs</a></li>
+        <li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right text-danger"></i>Logout</a></li>
+      </ul></div></div><div class="dash-content"><div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Edit Job</h4><p class="text-muted-cb mb-0 small">Update the details of your posted job.</p></div><a href="employer-manage-jobs.html" class="btn btn-cb-outline btn-cb-sm">Back to Jobs</a></div><form data-form="edit-job"><input type="hidden" name="id" value="1">
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="dash-card mb-3"><div class="head"><h5>Basic Information</h5></div><div class="body"><div class="row g-3">
+        <div class="col-12"><label class="form-label">Job Title <span class="req">*</span></label><input class="form-control form-control-cb" name="title" value="System Engineer" required="" placeholder="e.g. Senior Frontend Developer"></div>
+        <div class="col-md-4"><label class="form-label">Department</label><select class="form-select form-select-cb" name="dept"><option>Analytics</option><option>Cloud</option><option>Consulting</option><option>Content</option><option>Data Science</option><option>Design</option><option selected="">Engineering</option><option>Finance</option><option>Human Resources</option><option>Marketing</option><option>Product</option><option>Quality</option><option>Sales</option><option>Security</option></select></div>
+        <div class="col-md-4"><label class="form-label">Industry</label><select class="form-select form-select-cb" name="industry"><option>Banking &amp; Finance</option><option>Consulting</option><option>Consulting &amp; IT</option><option>E-Commerce</option><option>E-Commerce &amp; Cloud</option><option>Education</option><option>FinTech</option><option>Food Tech</option><option>Healthcare</option><option selected="">IT &amp; Software</option><option>Telecom</option></select></div>
+        <div class="col-md-4"><label class="form-label">Job Category</label><select class="form-select form-select-cb" name="category"><option selected="">IT &amp; Software</option><option>Marketing</option><option>Sales</option><option>Design</option><option>Finance</option><option>Healthcare</option><option>Education</option><option>Engineering</option></select></div>
+        <div class="col-md-4"><label class="form-label">Employment Type</label><select class="form-select form-select-cb" name="type"><option selected="">Full Time</option><option>Part Time</option><option>Contract</option><option>Internship</option></select></div>
+        <div class="col-md-4"><label class="form-label">Work Mode</label><select class="form-select form-select-cb" name="mode"><option>On-site</option><option selected="">Hybrid</option><option>Remote</option></select></div>
+        <div class="col-md-4"><label class="form-label">Openings</label><input type="number" min="1" class="form-control form-control-cb" name="openings" value="8"></div>
+      </div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Location, Experience &amp; Salary</h5></div><div class="body"><div class="row g-3">
+        <div class="col-md-4"><label class="form-label">City <span class="req">*</span></label><input class="form-control form-control-cb" name="loc" value="Pune" required="" placeholder="Bengaluru"></div>
+        <div class="col-md-4"><label class="form-label">Min Experience (yrs)</label><input type="number" min="0" class="form-control form-control-cb" name="expMin" value="1"></div>
+        <div class="col-md-4"><label class="form-label">Max Experience (yrs)</label><input type="number" min="0" class="form-control form-control-cb" name="expMax" value="3"></div>
+        <div class="col-md-4"><label class="form-label">Min Salary (LPA)</label><input type="number" min="0" class="form-control form-control-cb" name="salMin" value="6"></div>
+        <div class="col-md-4"><label class="form-label">Max Salary (LPA)</label><input type="number" min="0" class="form-control form-control-cb" name="salMax" value="12"></div>
+        <div class="col-md-4"><label class="form-label">Education</label><select class="form-select form-select-cb" name="edu"><option selected="">Bachelor's Degree</option><option>Master's Degree</option><option>Diploma</option><option>Any Graduate</option></select></div>
+      </div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Description &amp; Requirements</h5></div><div class="body">
+        <div class="mb-3"><label class="form-label">Job Description <span class="req">*</span></label><textarea class="form-control form-control-cb" rows="4" name="desc" required="" placeholder="Describe the role, team and impact...">Provide L2/L3 technical support for enterprise infrastructure, troubleshoot incidents and ensure SLA compliance for global clients.</textarea></div>
+        <div class="mb-3"><label class="form-label">Responsibilities (one per line)</label><textarea class="form-control form-control-cb" rows="4" name="responsibilities" placeholder="Own end-to-end feature delivery
+Collaborate with cross-functional teams"></textarea></div>
+        <div class="mb-3"><label class="form-label">Required Qualifications (one per line)</label><textarea class="form-control form-control-cb" rows="3" name="quals"></textarea></div>
+        <div><label class="form-label">Required Skills (comma separated) <span class="req">*</span></label><input class="form-control form-control-cb" name="skills" value="IT Support, Technical Support, Linux, Networking" required="" placeholder="React, TypeScript, REST APIs"></div>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="dash-card mb-3"><div class="head"><h5>Publish Settings</h5></div><div class="body">
+        <div class="mb-3"><label class="form-label">Application Deadline</label><input type="date" class="form-control form-control-cb" name="deadline" value=""></div>
+        <div class="mb-3"><label class="form-label">Visibility</label><select class="form-select form-select-cb" name="visibility"><option>Public</option><option>Internal only</option></select></div>
+        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="featuredSw" name="featured"><label class="form-check-label small fw-600" for="featuredSw">Feature this job on homepage</label></div>
+      </div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Live Preview</h5></div><div class="body"><div class="p-3 border rounded-3"><div class="fw-bold text-navy" id="pvTitle">System Engineer</div><div class="small text-muted-cb">Infosys Limited</div><div class="job-meta flex-column gap-1 mt-2" style="font-size:13px"><span><i class="bi bi-geo-alt-fill"></i><span id="pvLoc">Pune</span></span><span><i class="bi bi-currency-rupee"></i><span id="pvSal">₹6 – 12 LPA</span></span></div></div></div></div>
+      <div class="dash-card p-3"><button class="btn btn-cb w-100 py-2 mb-2"><i class="bi bi-check2-circle me-1"></i>Save Changes</button><button type="button" class="btn btn-cb-outline w-100" data-action="save-draft">Save as Draft</button></div>
+    </div>
+  </div></form></div></div></div></div>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1090" id="toastBox"></div>
+<div class="modal fade" id="genericModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="genericTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="genericBody"></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

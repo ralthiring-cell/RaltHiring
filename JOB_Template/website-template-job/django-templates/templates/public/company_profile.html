@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Company Profile — CareerBridge{% endblock %}
+{% block body_page %}company-profile{% endblock %}
+{% block content %}
+<section class="page-hero py-4"><div class="container"><div class="breadcrumb-cb"><a href="{% url 'careerbridge:home' %}">Home</a> / <a href="{% url 'careerbridge:companies' %}">Companies</a> / <span>Google</span></div></div></section>
+  <section class="section-sm pt-3"><div class="container">
+    <div class="co-cover"></div>
+    <div class="co-head">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3">
+        <div class="d-flex gap-3 align-items-end flex-wrap">
+          <div class="logo-big"><svg width="52" height="52" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.5 2.6 30 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.8 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.9-2.2 5.4-4.7 7.1l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.6-.8-3.3-.8-5s.3-3.4.8-5l-7.9-6.1C1 16.3 0 20 0 23.7s1 7.4 2.6 11.1l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.3-5.7c-2.2 1.5-5.1 2.4-8.7 2.4-6.2 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg></div>
+          <div class="pb-1"><h1 class="h3 fw-800 mb-1">Google <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></h1><div class="text-muted-cb">Organize the world's information and make it universally accessible.</div></div>
+        </div>
+        <div class="d-flex gap-2 pb-1">
+          <button class="btn btn-cb-soft" data-action="follow-company" data-id="google"><i class="bi bi-check2 me-1"></i>Following</button>
+          <a href="{% url 'careerbridge:jobs' %}" class="btn btn-cb">View 1 Jobs</a>
+        </div>
+      </div>
+      <div class="row g-3 mt-3">
+        <div class="col-6 col-md-3"><div class="small text-muted-cb">Industry</div><div class="fw-600">IT &amp; Software</div></div>
+        <div class="col-6 col-md-3"><div class="small text-muted-cb">Company Size</div><div class="fw-600">10,000+ employees</div></div>
+        <div class="col-6 col-md-3"><div class="small text-muted-cb">Headquarters</div><div class="fw-600">Mountain View, USA</div></div>
+        <div class="col-6 col-md-3"><div class="small text-muted-cb">Founded</div><div class="fw-600">1998</div></div>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <ul class="nav nav-pills nav-pills-cb mb-3" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-about" type="button">About</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-jobs" type="button">Open Jobs (1)</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-culture" type="button">Culture &amp; Benefits</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-reviews" type="button">Reviews</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tab-about">
+            <div class="cb-card p-4"><h5 class="fw-bold mb-3">About Google</h5><p>Google is a global technology leader focused on improving the ways people connect with information. Our teams build products used by billions and our engineering culture values curiosity, ownership and inclusive collaboration.</p>
+              <h6 class="fw-bold mt-4 mb-2">Office Locations</h6><div class="d-flex flex-wrap gap-2"><span class="skill-chip"><i class="bi bi-geo-alt-fill me-1"></i>Bengaluru</span><span class="skill-chip"><i class="bi bi-geo-alt-fill me-1"></i>Hyderabad</span><span class="skill-chip"><i class="bi bi-geo-alt-fill me-1"></i>Gurugram</span></div>
+              <h6 class="fw-bold mt-4 mb-2">Website</h6><a href="{% url 'careerbridge:company_profile' %}" class="text-cb fw-600"><i class="bi bi-globe me-1"></i>careers.google.com</a>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="tab-jobs"><div class="job-card mb-3">
+    <div class="d-flex gap-3 gap-md-4 align-items-start flex-column flex-sm-row">
+      <a href="{% url 'careerbridge:job_details' %}" class="job-logo flex-shrink-0"><svg width="40" height="40" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.5 2.6 30 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.8 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.9-2.2 5.4-4.7 7.1l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.6-.8-3.3-.8-5s.3-3.4.8-5l-7.9-6.1C1 16.3 0 20 0 23.7s1 7.4 2.6 11.1l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.3-5.7c-2.2 1.5-5.1 2.4-8.7 2.4-6.2 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg></a>
+      <div class="flex-grow-1 min-w-0 w-100">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div class="min-w-0">
+            <h3 class="job-title"><a href="{% url 'careerbridge:job_details' %}">Senior Software Engineer</a></h3>
+            <div class="job-company">Google <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+          </div>
+          <div class="d-flex align-items-start gap-3 flex-shrink-0">
+            <button class="bookmark-btn saved" data-action="toggle-save" data-id="4" title="Remove from saved"><i class="bi bi-bookmark-check-fill"></i></button>
+            <div class="text-end d-none d-md-block">
+              <a href="{% url 'careerbridge:candidate_applications' %}" class="btn btn-cb-soft btn-cb-sm"><i class="bi bi-check2-circle me-1"></i>Applied</a>
+              <div class="posted">Posted 5 hours ago</div>
+            </div>
+          </div>
+        </div>
+        <div class="job-meta">
+          <span><i class="bi bi-geo-alt-fill"></i>Bengaluru</span>
+          <span><i class="bi bi-briefcase-fill"></i>3–6 Yrs</span>
+          <span><i class="bi bi-currency-rupee"></i>₹25 – 40 LPA</span>
+          <span><i class="bi bi-clock-history"></i>Full Time</span>
+        </div>
+        <div class="job-desc-preview">Design and build large-scale distributed systems that power products used by billions of users worldwide.</div>
+        <div class="d-flex flex-wrap gap-2 mt-3 align-items-center"><span class="skill-chip">Java</span><span class="skill-chip">Distributed Systems</span><span class="skill-chip more">+2</span><span class="tag-chip tag-top"><i class="bi bi-star-fill"></i>Top Hiring</span></div>
+        <div class="d-flex d-md-none justify-content-between align-items-center mt-3">
+          <span class="posted mt-0">Posted 5 hours ago</span>
+          <a href="{% url 'careerbridge:candidate_applications' %}" class="btn btn-cb-soft btn-cb-sm">Applied</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+          <div class="tab-pane fade" id="tab-culture">
+            <div class="cb-card p-4"><h5 class="fw-bold mb-3">Work Culture</h5><ul class="list-unstyled mb-4"><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Open and collaborative engineering culture</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>20% time for side projects</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Global mobility across offices</li></ul>
+            <h5 class="fw-bold mb-3">Benefits &amp; Perks</h5><div class="row g-2"><div class="col-sm-6"><div class="p-3 rounded-3 bg-cb-soft d-flex align-items-center gap-2"><i class="bi bi-heart-fill text-danger"></i><span>Comprehensive health insurance</span></div></div><div class="col-sm-6"><div class="p-3 rounded-3 bg-cb-soft d-flex align-items-center gap-2"><i class="bi bi-heart-fill text-danger"></i><span>Stock options &amp; RSUs</span></div></div><div class="col-sm-6"><div class="p-3 rounded-3 bg-cb-soft d-flex align-items-center gap-2"><i class="bi bi-heart-fill text-danger"></i><span>Flexible hybrid work</span></div></div><div class="col-sm-6"><div class="p-3 rounded-3 bg-cb-soft d-flex align-items-center gap-2"><i class="bi bi-heart-fill text-danger"></i><span>Annual learning budget</span></div></div></div></div>
+          </div>
+          <div class="tab-pane fade" id="tab-reviews">
+            <div class="cb-card p-4">
+              <div class="d-flex align-items-center gap-3 mb-4"><div class="display-5 fw-800 text-navy">4.6</div><div><div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div><div class="small text-muted-cb">Based on 12,480 reviews</div></div></div>
+              <div class="mb-3"><div class="d-flex justify-content-between small mb-1"><span>Work-life balance</span><b>4.2/5</b></div><div class="progress-cb"><span style="width:84%"></span></div></div><div class="mb-3"><div class="d-flex justify-content-between small mb-1"><span>Salary &amp; benefits</span><b>4/5</b></div><div class="progress-cb"><span style="width:80%"></span></div></div><div class="mb-3"><div class="d-flex justify-content-between small mb-1"><span>Career growth</span><b>4.4/5</b></div><div class="progress-cb"><span style="width:88%"></span></div></div><div class="mb-3"><div class="d-flex justify-content-between small mb-1"><span>Management</span><b>3.9/5</b></div><div class="progress-cb"><span style="width:78%"></span></div></div>
+              <hr><div class="d-flex gap-3 mb-3"><span class="avatar avatar-md">C</span><div><div class="fw-bold">Anonymous Employee</div><div class="stars small">★★★★★</div><p class="small text-muted-cb mb-0 mt-1">“Great place to learn and grow. Supportive managers and interesting projects.”</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="cb-card p-4 mb-3"><h6 class="fw-bold mb-3">Quick Facts</h6>
+          <div class="d-flex justify-content-between py-2 border-bottom small"><span class="text-muted-cb">Rating</span><span class="fw-600"><span class="stars"><i class="bi bi-star-fill"></i></span> 4.6</span></div>
+          <div class="d-flex justify-content-between py-2 border-bottom small"><span class="text-muted-cb">Reviews</span><span class="fw-600">12,480</span></div>
+          <div class="d-flex justify-content-between py-2 border-bottom small"><span class="text-muted-cb">Open Jobs</span><span class="fw-600">1</span></div>
+          <div class="d-flex justify-content-between py-2 small"><span class="text-muted-cb">Founded</span><span class="fw-600">1998</span></div>
+        </div>
+        <div class="cb-card p-4"><h6 class="fw-bold mb-2">Similar Companies</h6><a href="{% url 'careerbridge:company_profile' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><div class="co-logo-box" style="width:44px;height:44px"><svg width="19.8" height="19.8" viewBox="0 0 23 23"><rect width="10.5" height="10.5" fill="#f25022"></rect><rect x="12" width="10.5" height="10.5" fill="#7fba00"></rect><rect y="12" width="10.5" height="10.5" fill="#00a4ef"></rect><rect x="12" y="12" width="10.5" height="10.5" fill="#ffb900"></rect></svg></div><div><div class="fw-600 text-navy small">Microsoft</div><div class="small text-muted-cb">1 jobs</div></div></a><a href="{% url 'careerbridge:company_profile' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><div class="co-logo-box" style="width:44px;height:44px"><span class="lg-text" style="font-size:10px;color:#e2001a;font-weight:700;letter-spacing:-1.5px">tcs</span></div><div><div class="fw-600 text-navy small">TCS</div><div class="small text-muted-cb">1 jobs</div></div></a><a href="{% url 'careerbridge:company_profile' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><div class="co-logo-box" style="width:44px;height:44px"><span class="lg-text" style="font-size:10px;color:#007cc3;font-weight:500;letter-spacing:-.5px">Infosys<sup style="font-size:.35em">®</sup></span></div><div><div class="fw-600 text-navy small">Infosys Limited</div><div class="small text-muted-cb">4 jobs</div></div></a><a href="{% url 'careerbridge:company_profile' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><div class="co-logo-box" style="width:44px;height:44px"><span class="lg-text" style="font-size:6.800000000000001px;color:#0b5cab;font-weight:800;font-style:italic;letter-spacing:-.4px">Wipro</span></div><div><div class="fw-600 text-navy small">Wipro</div><div class="small text-muted-cb">1 jobs</div></div></a></div>
+      </div>
+    </div>
+  </div></section>
+{% endblock %}

@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Job Details — CareerBridge{% endblock %}
+{% block body_page %}job-details{% endblock %}
+{% block content %}
+<section class="page-hero py-4">
+    <div class="container"><div class="breadcrumb-cb"><a href="{% url 'careerbridge:home' %}">Home</a> / <a href="{% url 'careerbridge:jobs' %}">Jobs</a> / <span>Senior Software Engineer</span></div></div>
+  </section>
+  <section class="section-sm">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="cb-card p-4">
+            <div class="d-flex gap-3 gap-sm-4 align-items-start flex-wrap">
+              <div class="jd-logo"><svg width="44" height="44" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.5 2.6 30 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.8 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.9-2.2 5.4-4.7 7.1l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.6-.8-3.3-.8-5s.3-3.4.8-5l-7.9-6.1C1 16.3 0 20 0 23.7s1 7.4 2.6 11.1l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.3-5.7c-2.2 1.5-5.1 2.4-8.7 2.4-6.2 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg></div>
+              <div class="flex-grow-1">
+                <h1 class="jd-title">Senior Software Engineer</h1>
+                <div class="d-flex align-items-center gap-2 flex-wrap mb-2"><a href="{% url 'careerbridge:company_profile' %}" class="fw-600 text-navy">Google</a><i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i><span class="stars ms-1"><i class="bi bi-star-fill"></i></span><span class="small fw-bold">4.6</span><span class="small text-muted-cb">(12,480 reviews)</span></div>
+                <div class="job-meta mt-0">
+                  <span><i class="bi bi-geo-alt-fill"></i>Bengaluru</span><span><i class="bi bi-briefcase-fill"></i>3–6 Yrs</span><span><i class="bi bi-currency-rupee"></i>₹25 – 40 LPA</span><span><i class="bi bi-clock-history"></i>Posted 5 hours ago</span>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                  <span class="tag-chip tag-new"><i class="bi bi-briefcase"></i>Full Time</span>
+                  <span class="tag-chip tag-new"><i class="bi bi-laptop"></i>Hybrid</span>
+                  <span class="tag-chip tag-new"><i class="bi bi-diagram-3"></i>Engineering</span>
+                  <span class="tag-chip tag-top"><i class="bi bi-star-fill"></i>Top Hiring</span>
+                </div>
+              </div>
+            </div>
+            <div class="row g-3 mt-2">
+              <div class="col-6 col-md-3"><div class="jd-highlight"><i class="bi bi-cash-stack"></i><div class="v">₹25 – 40 LPA</div><div class="l">Salary</div></div></div>
+              <div class="col-6 col-md-3"><div class="jd-highlight"><i class="bi bi-award"></i><div class="v">3–6 Yrs</div><div class="l">Experience</div></div></div>
+              <div class="col-6 col-md-3"><div class="jd-highlight"><i class="bi bi-people"></i><div class="v">3</div><div class="l">Openings</div></div></div>
+              <div class="col-6 col-md-3"><div class="jd-highlight"><i class="bi bi-person-check"></i><div class="v">412</div><div class="l">Applicants</div></div></div>
+            </div>
+          </div>
+          <div class="cb-card p-4 mt-4 jd-content">
+            <h3 class="mt-0">Job Description</h3>
+            <p>Design and build large-scale distributed systems that power products used by billions of users worldwide.</p>
+            <p class="text-muted-cb">At <b>Google</b>, you will work with talented teams on high-impact initiatives. This role offers strong growth potential, exposure to modern tooling and the chance to solve meaningful problems at scale.</p>
+            <h3>Responsibilities</h3>
+            <ul><li>Own end-to-end delivery of Senior Software Engineer deliverables with high quality and predictable timelines.</li><li>Collaborate with cross-functional teams including product, design and QA to ship impactful features.</li><li>Participate in code/design reviews, mentoring and continuous improvement of team practices.</li><li>Analyze requirements, estimate effort and communicate risks proactively to stakeholders.</li><li>Drive operational excellence through monitoring, documentation and automation.</li></ul>
+            <h3>Required Qualifications</h3>
+            <ul><li>Bachelor’s or Master’s degree in a relevant discipline (Bachelor's Degree or equivalent).</li><li>3–6 Yrs of relevant professional experience.</li><li>Strong problem-solving skills with hands-on expertise in Java and Distributed Systems.</li><li>Excellent communication and collaboration skills in a fast-paced environment.</li></ul>
+            <h3>Required Skills</h3>
+            <div class="d-flex flex-wrap gap-2"><span class="skill-chip" style="font-size:13.5px;padding:6px 13px">Java</span><span class="skill-chip" style="font-size:13.5px;padding:6px 13px">Distributed Systems</span><span class="skill-chip" style="font-size:13.5px;padding:6px 13px">GCP</span><span class="skill-chip" style="font-size:13.5px;padding:6px 13px">Algorithms</span></div>
+            <h3>Benefits &amp; Perks</h3>
+            <div class="row g-2"><div class="col-sm-6"><div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i><span>Comprehensive health insurance</span></div></div><div class="col-sm-6"><div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i><span>Stock options &amp; RSUs</span></div></div><div class="col-sm-6"><div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i><span>Flexible hybrid work</span></div></div><div class="col-sm-6"><div class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i><span>Annual learning budget</span></div></div></div>
+          </div>
+          <div class="cb-card p-4 mt-4">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+              <div class="d-flex gap-3 align-items-center"><div class="co-logo-box"><svg width="32" height="32" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.5 2.6 30 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.8 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.9-2.2 5.4-4.7 7.1l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.6-.8-3.3-.8-5s.3-3.4.8-5l-7.9-6.1C1 16.3 0 20 0 23.7s1 7.4 2.6 11.1l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.3-5.7c-2.2 1.5-5.1 2.4-8.7 2.4-6.2 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg></div><div><h5 class="mb-1 fw-bold"><a href="{% url 'careerbridge:company_profile' %}" class="text-navy">Google</a> <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></h5><div class="small text-muted-cb">IT &amp; Software · 10,000+ employees · Mountain View, USA</div></div></div>
+              <a href="{% url 'careerbridge:company_profile' %}" class="btn btn-cb-outline btn-cb-sm">View Company</a>
+            </div>
+            <p class="mt-3 mb-0 text-muted-cb">Google is a global technology leader focused on improving the ways people connect with information. Our teams build products used by billions and our engineering culture values curiosity, ownership and inclusive collaboration.</p>
+          </div>
+          <h4 class="fw-bold mt-4 mb-3">Similar Jobs</h4>
+          <div class="row g-3"><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:15px;color:#007cc3;font-weight:500;letter-spacing:-.5px">Infosys<sup style="font-size:.35em">®</sup></span></a>
+      <button class="bookmark-btn " data-action="toggle-save" data-id="1"><i class="bi bi-bookmark"></i></button>
+    </div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">System Engineer</a></h3>
+    <div class="job-company mb-2">Infosys Limited <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0 mb-2" style="font-size:13.5px">
+      <span><i class="bi bi-geo-alt-fill"></i>Pune</span>
+      <span><i class="bi bi-briefcase-fill"></i>1–3 Yrs · Hybrid</span>
+      <span><i class="bi bi-currency-rupee"></i>₹6 – 12 LPA</span>
+    </div>
+    <div class="job-desc-preview">Provide L2/L3 technical support for enterprise infrastructure, troubleshoot incidents and ensure SLA compliance for global clients.</div>
+    <div class="d-flex flex-wrap gap-1 mt-3"><span class="skill-chip">IT Support</span><span class="skill-chip">Technical Support</span><span class="skill-chip">Linux</span></div>
+    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+      <span class="posted mt-0">2 hours ago</span>
+      <button class="btn btn-cb btn-xs px-3" data-action="apply" data-id="1" data-title="System Engineer">Apply Now</button>
+    </div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:12.299999999999999px;color:#000;font-weight:700;letter-spacing:-.6px">accenture<sup style="color:#a100ff;font-size:.8em">›</sup></span></a>
+      <button class="bookmark-btn " data-action="toggle-save" data-id="2"><i class="bi bi-bookmark"></i></button>
+    </div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Consultant – Technology</a></h3>
+    <div class="job-company mb-2">Accenture <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0 mb-2" style="font-size:13.5px">
+      <span><i class="bi bi-geo-alt-fill"></i>Bengaluru</span>
+      <span><i class="bi bi-briefcase-fill"></i>2–5 Yrs · Hybrid</span>
+      <span><i class="bi bi-currency-rupee"></i>₹12 – 25 LPA</span>
+    </div>
+    <div class="job-desc-preview">Partner with enterprise clients to design and deliver technology transformation roadmaps across cloud, data and digital platforms.</div>
+    <div class="d-flex flex-wrap gap-1 mt-3"><span class="skill-chip">Consulting</span><span class="skill-chip">Technology</span><span class="skill-chip">Cloud</span></div>
+    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+      <span class="posted mt-0">3 hours ago</span>
+      <span class="btn btn-cb-soft btn-xs">Applied</span>
+    </div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+      <a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><svg width="27" height="27" viewBox="0 0 23 23"><rect width="10.5" height="10.5" fill="#f25022"></rect><rect x="12" width="10.5" height="10.5" fill="#7fba00"></rect><rect y="12" width="10.5" height="10.5" fill="#00a4ef"></rect><rect x="12" y="12" width="10.5" height="10.5" fill="#ffb900"></rect></svg></a>
+      <button class="bookmark-btn " data-action="toggle-save" data-id="5"><i class="bi bi-bookmark"></i></button>
+    </div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Product Manager</a></h3>
+    <div class="job-company mb-2">Microsoft <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0 mb-2" style="font-size:13.5px">
+      <span><i class="bi bi-geo-alt-fill"></i>Hyderabad</span>
+      <span><i class="bi bi-briefcase-fill"></i>4–8 Yrs · Remote</span>
+      <span><i class="bi bi-currency-rupee"></i>₹30 – 50 LPA</span>
+    </div>
+    <div class="job-desc-preview">Own the product vision and roadmap for cloud developer tools, working closely with engineering, design and customers.</div>
+    <div class="d-flex flex-wrap gap-1 mt-3"><span class="skill-chip">Product Strategy</span><span class="skill-chip">Azure</span><span class="skill-chip">Agile</span></div>
+    <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+      <span class="posted mt-0">6 hours ago</span>
+      <button class="btn btn-cb btn-xs px-3" data-action="apply" data-id="5" data-title="Product Manager">Apply Now</button>
+    </div>
+  </div></div></div>
+        </div>
+        <div class="col-lg-4">
+          <div class="sticky-lg-top" style="top:96px">
+            <div class="apply-panel">
+              <div class="d-flex justify-content-between align-items-center mb-3"><span class="fw-bold text-navy">Apply for this job</span><span class="small text-muted-cb"><i class="bi bi-calendar3 me-1"></i>Closes 30 Jun 2025</span></div>
+              <div class="alert alert-success py-2 small mb-3"><i class="bi bi-check-circle-fill me-1"></i>You have applied to this job.</div><a href="{% url 'careerbridge:candidate_applications' %}" class="btn btn-cb-outline w-100 mb-2">Track Application</a>
+              <div class="d-flex gap-2">
+                <button class="btn btn-cb-outline flex-fill" data-action="toggle-save" data-id="4"><i class="bi bi-bookmark-check-fill text-cb me-1"></i>Saved</button>
+                <button class="btn btn-cb-outline" data-action="share-job" data-id="4" title="Share"><i class="bi bi-share"></i></button>
+                <button class="btn btn-cb-outline" data-action="report-job" title="Report"><i class="bi bi-flag"></i></button>
+              </div>
+              <hr class="my-3">
+              <div class="small d-flex justify-content-between py-1"><span class="text-muted-cb">Job Type</span><span class="fw-600">Full Time</span></div>
+              <div class="small d-flex justify-content-between py-1"><span class="text-muted-cb">Work Mode</span><span class="fw-600">Hybrid</span></div>
+              <div class="small d-flex justify-content-between py-1"><span class="text-muted-cb">Education</span><span class="fw-600">Bachelor's Degree</span></div>
+              <div class="small d-flex justify-content-between py-1"><span class="text-muted-cb">Industry</span><span class="fw-600">IT &amp; Software</span></div>
+              <div class="small d-flex justify-content-between py-1"><span class="text-muted-cb">Department</span><span class="fw-600">Engineering</span></div>
+            </div>
+            <div class="apply-panel mt-3">
+              <h6 class="fw-bold mb-2"><i class="bi bi-bell text-cb me-1"></i>Create a job alert</h6>
+              <p class="small text-muted-cb mb-3">Get notified when similar Engineering jobs are posted.</p>
+              <form data-form="job-alert"><input type="hidden" name="q" value="Senior Software Engineer"><input type="hidden" name="loc" value="Bengaluru"><button class="btn btn-cb-soft w-100">Create Alert</button></form>
+            </div>
+            <div class="alert alert-warning border-0 small mt-3 mb-0" style="background:#fff8e6"><i class="bi bi-shield-exclamation me-1"></i><b>Safety tip:</b> Never pay money for a job offer. Report suspicious activity to our support team.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="mobile-apply-bar d-lg-none">
+    <div class="d-flex align-items-center gap-2">
+      <div class="flex-grow-1"><div class="fw-bold text-navy">₹25 – 40 LPA</div><div class="small text-muted-cb">Bengaluru · 3–6 Yrs</div></div>
+      <button class="btn-icon" data-action="toggle-save" data-id="4"><i class="bi bi-bookmark-check-fill text-cb"></i></button>
+      <a href="{% url 'careerbridge:candidate_applications' %}" class="btn btn-cb-soft">Applied</a>
+    </div>
+  </div>
+  <div style="height:70px" class="d-lg-none"></div>
+{% endblock %}

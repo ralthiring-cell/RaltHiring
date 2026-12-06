@@ -1,0 +1,67 @@
+from django.urls import path
+
+from . import views
+
+app_name = "careerbridge"
+
+urlpatterns = [
+    # Public website
+    path("", views.home, name="home"),
+    path("jobs/", views.jobs, name="jobs"),
+    path("job-details/", views.job_details, name="job_details"),
+    path("advanced-search/", views.advanced_search, name="advanced_search"),
+    path("companies/", views.companies, name="companies"),
+    path("company-profile/", views.company_profile, name="company_profile"),
+    path("about/", views.about, name="about"),
+    path("contact/", views.contact, name="contact"),
+    path("faq/", views.faq, name="faq"),
+    path("pricing/", views.pricing, name="pricing"),
+    # Authentication
+    path("login/", views.login, name="login"),
+    path("register/", views.register, name="register"),
+    path("register/candidate/", views.register_candidate, name="register_candidate"),
+    path("register/employer/", views.register_employer, name="register_employer"),
+    path("forgot-password/", views.forgot_password, name="forgot_password"),
+    path("reset-password/", views.reset_password, name="reset_password"),
+    # Candidate dashboard
+    path("candidate/dashboard/", views.candidate_dashboard, name="candidate_dashboard"),
+    path("candidate/profile/", views.candidate_profile, name="candidate_profile"),
+    path(
+        "candidate/profile/edit/",
+        views.candidate_edit_profile,
+        name="candidate_edit_profile",
+    ),
+    path(
+        "candidate/applications/",
+        views.candidate_applications,
+        name="candidate_applications",
+    ),
+    path("candidate/saved-jobs/", views.candidate_saved_jobs, name="candidate_saved_jobs"),
+    path(
+        "candidate/recommended/",
+        views.candidate_recommended_jobs,
+        name="candidate_recommended_jobs",
+    ),
+    path("candidate/resume/", views.candidate_resume, name="candidate_resume"),
+    path(
+        "candidate/notifications/",
+        views.candidate_notifications,
+        name="candidate_notifications",
+    ),
+    # Employer dashboard
+    path("employer/dashboard/", views.employer_dashboard, name="employer_dashboard"),
+    path(
+        "employer/company/",
+        views.employer_company_profile,
+        name="employer_company_profile",
+    ),
+    path("employer/post-job/", views.employer_post_job, name="employer_post_job"),
+    path("employer/manage-jobs/", views.employer_manage_jobs, name="employer_manage_jobs"),
+    path("employer/applicants/", views.employer_applicants, name="employer_applicants"),
+    path(
+        "employer/applicant-details/",
+        views.employer_applicant_details,
+        name="employer_applicant_details",
+    ),
+    path("employer/edit-job/", views.employer_edit_job, name="employer_edit_job"),
+]

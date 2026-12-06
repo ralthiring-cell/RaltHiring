@@ -1,0 +1,71 @@
+{% extends "base_candidate.html" %}
+{% block title %}Recommended Jobs — CareerBridge{% endblock %}
+{% block body_page %}candidate-recommended-jobs{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Recommended Jobs</h4><p class="text-muted-cb mb-0 small">Personalized matches based on your skills, experience and preferences.</p></div></div>
+  <div class="cb-card p-3 mb-3 d-flex align-items-center gap-3 flex-wrap" style="background:#f3f8ff"><i class="bi bi-stars fs-4 text-cb"></i><div class="flex-grow-1 small">Matching against your skills: <b>React, TypeScript, Next.js, Tailwind CSS, Node.js</b></div><a href="{% url 'careerbridge:candidate_edit_profile' %}" class="btn btn-cb-soft btn-xs">Update Skills</a></div>
+  <div class="row g-3"><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:20.25px;color:#111;font-weight:800;position:relative;display:inline-block;padding:0 6px 6px">a<svg viewBox="0 0 60 12" style="position:absolute;left:-2%;bottom:0;width:104%;height:11px"><path d="M2 3C15 13 45 13 58 3" stroke="#ff9900" stroke-width="3.4" fill="none" stroke-linecap="round"></path></svg></span></a><div class="match-ring" style="--p:98"><span>98%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Full Stack Developer</a></h3>
+    <div class="job-company mb-2">Amazon <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Pune · Remote</span><span><i class="bi bi-currency-rupee"></i>₹20 – 45 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: React, Node.js</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="7">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="7" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:10.200000000000001px;color:#2874f0;font-weight:800;font-style:italic;letter-spacing:-.4px">Flipkart</span></a><div class="match-ring" style="--p:84"><span>84%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Frontend Developer (React)</a></h3>
+    <div class="job-company mb-2">Flipkart <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Bengaluru · Remote</span><span><i class="bi bi-currency-rupee"></i>₹14 – 24 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: React, JavaScript</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="8">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="8" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:10.200000000000001px;color:#00baf2;font-weight:800;;letter-spacing:-.4px">Paytm</span></a><div class="match-ring" style="--p:80"><span>80%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Intern – Software Development</a></h3>
+    <div class="job-company mb-2">Paytm <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Noida · On-site</span><span><i class="bi bi-currency-rupee"></i>₹3 – 6 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: Java, Data Structures</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="24">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="24" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><svg width="27" height="27" viewBox="0 0 23 23"><rect width="10.5" height="10.5" fill="#f25022"></rect><rect x="12" width="10.5" height="10.5" fill="#7fba00"></rect><rect y="12" width="10.5" height="10.5" fill="#00a4ef"></rect><rect x="12" y="12" width="10.5" height="10.5" fill="#ffb900"></rect></svg></a><div class="match-ring" style="--p:76"><span>76%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Product Manager</a></h3>
+    <div class="job-company mb-2">Microsoft <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Hyderabad · Remote</span><span><i class="bi bi-currency-rupee"></i>₹30 – 50 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: Product Strategy, Azure</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="5">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="5" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:10.200000000000001px;color:#0b3a8f;font-weight:800;;letter-spacing:-.4px">HCLTech</span></a><div class="match-ring" style="--p:76"><span>76%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">DevOps Engineer</a></h3>
+    <div class="job-company mb-2">HCLTech <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Noida · Remote</span><span><i class="bi bi-currency-rupee"></i>₹14 – 26 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: Docker, Kubernetes</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="14">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="14" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:10.200000000000001px;color:#fa0f00;font-weight:800;;letter-spacing:-.4px">Adobe</span></a><div class="match-ring" style="--p:76"><span>76%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Machine Learning Engineer</a></h3>
+    <div class="job-company mb-2">Adobe <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Bengaluru · Remote</span><span><i class="bi bi-currency-rupee"></i>₹28 – 50 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: PyTorch, NLP</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="16">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="16" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:10.200000000000001px;color:#813588;font-weight:800;;letter-spacing:-.4px">BYJU'S</span></a><div class="match-ring" style="--p:76"><span>76%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Content Writer</a></h3>
+    <div class="job-company mb-2">BYJU'S <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Bengaluru · Remote</span><span><i class="bi bi-currency-rupee"></i>₹5 – 9 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: Content Writing, SEO</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="19">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="19" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:10.200000000000001px;color:#00a1e0;font-weight:800;;letter-spacing:-.4px">salesforce</span></a><div class="match-ring" style="--p:76"><span>76%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Product Designer</a></h3>
+    <div class="job-company mb-2">Salesforce <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Hyderabad · Remote</span><span><i class="bi bi-currency-rupee"></i>₹24 – 42 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: Interaction Design, Figma</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="23">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="23" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div><div class="col-md-6 col-xl-4"><div class="job-grid-card">
+    <div class="d-flex justify-content-between align-items-start mb-3"><a href="{% url 'careerbridge:job_details' %}" class="co-logo-box"><span class="lg-text" style="font-size:15px;color:#007cc3;font-weight:500;letter-spacing:-.5px">Infosys<sup style="font-size:.35em">®</sup></span></a><div class="match-ring" style="--p:76"><span>76%</span></div></div>
+    <h3 class="job-title" style="font-size:17px"><a href="{% url 'careerbridge:job_details' %}">Cloud Support Engineer</a></h3>
+    <div class="job-company mb-2">Infosys Limited <i class="bi bi-patch-check-fill text-cb ms-1" title="Verified employer"></i></div>
+    <div class="job-meta flex-column gap-1 mt-0" style="font-size:13.5px"><span><i class="bi bi-geo-alt-fill"></i>Bengaluru · Remote</span><span><i class="bi bi-currency-rupee"></i>₹7 – 14 LPA</span></div>
+    <div class="small text-success fw-600 mt-2"><i class="bi bi-check2-circle me-1"></i>Matches your skills: AWS, Linux</div>
+    <div class="mt-auto pt-3 d-flex gap-2"><button class="btn btn-cb btn-xs flex-grow-1" data-action="apply" data-id="27">Apply Now</button><button class="btn btn-cb-outline btn-xs" data-action="dismiss-rec" data-id="27" title="Not interested"><i class="bi bi-x-lg"></i></button></div>
+  </div></div></div>
+{% endblock %}

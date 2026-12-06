@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CareerBridge — a modern job portal template. Connect, apply and grow your career.">
+<title>Resume Management — CareerBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="candidate-resume">
+<div id="dashShell"><div class="dash-wrap"><aside class="dash-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="dashSidebar"><div class="offcanvas-header d-lg-none border-bottom"><span class="fw-bold">CareerBridge</span><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button></div><div class="offcanvas-body p-0 d-flex flex-column">
+    <div class="side-head d-none d-lg-block"><a class="cb-logo" href="index.html"><svg width="38" height="34" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"></rect><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#1a6bf0" stroke-width="3.2" stroke-linecap="round"></path><circle cx="22" cy="23.5" r="8.2" fill="#fff"></circle><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg><div><div class="brand-name" style="font-size:21px">Career<span>Bridge</span></div></div></a></div>
+    <nav class="dash-nav flex-grow-1">
+      <div class="lbl">Candidate Menu</div>
+      <a class="dash-link " href="candidate-dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a><a class="dash-link " href="candidate-profile.html"><i class="bi bi-person-fill"></i>My Profile</a><a class="dash-link " href="candidate-edit-profile.html"><i class="bi bi-pencil-square"></i>Edit Profile</a><a class="dash-link " href="candidate-applications.html"><i class="bi bi-briefcase-fill"></i>My Applications<span class="badge">6</span></a><a class="dash-link " href="candidate-saved-jobs.html"><i class="bi bi-bookmark-fill"></i>Saved Jobs<span class="badge">4</span></a><a class="dash-link " href="candidate-recommended-jobs.html"><i class="bi bi-stars"></i>Recommended Jobs</a><a class="dash-link active" href="candidate-resume.html"><i class="bi bi-file-earmark-text-fill"></i>Resume Management</a><a class="dash-link " href="candidate-notifications.html"><i class="bi bi-bell-fill"></i>Notifications<span class="badge">2</span></a>
+      <div class="lbl mt-3">Account</div>
+      <a class="dash-link" href="index.html"><i class="bi bi-box-arrow-up-right"></i>Back to Website</a>
+      <a class="dash-link" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right"></i>Logout</a>
+    </nav>
+    <div class="p-3"><div class="p-3 rounded-4" style="background:linear-gradient(140deg,#1a6bf0,#0b2f86);color:#fff"><div class="fw-bold small mb-1">Profile strength</div><div class="small mb-2" style="color:#d5e4ff">78% complete</div><div class="progress-cb mb-2" style="background:rgba(255,255,255,.25)"><span style="width:78%;background:#fff"></span></div><a href="candidate-edit-profile.html" class="btn btn-light btn-xs w-100 text-cb fw-600">Complete Profile</a></div></div></div></aside><div class="dash-main"><div class="dash-topbar">
+    <button class="btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar"><i class="bi bi-list fs-5"></i></button>
+    <div class="flex-grow-1 min-w-0"><div class="dash-title text-truncate">Resume Management</div></div>
+    <div class="d-none d-md-block" style="width:260px"><div class="hs-field py-1 px-3 border rounded-3" style="border-color:var(--cb-border)!important"><i class="bi bi-search"></i><input type="text" placeholder="Search jobs..." id="dashSearch"></div></div>
+    <div class="dropdown"><button class="notif-btn" data-bs-toggle="dropdown"><i class="bi bi-bell"></i><span class="notif-badge">2</span></button>
+      <div class="dropdown-menu dropdown-menu-end notif-menu"><div class="notif-head"><strong>Notifications</strong><a class="small text-cb fw-600" data-action="mark-all-read" style="cursor:pointer">Mark all read</a></div><div style="max-height:320px;overflow:auto"><a class="notif-item unread" href="candidate-applications.html" data-action="notif-open" data-id="n1">
+    <span class="notif-ico" style="background:#e2f8ea;color:#17834a"><i class="bi bi-check2-circle"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">You have been shortlisted!</span><span class="d-block text-muted-cb" style="font-size:13px">Google shortlisted your application for Senior Software Engineer.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item unread" href="job-details.html" data-action="notif-open" data-id="n2">
+    <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">New job match: Full Stack Developer</span><span class="d-block text-muted-cb" style="font-size:13px">Amazon is hiring for a role matching your profile (92% match).</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">5 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item " href="candidate-applications.html" data-action="notif-open" data-id="n3">
+    <span class="notif-ico" style="background:#f2e9ff;color:#7c3aed"><i class="bi bi-calendar-event"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Interview scheduled</span><span class="d-block text-muted-cb" style="font-size:13px">Wipro scheduled a technical interview for Cloud Architect on Friday, 4:00 PM.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span>
+    </a><a class="notif-item " href="candidate-profile.html" data-action="notif-open" data-id="n4">
+    <span class="notif-ico" style="background:#fff4dc;color:#a56a00"><i class="bi bi-eye"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Profile viewed</span><span class="d-block text-muted-cb" style="font-size:13px">Your profile was viewed by 6 recruiters this week.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 days ago</span></span>
+    </a></div></div></div>
+    <div class="dropdown"><button class="user-chip" data-bs-toggle="dropdown"><span class="avatar avatar-sm">AS<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><span class="d-none d-sm-inline">Aarav Sharma</span><i class="bi bi-chevron-down small"></i></button>
+      <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
+        <li class="px-3 py-2 border-bottom mb-1"><div class="fw-bold">Aarav Sharma</div><div class="small text-muted-cb">aarav.sharma@example.com</div></li>
+        <li><a class="dropdown-item" href="candidate-profile.html"><i class="bi bi-person"></i>My Profile</a></li><li><a class="dropdown-item" href="candidate-resume.html"><i class="bi bi-file-earmark-text"></i>Resume</a></li>
+        <li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right text-danger"></i>Logout</a></li>
+      </ul></div></div><div class="dash-content"><div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Resume Management</h4><p class="text-muted-cb mb-0 small">Upload up to 5 resumes. Your primary resume is used for one-click applications.</p></div></div>
+  <div class="row g-3">
+    <div class="col-lg-7">
+      <div class="dash-card mb-3"><div class="head"><h5>Upload Resume</h5></div><div class="body">
+        <label class="dropzone d-block" id="dropzone"><input type="file" id="resumeInput" accept=".pdf,.doc,.docx" hidden=""><i class="bi bi-cloud-arrow-up fs-1 text-cb"></i><div class="fw-bold mt-2">Drag &amp; drop your resume here</div><div class="small text-muted-cb">or click to browse — PDF, DOC, DOCX up to 5 MB</div></label>
+        <div class="progress-cb mt-3 d-none" id="upProgress"><span style="width:0%"></span></div>
+      </div></div>
+      <div class="dash-card"><div class="head"><h5>My Resumes (2)</h5></div><div class="body">
+        <div class="resume-item mb-2"><div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div><div class="flex-grow-1 min-w-0"><div class="fw-600 text-truncate">Aarav_Sharma_Resume_2025.pdf</div><div class="small text-muted-cb">412 KB · Uploaded 10 May 2025</div></div><span class="tag-chip tag-remote">Primary</span><button class="btn-icon" style="width:36px;height:36px" data-action="preview-resume" data-id="r1"><i class="bi bi-eye"></i></button><button class="btn-icon" style="width:36px;height:36px;color:#d9383a" data-action="delete-resume" data-id="r1"><i class="bi bi-trash"></i></button></div><div class="resume-item mb-2"><div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div><div class="flex-grow-1 min-w-0"><div class="fw-600 text-truncate">Aarav_Sharma_Frontend_CV.pdf</div><div class="small text-muted-cb">298 KB · Uploaded 02 Apr 2025</div></div><button class="btn btn-cb-soft btn-xs" data-action="set-primary" data-id="r2">Set Primary</button><button class="btn-icon" style="width:36px;height:36px" data-action="preview-resume" data-id="r2"><i class="bi bi-eye"></i></button><button class="btn-icon" style="width:36px;height:36px;color:#d9383a" data-action="delete-resume" data-id="r2"><i class="bi bi-trash"></i></button></div>
+      </div></div>
+    </div>
+    <div class="col-lg-5">
+      <div class="dash-card"><div class="head"><h5>Resume Tips</h5></div><div class="body small">
+        <div class="d-flex gap-2 mb-3"><i class="bi bi-check2-circle text-success"></i><span>Keep it to 1–2 pages with clear section headings.</span></div><div class="d-flex gap-2 mb-3"><i class="bi bi-graph-up text-success"></i><span>Quantify achievements — numbers beat adjectives.</span></div><div class="d-flex gap-2 mb-3"><i class="bi bi-key text-success"></i><span>Mirror keywords from the job description.</span></div><div class="d-flex gap-2 mb-3"><i class="bi bi-file-earmark-pdf text-success"></i><span>Save as PDF to preserve formatting.</span></div><div class="d-flex gap-2 mb-3"><i class="bi bi-envelope text-success"></i><span>Use a professional email address.</span></div>
+      </div></div>
+      <div class="dash-card mt-3"><div class="head"><h5>Resume Score</h5></div><div class="body text-center"><div class="match-ring mx-auto mb-2" style="--p:82;width:86px;height:86px;font-size:20px"><span style="width:70px;height:70px">82%</span></div><div class="fw-bold">Good — could be stronger</div><p class="small text-muted-cb mb-3">Add measurable achievements and 2–3 more skills to reach 90%+.</p><a href="candidate-edit-profile.html" class="btn btn-cb-soft btn-xs">Improve Profile</a></div></div>
+    </div>
+  </div></div></div></div></div>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1090" id="toastBox"></div>
+<div class="modal fade" id="genericModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="genericTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="genericBody"></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

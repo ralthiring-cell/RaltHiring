@@ -1,0 +1,35 @@
+{% extends "base_candidate.html" %}
+{% block title %}My Profile — CareerBridge{% endblock %}
+{% block body_page %}candidate-profile{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">My Profile</h4><p class="text-muted-cb mb-0 small">This is how recruiters see your profile.</p></div><a href="{% url 'careerbridge:candidate_edit_profile' %}" class="btn btn-cb btn-cb-sm"><i class="bi bi-pencil me-1"></i>Edit Profile</a></div>
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="dash-card mb-3"><div class="body text-center">
+        <span class="avatar avatar-lg mx-auto mb-3">AS<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span>
+        <h5 class="fw-bold mb-1">Aarav Sharma</h5><div class="small text-muted-cb mb-2">Senior Frontend Developer | React • TypeScript • Next.js</div>
+        <div class="d-flex justify-content-center gap-2 mb-3"><span class="skill-chip">5 Years</span><span class="skill-chip">Bengaluru</span></div>
+        <div class="text-start small">
+          <div class="py-2 border-bottom d-flex gap-2"><i class="bi bi-envelope text-cb"></i>aarav.sharma@example.com</div>
+          <div class="py-2 border-bottom d-flex gap-2"><i class="bi bi-telephone text-cb"></i>+91 98765 43210</div>
+          <div class="py-2 border-bottom d-flex gap-2"><i class="bi bi-geo-alt text-cb"></i>Bengaluru, Karnataka</div>
+          <div class="py-2 d-flex gap-2"><i class="bi bi-linkedin text-cb"></i>linkedin.com/in/aaravsharma</div>
+        </div>
+        <div class="mt-3 text-start"><div class="d-flex justify-content-between small mb-1"><span>Profile Completion</span><b>78%</b></div><div class="progress-cb"><span style="width:78%"></span></div></div>
+      </div></div>
+      <div class="dash-card"><div class="head"><h5>Job Preferences</h5></div><div class="body small">
+        <div class="py-2 border-bottom"><div class="text-muted-cb">Preferred Roles</div><div class="fw-600">Frontend Developer, Full Stack Developer</div></div>
+        <div class="py-2 border-bottom"><div class="text-muted-cb">Preferred Locations</div><div class="fw-600">Bengaluru, Pune, Remote</div></div>
+        <div class="py-2 border-bottom"><div class="text-muted-cb">Expected Salary</div><div class="fw-600">₹22 LPA</div></div>
+        <div class="py-2"><div class="text-muted-cb">Notice Period</div><div class="fw-600">30 days</div></div>
+      </div></div>
+    </div>
+    <div class="col-lg-8">
+      <div class="dash-card mb-3"><div class="head"><h5>About Me</h5></div><div class="body"><p class="mb-0">Frontend engineer with 5 years of experience building scalable, accessible web applications using React, TypeScript and Next.js. Passionate about design systems, performance optimization and mentoring junior developers.</p></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Skills</h5><a href="{% url 'careerbridge:candidate_edit_profile' %}" class="small fw-600">Add skills</a></div><div class="body"><div class="d-flex flex-wrap gap-2"><span class="skill-tag">React</span><span class="skill-tag">TypeScript</span><span class="skill-tag">Next.js</span><span class="skill-tag">Tailwind CSS</span><span class="skill-tag">Node.js</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Git</span><span class="skill-tag">Jest</span></div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Work Experience</h5></div><div class="body"><div class="timeline"><div class="tl-item"><div class="fw-bold">Senior Frontend Developer</div><div class="small text-cb fw-600">FinEdge Technologies · Bengaluru</div><div class="small text-muted-cb mb-1">Jan 2022 – Present</div><p class="small mb-0">Leading a team of 5 engineers building the customer onboarding portal. Reduced page load time by 42% and improved conversion by 18%.</p></div><div class="tl-item"><div class="fw-bold">Frontend Developer</div><div class="small text-cb fw-600">WebCraft Labs · Pune</div><div class="small text-muted-cb mb-1">Jun 2019 – Dec 2021</div><p class="small mb-0">Built responsive dashboards and a shared component library used across 12 internal products.</p></div></div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Education</h5></div><div class="body"><div class="d-flex justify-content-between align-items-start py-2"><div><div class="fw-bold">B.Tech in Computer Science</div><div class="small text-muted-cb">VIT University, Vellore</div></div><div class="text-end small"><div class="fw-600">2015 – 2019</div><div class="text-muted-cb">8.6 CGPA</div></div></div></div></div>
+      <div class="dash-card"><div class="head"><h5>Resume</h5><a href="{% url 'careerbridge:candidate_resume' %}" class="small fw-600">Manage</a></div><div class="body"><div class="resume-item"><div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div><div class="flex-grow-1"><div class="fw-600">Aarav_Sharma_Resume_2025.pdf</div><div class="small text-muted-cb">412 KB · Uploaded 10 May 2025</div></div><span class="tag-chip tag-remote">Primary</span></div></div></div>
+    </div>
+  </div>
+{% endblock %}

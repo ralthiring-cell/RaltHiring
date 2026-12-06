@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CareerBridge — a modern job portal template. Connect, apply and grow your career.">
+<title>Edit Profile — CareerBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="candidate-edit-profile">
+<div id="dashShell"><div class="dash-wrap"><aside class="dash-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="dashSidebar"><div class="offcanvas-header d-lg-none border-bottom"><span class="fw-bold">CareerBridge</span><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#dashSidebar"></button></div><div class="offcanvas-body p-0 d-flex flex-column">
+    <div class="side-head d-none d-lg-block"><a class="cb-logo" href="index.html"><svg width="38" height="34" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"></rect><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#1a6bf0" stroke-width="3.2" stroke-linecap="round"></path><circle cx="22" cy="23.5" r="8.2" fill="#fff"></circle><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg><div><div class="brand-name" style="font-size:21px">Career<span>Bridge</span></div></div></a></div>
+    <nav class="dash-nav flex-grow-1">
+      <div class="lbl">Candidate Menu</div>
+      <a class="dash-link " href="candidate-dashboard.html"><i class="bi bi-grid-1x2-fill"></i>Dashboard</a><a class="dash-link " href="candidate-profile.html"><i class="bi bi-person-fill"></i>My Profile</a><a class="dash-link active" href="candidate-edit-profile.html"><i class="bi bi-pencil-square"></i>Edit Profile</a><a class="dash-link " href="candidate-applications.html"><i class="bi bi-briefcase-fill"></i>My Applications<span class="badge">6</span></a><a class="dash-link " href="candidate-saved-jobs.html"><i class="bi bi-bookmark-fill"></i>Saved Jobs<span class="badge">4</span></a><a class="dash-link " href="candidate-recommended-jobs.html"><i class="bi bi-stars"></i>Recommended Jobs</a><a class="dash-link " href="candidate-resume.html"><i class="bi bi-file-earmark-text-fill"></i>Resume Management</a><a class="dash-link " href="candidate-notifications.html"><i class="bi bi-bell-fill"></i>Notifications<span class="badge">2</span></a>
+      <div class="lbl mt-3">Account</div>
+      <a class="dash-link" href="index.html"><i class="bi bi-box-arrow-up-right"></i>Back to Website</a>
+      <a class="dash-link" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right"></i>Logout</a>
+    </nav>
+    <div class="p-3"><div class="p-3 rounded-4" style="background:linear-gradient(140deg,#1a6bf0,#0b2f86);color:#fff"><div class="fw-bold small mb-1">Profile strength</div><div class="small mb-2" style="color:#d5e4ff">78% complete</div><div class="progress-cb mb-2" style="background:rgba(255,255,255,.25)"><span style="width:78%;background:#fff"></span></div><a href="candidate-edit-profile.html" class="btn btn-light btn-xs w-100 text-cb fw-600">Complete Profile</a></div></div></div></aside><div class="dash-main"><div class="dash-topbar">
+    <button class="btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar"><i class="bi bi-list fs-5"></i></button>
+    <div class="flex-grow-1 min-w-0"><div class="dash-title text-truncate">Edit Profile</div></div>
+    <div class="d-none d-md-block" style="width:260px"><div class="hs-field py-1 px-3 border rounded-3" style="border-color:var(--cb-border)!important"><i class="bi bi-search"></i><input type="text" placeholder="Search jobs..." id="dashSearch"></div></div>
+    <div class="dropdown"><button class="notif-btn" data-bs-toggle="dropdown"><i class="bi bi-bell"></i><span class="notif-badge">2</span></button>
+      <div class="dropdown-menu dropdown-menu-end notif-menu"><div class="notif-head"><strong>Notifications</strong><a class="small text-cb fw-600" data-action="mark-all-read" style="cursor:pointer">Mark all read</a></div><div style="max-height:320px;overflow:auto"><a class="notif-item unread" href="candidate-applications.html" data-action="notif-open" data-id="n1">
+    <span class="notif-ico" style="background:#e2f8ea;color:#17834a"><i class="bi bi-check2-circle"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">You have been shortlisted!</span><span class="d-block text-muted-cb" style="font-size:13px">Google shortlisted your application for Senior Software Engineer.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item unread" href="job-details.html" data-action="notif-open" data-id="n2">
+    <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">New job match: Full Stack Developer</span><span class="d-block text-muted-cb" style="font-size:13px">Amazon is hiring for a role matching your profile (92% match).</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">5 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item " href="candidate-applications.html" data-action="notif-open" data-id="n3">
+    <span class="notif-ico" style="background:#f2e9ff;color:#7c3aed"><i class="bi bi-calendar-event"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Interview scheduled</span><span class="d-block text-muted-cb" style="font-size:13px">Wipro scheduled a technical interview for Cloud Architect on Friday, 4:00 PM.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span>
+    </a><a class="notif-item " href="candidate-profile.html" data-action="notif-open" data-id="n4">
+    <span class="notif-ico" style="background:#fff4dc;color:#a56a00"><i class="bi bi-eye"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Profile viewed</span><span class="d-block text-muted-cb" style="font-size:13px">Your profile was viewed by 6 recruiters this week.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 days ago</span></span>
+    </a></div></div></div>
+    <div class="dropdown"><button class="user-chip" data-bs-toggle="dropdown"><span class="avatar avatar-sm">AS<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><span class="d-none d-sm-inline">Aarav Sharma</span><i class="bi bi-chevron-down small"></i></button>
+      <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
+        <li class="px-3 py-2 border-bottom mb-1"><div class="fw-bold">Aarav Sharma</div><div class="small text-muted-cb">aarav.sharma@example.com</div></li>
+        <li><a class="dropdown-item" href="candidate-profile.html"><i class="bi bi-person"></i>My Profile</a></li><li><a class="dropdown-item" href="candidate-resume.html"><i class="bi bi-file-earmark-text"></i>Resume</a></li>
+        <li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right text-danger"></i>Logout</a></li>
+      </ul></div></div><div class="dash-content"><div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Edit Profile</h4><p class="text-muted-cb mb-0 small">Keep your profile updated to attract the right recruiters.</p></div><a href="candidate-profile.html" class="btn btn-cb-outline btn-cb-sm">Cancel</a></div>
+  <form data-form="profile-edit">
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="dash-card mb-3"><div class="head"><h5>Basic Information</h5></div><div class="body"><div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Full Name <span class="req">*</span></label><input class="form-control form-control-cb" name="name" value="Aarav Sharma" required=""></div>
+        <div class="col-md-6"><label class="form-label">Email <span class="req">*</span></label><input type="email" class="form-control form-control-cb" name="email" value="aarav.sharma@example.com" required=""></div>
+        <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control form-control-cb" name="phone" value="+91 98765 43210"></div>
+        <div class="col-md-6"><label class="form-label">Location</label><input class="form-control form-control-cb" name="location" value="Bengaluru, Karnataka"></div>
+        <div class="col-md-8"><label class="form-label">Headline</label><input class="form-control form-control-cb" name="headline" value="Senior Frontend Developer | React • TypeScript • Next.js"></div>
+        <div class="col-md-4"><label class="form-label">Total Experience</label><input class="form-control form-control-cb" name="exp" value="5 Years"></div>
+        <div class="col-12"><label class="form-label">Profile Summary</label><textarea class="form-control form-control-cb" rows="4" name="summary">Frontend engineer with 5 years of experience building scalable, accessible web applications using React, TypeScript and Next.js. Passionate about design systems, performance optimization and mentoring junior developers.</textarea></div>
+        <div class="col-md-4"><label class="form-label">LinkedIn</label><input class="form-control form-control-cb" name="linkedin" value="linkedin.com/in/aaravsharma"></div>
+        <div class="col-md-4"><label class="form-label">GitHub</label><input class="form-control form-control-cb" name="github" value="github.com/aaravsharma"></div>
+        <div class="col-md-4"><label class="form-label">Portfolio</label><input class="form-control form-control-cb" name="portfolio" value="aarav.dev"></div>
+      </div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Skills</h5></div><div class="body">
+        <div class="d-flex flex-wrap gap-2 mb-3" id="skillList"><span class="skill-tag">React<button type="button" data-action="remove-skill" data-i="0"><i class="bi bi-x"></i></button></span><span class="skill-tag">TypeScript<button type="button" data-action="remove-skill" data-i="1"><i class="bi bi-x"></i></button></span><span class="skill-tag">Next.js<button type="button" data-action="remove-skill" data-i="2"><i class="bi bi-x"></i></button></span><span class="skill-tag">Tailwind CSS<button type="button" data-action="remove-skill" data-i="3"><i class="bi bi-x"></i></button></span><span class="skill-tag">Node.js<button type="button" data-action="remove-skill" data-i="4"><i class="bi bi-x"></i></button></span><span class="skill-tag">REST APIs<button type="button" data-action="remove-skill" data-i="5"><i class="bi bi-x"></i></button></span><span class="skill-tag">Git<button type="button" data-action="remove-skill" data-i="6"><i class="bi bi-x"></i></button></span><span class="skill-tag">Jest<button type="button" data-action="remove-skill" data-i="7"><i class="bi bi-x"></i></button></span></div>
+        <div class="input-group" style="max-width:420px"><input class="form-control form-control-cb" id="newSkill" placeholder="Add a skill (e.g. GraphQL)"><button type="button" class="btn btn-cb" data-action="add-skill">Add</button></div>
+      </div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Work Experience</h5><button type="button" class="btn btn-cb-soft btn-xs" data-action="add-exp"><i class="bi bi-plus"></i> Add</button></div><div class="body" id="expList">
+        <div class="p-3 border rounded-3 mb-3"><div class="d-flex justify-content-between mb-2"><b class="small">Experience 1</b><button type="button" class="btn btn-xs text-danger" data-action="remove-exp" data-i="0"><i class="bi bi-trash"></i></button></div><div class="row g-2">
+          <div class="col-md-6"><input class="form-control form-control-cb" name="exp_role_0" value="Senior Frontend Developer" placeholder="Role"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="exp_company_0" value="FinEdge Technologies" placeholder="Company"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="exp_period_0" value="Jan 2022 – Present" placeholder="Jan 2022 – Present"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="exp_loc_0" value="Bengaluru" placeholder="Location"></div>
+          <div class="col-12"><textarea class="form-control form-control-cb" rows="2" name="exp_desc_0" placeholder="Key achievements">Leading a team of 5 engineers building the customer onboarding portal. Reduced page load time by 42% and improved conversion by 18%.</textarea></div></div></div><div class="p-3 border rounded-3 mb-3"><div class="d-flex justify-content-between mb-2"><b class="small">Experience 2</b><button type="button" class="btn btn-xs text-danger" data-action="remove-exp" data-i="1"><i class="bi bi-trash"></i></button></div><div class="row g-2">
+          <div class="col-md-6"><input class="form-control form-control-cb" name="exp_role_1" value="Frontend Developer" placeholder="Role"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="exp_company_1" value="WebCraft Labs" placeholder="Company"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="exp_period_1" value="Jun 2019 – Dec 2021" placeholder="Jan 2022 – Present"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="exp_loc_1" value="Pune" placeholder="Location"></div>
+          <div class="col-12"><textarea class="form-control form-control-cb" rows="2" name="exp_desc_1" placeholder="Key achievements">Built responsive dashboards and a shared component library used across 12 internal products.</textarea></div></div></div>
+      </div></div>
+      <div class="dash-card"><div class="head"><h5>Education</h5><button type="button" class="btn btn-cb-soft btn-xs" data-action="add-edu"><i class="bi bi-plus"></i> Add</button></div><div class="body" id="eduList">
+        <div class="p-3 border rounded-3 mb-3"><div class="d-flex justify-content-between mb-2"><b class="small">Education 1</b><button type="button" class="btn btn-xs text-danger" data-action="remove-edu" data-i="0"><i class="bi bi-trash"></i></button></div><div class="row g-2">
+          <div class="col-md-6"><input class="form-control form-control-cb" name="edu_deg_0" value="B.Tech in Computer Science" placeholder="Degree"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="edu_inst_0" value="VIT University, Vellore" placeholder="Institution"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="edu_period_0" value="2015 – 2019" placeholder="2015 – 2019"></div>
+          <div class="col-md-6"><input class="form-control form-control-cb" name="edu_grade_0" value="8.6 CGPA" placeholder="Grade / CGPA"></div></div></div>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="dash-card mb-3"><div class="head"><h5>Profile Photo</h5></div><div class="body text-center"><span class="avatar avatar-lg mx-auto mb-3 d-block">AS<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><input type="file" class="form-control form-control-cb" accept="image/*" id="photoInput"><div class="small text-muted-cb mt-2">JPG or PNG, max 2 MB</div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Job Preferences</h5></div><div class="body">
+        <div class="mb-3"><label class="form-label">Preferred Roles</label><input class="form-control form-control-cb" name="pref_roles" value="Frontend Developer, Full Stack Developer"></div>
+        <div class="mb-3"><label class="form-label">Preferred Locations</label><input class="form-control form-control-cb" name="pref_locs" value="Bengaluru, Pune, Remote"></div>
+        <div class="mb-3"><label class="form-label">Expected Salary (LPA)</label><input class="form-control form-control-cb" name="pref_sal" value="22"></div>
+        <div class="mb-3"><label class="form-label">Notice Period</label><select class="form-select form-select-cb" name="pref_notice"><option>Immediate</option><option>15 days</option><option selected="">30 days</option><option>60 days</option></select></div>
+      </div></div>
+      <div class="dash-card p-3"><button class="btn btn-cb w-100 py-2"><i class="bi bi-check2-circle me-1"></i>Save Changes</button><a href="candidate-profile.html" class="btn btn-cb-outline w-100 mt-2">Cancel</a></div>
+    </div>
+  </div></form></div></div></div></div>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1090" id="toastBox"></div>
+<div class="modal fade" id="genericModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="genericTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="genericBody"></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

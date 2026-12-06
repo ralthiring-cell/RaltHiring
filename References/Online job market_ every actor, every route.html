@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Online job market: every actor, every route</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#1b1c1e);--fg:light-dark(#1d1f21,#ececea);--mut:light-dark(#62656a,#a3a6ab);--line:light-dark(#8d9096,#7d8087);--stripe:light-dark(#f1efe9,#222427);--acc:light-dark(#185FA5,#85B7EB);--bad:light-dark(#A32D2D,#F09595);--bd:light-dark(#d6d3ca,#35373b);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);font-family:"Segoe UI",system-ui,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg)}
+header{padding:20px 20px 4px;max-width:900px}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+header p{margin:0;color:var(--mut);font-size:14px;line-height:1.55}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 6px;align-items:center}
+button{font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:transparent;color:var(--fg);cursor:pointer}
+button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.sp{flex:1}
+#desc{padding:4px 20px 10px;font-size:14px;line-height:1.5;min-height:42px;max-width:900px}
+.lg{display:flex;flex-wrap:wrap;gap:14px;padding:0 20px 12px;font-size:12px;color:var(--mut)}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--s);background:var(--f)}
+#wrap{overflow:auto;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);max-height:78vh}
+.teal{--f:light-dark(#E1F5EE,#085041);--s:light-dark(#0F6E56,#5DCAA5);--t:light-dark(#085041,#9FE1CB)}
+.purple{--f:light-dark(#EEEDFE,#3C3489);--s:light-dark(#534AB7,#AFA9EC);--t:light-dark(#3C3489,#CECBF6)}
+.coral{--f:light-dark(#FAECE7,#712B13);--s:light-dark(#993C1D,#F0997B);--t:light-dark(#712B13,#F5C4B3)}
+.gray{--f:light-dark(#F1EFE8,#444441);--s:light-dark(#5F5E5A,#B4B2A9);--t:light-dark(#444441,#D3D1C7)}
+.red{--f:light-dark(#FCEBEB,#791F1F);--s:light-dark(#A32D2D,#F09595);--t:light-dark(#791F1F,#F7C1C1)}
+.n rect{fill:var(--f);stroke:var(--s);stroke-width:1}
+.n text{fill:var(--t);font-size:11px;text-anchor:middle}
+.n.red rect{stroke-dasharray:4 3}
+.e{fill:none;stroke:var(--line);stroke-width:1.3;marker-end:url(#a)}
+.e.bad{stroke:var(--bad);stroke-dasharray:5 4}
+.e.gv{stroke-dasharray:2 4;opacity:.75}
+.e.on{stroke:var(--hl);stroke-width:2.6;stroke-dasharray:none;opacity:1}
+.dim{opacity:.09}
+.n,.e{transition:opacity .2s}
+.ph rect{fill:var(--stripe);stroke:var(--bd)}
+.ph text{fill:var(--fg);font-size:12px;font-weight:600;text-anchor:middle}
+.ln text{fill:var(--fg);font-size:12px}
+.ln rect{fill:var(--bg)}
+@media (prefers-reduced-motion:reduce){.n,.e{transition:none}}
+</style></head><body>
+<header><h1>Online job market: every actor, every route</h1>
+<p>Each row is an actor. Each column is a step from hiring need to first day. Pick a scenario to trace one route and dim everything else; drag or scroll to move around.</p></header>
+<div class="bar" id="bar"></div>
+<div id="desc"></div>
+<div class="lg">
+<span><i style="--f:light-dark(#E1F5EE,#085041);--s:light-dark(#0F6E56,#5DCAA5)"></i>Employer side</span>
+<span><i style="--f:light-dark(#EEEDFE,#3C3489);--s:light-dark(#534AB7,#AFA9EC)"></i>Platforms and tools</span>
+<span><i style="--f:light-dark(#FAECE7,#712B13);--s:light-dark(#993C1D,#F0997B)"></i>Job seekers and referrers</span>
+<span><i style="--f:light-dark(#F1EFE8,#444441);--s:light-dark(#5F5E5A,#B4B2A9)"></i>Governments and rules</span>
+<span><i style="--f:light-dark(#FCEBEB,#791F1F);--s:light-dark(#A32D2D,#F09595)"></i>Bad actors (dashed red routes)</span>
+</div>
+<div id="wrap"><svg id="svg" role="img" aria-label="Swimlane map of actors across the recruiting journey"></svg></div>
+<script>
+const LANES=[["Hiring manager","teal"],["HR, finance, leadership","teal"],["Recruiter, talent acquisition","teal"],["Agencies, search firms","teal"],["ATS and recruiting systems","purple"],["Job boards, aggregators","purple"],["Professional, social networks","purple"],["Employees, referrers","coral"],["Job seekers","coral"],["Students, freelancers, campus","coral"],["Assessment, AI, video tools","purple"],["Verification, payroll, EOR","purple"],["Governments, regulators","gray"],["Scammers, ghost posters, fraud","red"]];
+const PH=[[0,2,"Need and approval"],[3,5,"Define and publish"],[6,6,"Distribute"],[7,7,"Discover"],[8,8,"Apply"],[9,10,"Screen"],[11,13,"Interview"],[14,15,"Offer and verify"],[16,17,"Onboard"]];
+const N={A1:[0,0,"Spots a|hiring need"],A2:[1,1,"Approves budget|and headcount"],A3:[2,0,"Defines role|and skills"],I1:[2,12,"Labour and bias|rules apply"],A4:[3,2,"Drafts job|description"],A5:[4,4,"Opens|requisition"],A6:[5,4,"Publishes and|syndicates"],
+B1:[6,5,"Lists job,|aggregators copy"],B2:[6,6,"Promotes in|feeds, groups"],B3:[6,3,"Briefed, then|sources talent"],B4:[6,7,"Staff share|the role"],B5:[6,9,"Placement|drive notice"],B6:[6,13,"Ghost and|scam posts"],
+C1:[7,8,"Finds role via|search, alerts"],C2:[7,9,"Finds campus|or gig roles"],C3:[7,13,"Scammers lure|applicants"],
+D1:[8,8,"Applies with|resume"],D2:[8,9,"Applies or|bids on gigs"],D3:[8,3,"Submits vetted|profiles"],D4:[8,7,"Refers a|candidate"],D5:[8,13,"Fake, bot|applications"],I2:[8,12,"Privacy limits|on screening"],
+E1:[9,4,"Parses, dedupes,|ranks resumes"],E2:[9,10,"AI match and|knockout rules"],E3:[10,2,"Reviews, phone|screens"],E4:[10,8,"Takes tests,|assessments"],
+F1:[11,2,"Schedules|interview rounds"],F3:[12,10,"Video interview|platform"],F4:[12,8,"Attends|interviews"],F2:[13,0,"Interviews,|scores fit"],
+G2:[14,1,"Approves|compensation"],G1:[14,2,"Negotiates|offer"],H5:[14,4,"Rejected go to|talent pool"],G3:[15,8,"Accepts or|counters"],G4:[15,11,"Background, ID,|reference checks"],H3:[15,3,"Invoices|placement fee"],H1:[16,11,"Payroll, EOR,|visa support"],H2:[17,8,"Joins the|company"],H4:[17,12,"Tax, contract|compliance"]};
+const E=[["A1","A2","drac"],["A2","A3","drac"],["A3","A4","drac"],["I1","A4","drac","gv"],["A4","A5","drac"],["A5","A6","drac"],
+["A6","B1","d"],["A6","B2","d"],["A6","B3","a"],["A6","B4","r"],["A6","B5","c"],["A6","B6","s","bad"],
+["B1","C1","d"],["B2","C1","d"],["B3","D3","a"],["B4","D4","r"],["B5","C2","c"],["B6","C3","s","bad"],
+["C1","D1","d"],["C2","D2","c"],["C3","D1","s","bad"],
+["D1","E1","d"],["D5","E1","f","bad"],["D2","E3","c"],["D3","E3","a"],["D4","E3","r"],["I2","E1","df","gv"],
+["E1","E2","df"],["E2","E3","df"],["E3","E4","df"],["E4","F1","df"],["E3","F1","racf"],
+["F1","F3","df"],["F3","F4","df"],["F1","F4","racf"],["F1","F2","dracf"],["F4","F2","dracf"],
+["F2","G2","dracf"],["G2","G1","dracf"],["F2","H5","d","gv"],["G1","G3","dracf"],["G1","H3","a"],["G3","G4","dracf"],
+["G4","H1","drac"],["H1","H2","drac"],["H1","H4","drac","gv"]];
+const S={all:["All routes","Everything at once. Pick a scenario to trace a single route."],
+d:["Direct apply","The post goes live on boards and networks, candidates apply through the ATS, and ranking rules decide which resumes a recruiter ever sees."],
+r:["Referral","An employee shares the role and refers someone. The referral skips the ATS queue and lands straight with the recruiter."],
+a:["Agency","The employer briefs an agency. It sources and vets candidates, submits profiles directly to the recruiter, and invoices a fee on placement."],
+c:["Campus and gig","Placement drives and freelance marketplaces feed students and freelancers into a lighter, faster screening path."],
+s:["Scam and ghost jobs","Posts with no real hiring intent, or fake recruiters, pull in applicants and harvest their time and data."],
+f:["Fake candidates","Fraudulent or bot applications flow through the same pipeline. Verification is the last place they can be caught."]};
+const NW=108,NH=40,PX=124,LH=64,LW=160,HH=58,X0=LW+8;
+const W=X0+18*PX+10,H=HH+14*LH+10;
+const nx=c=>X0+c*PX,ny=l=>HH+l*LH+(LH-NH)/2;
+let h='<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="context-stroke"/></marker></defs>';
+LANES.forEach((l,i)=>{if(i%2===0)h+=`<rect x="0" y="${HH+i*LH}" width="${W}" height="${LH}" fill="var(--stripe)"/>`});
+PH.forEach(p=>{h+=`<g class="ph"><rect x="${nx(p[0])-6}" y="10" width="${(p[1]-p[0]+1)*PX-4}" height="34" rx="6"/><text x="${nx(p[0])-6+((p[1]-p[0]+1)*PX-4)/2}" y="31">${p[2]}</text></g>`});
+const touched={};
+E.forEach((e,i)=>{const a=N[e[0]],b=N[e[1]];let d;
+ if(a[0]===b[0]){const cx=nx(a[0])+NW/2;d=b[1]>a[1]?`M${cx} ${ny(a[1])+NH}V${ny(b[1])}`:`M${cx} ${ny(a[1])}V${ny(b[1])+NH}`}
+ else{const x1=nx(a[0])+NW,y1=ny(a[1])+NH/2,x2=nx(b[0]),y2=ny(b[1])+NH/2,mx=b[0]-a[0]===1?(x1+x2)/2:x2-(PX-NW)/2;d=y1===y2?`M${x1} ${y1}H${x2}`:`M${x1} ${y1}H${mx}V${y2}H${x2}`}
+ for(const t of e[2]){(touched[t]=touched[t]||new Set()).add(e[0]).add(e[1])}
+ h+=`<path class="e ${e[3]||""}" data-t="${e[2]}" d="${d}"/>`});
+Object.entries(N).forEach(([k,v])=>{const [c,l,t]=v,ls=t.split("|");
+ h+=`<g class="n ${LANES[l][1]}" data-k="${k}"><title>${LANES[l][0]}</title><rect x="${nx(c)}" y="${ny(l)}" width="${NW}" height="${NH}" rx="6"/><text x="${nx(c)+NW/2}" y="${ny(l)+16}">${ls[0]}</text><text x="${nx(c)+NW/2}" y="${ny(l)+30}">${ls[1]}</text></g>`});
+h+='<g id="lab">'+LANES.map((l,i)=>`<g class="ln"><rect x="0" y="${HH+i*LH}" width="${LW}" height="${LH}"/><text x="12" y="${HH+i*LH+LH/2+4}">${l[0]}</text><line x1="0" x2="${LW}" y1="${HH+i*LH+LH}" y2="${HH+i*LH+LH}" stroke="var(--bd)"/></g>`).join("")+`<rect x="0" y="0" width="${LW}" height="${HH}" fill="var(--bg)"/><text x="12" y="34" fill="var(--mut)" font-size="12">Actor</text></g>`;
+const svg=document.getElementById("svg"),wrap=document.getElementById("wrap");
+svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=h;
+let sc=0.85;
+function size(){svg.setAttribute("width",W*sc);svg.setAttribute("height",H*sc);lab()}
+function lab(){document.getElementById("lab").setAttribute("transform",`translate(${wrap.scrollLeft/sc},0)`)}
+wrap.addEventListener("scroll",lab);
+function pick(k){
+ document.querySelectorAll("#bar [data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===k));
+ document.getElementById("desc").textContent=S[k][1];
+ svg.style.setProperty("--hl",k==="s"||k==="f"?"var(--bad)":"var(--acc)");
+ svg.querySelectorAll(".e").forEach(p=>{const on=k!=="all"&&p.dataset.t.includes(k);p.classList.toggle("on",on);p.classList.toggle("dim",k!=="all"&&!on)});
+ svg.querySelectorAll(".n").forEach(n=>n.classList.toggle("dim",k!=="all"&&!touched[k].has(n.dataset.k)));
+}
+const bar=document.getElementById("bar");
+bar.innerHTML=Object.entries(S).map(([k,v])=>`<button data-s="${k}" aria-pressed="false">${v[0]}</button>`).join("")+'<span class="sp"></span><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="zf">Fit width</button>';
+bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.s)pick(b.dataset.s);
+ else if(b.id==="zo"){sc=Math.max(.3,sc-.15);size()}
+ else if(b.id==="zi"){sc=Math.min(1.6,sc+.15);size()}
+ else if(b.id==="zf"){sc=Math.max(.3,(wrap.clientWidth-4)/W);size()}});
+size();pick("all");
+</script></body></html>

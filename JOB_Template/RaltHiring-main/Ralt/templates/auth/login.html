@@ -1,0 +1,25 @@
+{% extends "base_auth.html" %}
+{% block title %}Login — CareerBridge{% endblock %}
+{% block body_page %}login{% endblock %}
+{% block content %}
+<div class="auth-left">
+    <div><a class="cb-logo" href="{% url 'careerbridge:home' %}"><svg width="42" height="38" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#fff"></rect><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#fff" stroke-width="3.2" stroke-linecap="round"></path><circle cx="22" cy="23.5" r="8.2" fill="#1a6bf0"></circle><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg><div><div class="brand-name" style="color:#fff">Career<span style="color:#bcd6ff">Bridge</span></div><div class="brand-tag" style="color:#d5e4ff">Connect • Apply • Grow</div></div></a>
+      <h2 class="mt-5">Welcome back!</h2><p style="color:#d5e4ff;max-width:440px">Login to continue your career journey and track your applications.</p>
+      <div class="feat"><i class="bi bi-briefcase"></i><span>Access 12,450+ verified jobs</span></div><div class="feat"><i class="bi bi-graph-up-arrow"></i><span>Track applications in real time</span></div><div class="feat"><i class="bi bi-bell"></i><span>Instant job alerts tailored to you</span></div>
+    </div>
+    <div style="position:relative;z-index:2"><div class="p-3 rounded-4" style="background:rgba(255,255,255,.12);max-width:440px"><div class="stars mb-2">★★★★★</div><p class="small mb-2">“I got 4 interview calls in my first week. CareerBridge made my job search effortless.”</p><div class="small fw-600">— Ananya Iyer, Frontend Developer</div></div></div>
+  </div>
+  <div class="auth-right"><div class="auth-card">
+    <h3 class="mb-1">Login</h3><p class="text-muted-cb mb-4">Enter your credentials to access your account</p>
+    <div class="d-flex gap-2 mb-4"><button type="button" class="role-tab active" data-action="login-role" data-role="candidate"><i class="bi bi-person me-1"></i>Candidate</button><button type="button" class="role-tab " data-action="login-role" data-role="employer"><i class="bi bi-buildings me-1"></i>Employer</button></div>
+    <form data-form="login">
+      <div class="mb-3"><label class="form-label">Email Address</label><input type="email" class="form-control form-control-cb" name="email" value="aarav.sharma@example.com" required=""></div>
+      <div class="mb-2 position-relative"><label class="form-label">Password</label><input type="password" class="form-control form-control-cb" name="password" value="demo12345" required="" style="padding-right:42px"><button type="button" class="pw-toggle" data-action="toggle-pw"><i class="bi bi-eye"></i></button></div>
+      <div class="d-flex justify-content-between align-items-center mb-4 mt-2"><label class="cb-check"><input type="checkbox" checked=""><span>Remember me</span></label><a href="{% url 'careerbridge:forgot_password' %}" class="small fw-600">Forgot password?</a></div>
+      <button class="btn btn-cb w-100 py-2">Login as Candidate</button>
+    </form>
+    <div class="d-flex align-items-center gap-3 my-4"><hr class="flex-grow-1"><span class="small text-muted-cb">or continue with</span><hr class="flex-grow-1"></div>
+    <div class="d-flex gap-2"><button class="btn btn-cb-outline flex-fill" data-action="social-login"><i class="bi bi-google me-2 text-danger"></i>Google</button><button class="btn btn-cb-outline flex-fill" data-action="social-login"><i class="bi bi-linkedin me-2 text-cb"></i>LinkedIn</button></div>
+    <p class="text-center small mt-4 mb-0">Don’t have an account? <a href="{% url 'careerbridge:register' %}" class="fw-600">Sign Up</a></p>
+  </div></div>
+{% endblock %}

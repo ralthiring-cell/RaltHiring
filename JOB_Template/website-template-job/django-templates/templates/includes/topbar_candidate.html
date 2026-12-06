@@ -1,0 +1,24 @@
+<div class="dash-topbar">
+    <button class="btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar"><i class="bi bi-list fs-5"></i></button>
+    <div class="flex-grow-1 min-w-0"><div class="dash-title text-truncate">{{ dash_title|default:"Candidate Dashboard" }}</div></div>
+    <div class="d-none d-md-block" style="width:260px"><div class="hs-field py-1 px-3 border rounded-3" style="border-color:var(--cb-border)!important"><i class="bi bi-search"></i><input type="text" placeholder="{{ dash_search|default:'Search jobs...' }}" id="dashSearch"></div></div>
+    <div class="dropdown"><button class="notif-btn" data-bs-toggle="dropdown"><i class="bi bi-bell"></i><span class="notif-badge">2</span></button>
+      <div class="dropdown-menu dropdown-menu-end notif-menu"><div class="notif-head"><strong>Notifications</strong><a class="small text-cb fw-600" data-action="mark-all-read" style="cursor:pointer">Mark all read</a></div><div style="max-height:320px;overflow:auto"><a class="notif-item unread" href="{% url 'careerbridge:candidate_applications' %}" data-action="notif-open" data-id="n1">
+    <span class="notif-ico" style="background:#e2f8ea;color:#17834a"><i class="bi bi-check2-circle"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">You have been shortlisted!</span><span class="d-block text-muted-cb" style="font-size:13px">Google shortlisted your application for Senior Software Engineer.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item unread" href="{% url 'careerbridge:job_details' %}" data-action="notif-open" data-id="n2">
+    <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">New job match: Full Stack Developer</span><span class="d-block text-muted-cb" style="font-size:13px">Amazon is hiring for a role matching your profile (92% match).</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">5 hours ago</span></span>
+    <span class="bg-cb rounded-circle mt-2" style="width:8px;height:8px;flex-shrink:0"></span></a><a class="notif-item " href="{% url 'careerbridge:candidate_applications' %}" data-action="notif-open" data-id="n3">
+    <span class="notif-ico" style="background:#f2e9ff;color:#7c3aed"><i class="bi bi-calendar-event"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Interview scheduled</span><span class="d-block text-muted-cb" style="font-size:13px">Wipro scheduled a technical interview for Cloud Architect on Friday, 4:00 PM.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span>
+    </a><a class="notif-item " href="{% url 'careerbridge:candidate_profile' %}" data-action="notif-open" data-id="n4">
+    <span class="notif-ico" style="background:#fff4dc;color:#a56a00"><i class="bi bi-eye"></i></span>
+    <span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Profile viewed</span><span class="d-block text-muted-cb" style="font-size:13px">Your profile was viewed by 6 recruiters this week.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 days ago</span></span>
+    </a></div></div></div>
+    <div class="dropdown"><button class="user-chip" data-bs-toggle="dropdown"><span class="avatar avatar-sm">AS<img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><span class="d-none d-sm-inline">Aarav Sharma</span><i class="bi bi-chevron-down small"></i></button>
+      <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
+        <li class="px-3 py-2 border-bottom mb-1"><div class="fw-bold">Aarav Sharma</div><div class="small text-muted-cb">aarav.sharma@example.com</div></li>
+        <li><a class="dropdown-item" href="{% url 'careerbridge:candidate_profile' %}"><i class="bi bi-person"></i>My Profile</a></li><li><a class="dropdown-item" href="{% url 'careerbridge:candidate_resume' %}"><i class="bi bi-file-earmark-text"></i>Resume</a></li>
+        <li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" data-action="logout" style="cursor:pointer"><i class="bi bi-box-arrow-right text-danger"></i>Logout</a></li>
+      </ul></div></div>

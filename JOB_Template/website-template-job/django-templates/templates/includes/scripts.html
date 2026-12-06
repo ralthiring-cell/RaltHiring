@@ -1,0 +1,5 @@
+{% load static %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% if use_chart %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endif %}
+<script>window.CB_URLS = { jobs: "{% url 'careerbridge:jobs' %}" };</script>
+<script src="{% static 'careerbridge/js/main.js' %}"></script>

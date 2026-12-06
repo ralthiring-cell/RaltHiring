@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Pricing — CareerBridge{% endblock %}
+{% block body_page %}pricing{% endblock %}
+{% block content %}
+<section class="page-hero text-center"><div class="container"><h1>Simple, transparent pricing</h1><p class="text-muted-cb mb-4">Free forever for candidates. Flexible plans for employers of every size.</p>
+    <div class="d-inline-flex align-items-center gap-2 bg-white p-1 rounded-pill border"><button class="btn btn-sm rounded-pill px-3 text-muted-cb" data-action="price-period" data-period="monthly">Monthly</button><button class="btn btn-sm rounded-pill px-3 btn-cb" data-action="price-period" data-period="yearly">Yearly <span class="badge bg-warning text-dark ms-1">-20%</span></button></div>
+  </div></section>
+  <section class="section-sm"><div class="container">
+    <div class="row g-4 justify-content-center"><div class="col-lg-4"><div class="price-card ">
+      
+      <h5 class="fw-bold">Starter</h5><p class="small text-muted-cb mb-3">For small teams hiring occasionally</p>
+      <div class="price-val">Free</div>
+      <div class="small text-muted-cb mb-4">No credit card required</div>
+      <ul class="list-unstyled mb-4"><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>2 active job postings</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Basic applicant tracking</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Company profile</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Email support</li></ul>
+      <a href="{% url 'careerbridge:register_employer' %}" class="btn btn-cb-outline w-100">Start Free</a>
+    </div></div><div class="col-lg-4"><div class="price-card popular">
+      <span class="ribbon">Most Popular</span>
+      <h5 class="fw-bold">Growth</h5><p class="small text-muted-cb mb-3">For growing teams hiring regularly</p>
+      <div class="price-val">₹3,999<small>/month</small></div>
+      <div class="small text-muted-cb mb-4">Billed annually</div>
+      <ul class="list-unstyled mb-4"><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>10 active job postings</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>AI candidate matching</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Applicant analytics</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Priority support</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Featured company page</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Interview scheduling</li></ul>
+      <a href="{% url 'careerbridge:register_employer' %}" class="btn btn-cb w-100">Choose Growth</a>
+    </div></div><div class="col-lg-4"><div class="price-card ">
+      
+      <h5 class="fw-bold">Enterprise</h5><p class="small text-muted-cb mb-3">For large organizations &amp; agencies</p>
+      <div class="price-val">₹11,999<small>/month</small></div>
+      <div class="small text-muted-cb mb-4">Billed annually</div>
+      <ul class="list-unstyled mb-4"><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Unlimited job postings</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Dedicated account manager</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Custom branding</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>ATS integration</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Bulk hiring tools</li><li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Advanced reports</li></ul>
+      <a href="{% url 'careerbridge:register_employer' %}" class="btn btn-cb-outline w-100">Contact Sales</a>
+    </div></div></div>
+    <div class="cb-card p-4 mt-5 overflow-auto"><h5 class="fw-bold mb-3">Plan Comparison</h5>
+      <table class="table table-cb"><thead><tr><th>Feature</th><th>Starter</th><th>Growth</th><th>Enterprise</th></tr></thead><tbody>
+      <tr><td class="fw-600">Active job postings</td><td>2</td><td>10</td><td>Unlimited</td></tr><tr><td class="fw-600">Candidate matching</td><td>—</td><td>✓</td><td>✓</td></tr><tr><td class="fw-600">Analytics</td><td>Basic</td><td>Advanced</td><td>Custom</td></tr><tr><td class="fw-600">Support</td><td>Email</td><td>Priority</td><td>Dedicated manager</td></tr><tr><td class="fw-600">ATS integration</td><td>—</td><td>—</td><td>✓</td></tr>
+      </tbody></table></div>
+    <div class="cb-card p-4 mt-4 text-center"><h5 class="fw-bold">Candidates always pay ₹0</h5><p class="text-muted-cb mb-3">Job search, applications, resume tools and alerts are free forever.</p><a href="{% url 'careerbridge:register_candidate' %}" class="btn btn-cb-soft">Create Candidate Account</a></div>
+  </div></section>
+{% endblock %}

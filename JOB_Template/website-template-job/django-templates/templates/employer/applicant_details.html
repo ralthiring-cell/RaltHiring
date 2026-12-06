@@ -1,0 +1,47 @@
+{% extends "base_employer.html" %}
+{% block title %}Applicant Details — CareerBridge{% endblock %}
+{% block body_page %}employer-applicant-details{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Applicant Details</h4><p class="text-muted-cb mb-0 small">Review the candidate profile, resume and take action.</p></div><a href="{% url 'careerbridge:employer_applicants' %}" class="btn btn-cb-outline btn-cb-sm"><i class="bi bi-arrow-left me-1"></i>Back to Applicants</a></div>
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="dash-card mb-3"><div class="body">
+        <div class="d-flex gap-3 align-items-start flex-wrap"><span class="avatar avatar-lg">RM<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div class="flex-grow-1">
+          <h5 class="fw-bold mb-1">Rohan Mehta</h5><div class="text-muted-cb small mb-2">Software Engineer at Persistent Systems</div>
+          <div class="d-flex flex-wrap gap-3 small"><span><i class="bi bi-geo-alt text-cb me-1"></i>Pune</span><span><i class="bi bi-briefcase text-cb me-1"></i>3 years</span><span><i class="bi bi-mortarboard text-cb me-1"></i>B.Tech, COEP Pune</span></div>
+          <div class="d-flex flex-wrap gap-2 mt-3"><span class="skill-chip">Java</span><span class="skill-chip">Spring Boot</span><span class="skill-chip">SQL</span><span class="skill-chip">Linux</span></div>
+        </div>
+        <div class="match-ring" style="--p:92;width:70px;height:70px"><span style="width:56px;height:56px">92%</span></div></div>
+      </div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Summary</h5></div><div class="body"><p class="mb-0">Backend engineer with 3 years of experience in Java and Spring Boot, supporting enterprise infrastructure and incident management.</p></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Resume</h5><span class="small text-muted-cb">Rohan_Mehta_Resume.pdf</span></div><div class="body">
+        <div class="p-4 rounded-3 border" style="background:#fafcff;min-height:280px">
+          <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3"><div class="d-flex align-items-center gap-3"><div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div><div><div class="fw-bold">Rohan Mehta</div><div class="small text-muted-cb">Software Engineer at Persistent Systems</div></div></div><button class="btn btn-cb-outline btn-xs" data-action="download-resume" data-id="ap1"><i class="bi bi-download me-1"></i>Download</button></div>
+          <h6 class="fw-bold">Experience</h6><p class="small text-muted-cb">Software Engineer at Persistent Systems — 3 years of professional experience.</p>
+          <h6 class="fw-bold">Education</h6><p class="small text-muted-cb mb-0">B.Tech, COEP Pune</p>
+        </div>
+      </div></div>
+      <div class="dash-card"><div class="head"><h5>Recruiter Notes</h5></div><div class="body">
+        <form data-form="applicant-note"><input type="hidden" name="id" value="ap1"><textarea class="form-control form-control-cb mb-2" rows="3" name="notes" placeholder="Add private notes about this candidate...">Strong Linux fundamentals. Good communication in screening call.</textarea><button class="btn btn-cb btn-cb-sm">Save Note</button></form>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="dash-card mb-3"><div class="head"><h5>Application Status</h5></div><div class="body">
+        <div class="mb-3"><span class="status-badge st-shortlisted"><i class="bi bi-dot"></i>Shortlisted</span></div>
+        <label class="form-label">Change Status</label><select class="form-select form-select-cb mb-3" id="apStatusSel"><option>Applied</option><option selected="">Shortlisted</option><option>Interview</option><option>Hired</option><option>Rejected</option></select>
+        <button class="btn btn-cb w-100 mb-2" data-action="save-ap-status" data-id="ap1">Update Status</button>
+        <div class="d-flex gap-2"><button class="btn btn-cb-outline flex-fill btn-cb-sm" data-action="applicant-status" data-id="ap1" data-status="Shortlisted"><i class="bi bi-check2-circle me-1"></i>Shortlist</button><button class="btn btn-cb-outline flex-fill btn-cb-sm text-danger" data-action="applicant-status" data-id="ap1" data-status="Rejected"><i class="bi bi-x-circle me-1"></i>Reject</button></div>
+      </div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Schedule Interview</h5></div><div class="body">
+        <form data-form="schedule-interview"><input type="hidden" name="id" value="ap1">
+          <div class="mb-2"><label class="form-label">Date</label><input type="date" class="form-control form-control-cb" name="date" required=""></div>
+          <div class="mb-2"><label class="form-label">Time</label><input type="time" class="form-control form-control-cb" name="time" required=""></div>
+          <div class="mb-3"><label class="form-label">Mode</label><select class="form-select form-select-cb" name="mode"><option>Video call</option><option>On-site</option><option>Phone</option></select></div>
+          <button class="btn btn-cb-soft w-100"><i class="bi bi-calendar-plus me-1"></i>Send Invite</button>
+        </form>
+      </div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Candidate Rating</h5></div><div class="body"><div class="d-flex gap-2 fs-4" id="ratingStars"><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="1" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="2" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="3" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="4" style="cursor:pointer"></i><i class="bi bi-star text-warning" data-action="rate-applicant" data-id="ap1" data-rate="5" style="cursor:pointer"></i></div><div class="small text-muted-cb mt-2">Applied for <b>System Engineer</b> · 2 hours ago</div></div></div>
+      <div class="dash-card"><div class="head"><h5>Other Applicants</h5></div><div class="body"><a href="{% url 'careerbridge:employer_applicant_details' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><span class="avatar avatar-sm">KV<img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div><div class="fw-600 text-navy small">Karan Verma</div><div class="small text-muted-cb">66% match</div></div></a><a href="{% url 'careerbridge:employer_applicant_details' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><span class="avatar avatar-sm">DM<img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div><div class="fw-600 text-navy small">Divya Menon</div><div class="small text-muted-cb">58% match</div></div></a></div></div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — CareerBridge{% endblock %}
+{% block body_page %}contact{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><div class="breadcrumb-cb"><a href="{% url 'careerbridge:home' %}">Home</a> / <span>Contact Us</span></div><h1>Contact Us</h1><p class="text-muted-cb mb-0">We’d love to hear from you. Our team typically replies within 4 business hours.</p></div></section>
+  <section class="section-sm"><div class="container"><div class="row g-4">
+    <div class="col-lg-4">
+      <div class="cb-card p-4 mb-3 d-flex gap-3"><div class="stat-icon" style="width:46px;height:46px;font-size:20px"><i class="bi bi-telephone"></i></div><div><h6 class="fw-bold mb-1">Call Us</h6><div class="fw-600 small">+91 80 4568 2200</div><div class="small text-muted-cb">Mon–Sat, 9 AM – 7 PM IST</div></div></div><div class="cb-card p-4 mb-3 d-flex gap-3"><div class="stat-icon" style="width:46px;height:46px;font-size:20px"><i class="bi bi-envelope"></i></div><div><h6 class="fw-bold mb-1">Email Us</h6><div class="fw-600 small">support@careerbridge.in</div><div class="small text-muted-cb">We reply within 4 hours</div></div></div><div class="cb-card p-4 mb-3 d-flex gap-3"><div class="stat-icon" style="width:46px;height:46px;font-size:20px"><i class="bi bi-geo-alt"></i></div><div><h6 class="fw-bold mb-1">Visit Us</h6><div class="fw-600 small">4th Floor, Prestige Tech Tower</div><div class="small text-muted-cb">Outer Ring Road, Bengaluru 560103</div></div></div><div class="cb-card p-4 mb-3 d-flex gap-3"><div class="stat-icon" style="width:46px;height:46px;font-size:20px"><i class="bi bi-chat-dots"></i></div><div><h6 class="fw-bold mb-1">Live Chat</h6><div class="fw-600 small">Available on dashboard</div><div class="small text-muted-cb">For registered users</div></div></div>
+    </div>
+    <div class="col-lg-8">
+      <form class="cb-card p-4" data-form="contact">
+        <h5 class="fw-bold mb-3">Send us a message</h5>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Full Name <span class="req">*</span></label><input class="form-control form-control-cb" name="name" required="" placeholder="Your name"></div>
+          <div class="col-md-6"><label class="form-label">Email <span class="req">*</span></label><input type="email" class="form-control form-control-cb" name="email" required="" placeholder="you@example.com"></div>
+          <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control form-control-cb" name="phone" placeholder="+91 98765 43210"></div>
+          <div class="col-md-6"><label class="form-label">Topic</label><select class="form-select form-select-cb" name="topic"><option>Job Seeker Support</option><option>Employer / Hiring</option><option>Billing &amp; Plans</option><option>Report a Job</option><option>Partnership</option></select></div>
+          <div class="col-12"><label class="form-label">Message <span class="req">*</span></label><textarea class="form-control form-control-cb" rows="5" name="message" required="" placeholder="How can we help you?"></textarea></div>
+          <div class="col-12"><button class="btn btn-cb px-4"><i class="bi bi-send me-1"></i>Send Message</button></div>
+        </div>
+      </form>
+      <div class="cb-card mt-3 overflow-hidden"><div style="height:180px;background:linear-gradient(120deg,#e8f0ff,#d5e4ff);display:flex;align-items:center;justify-content:center;position:relative"><i class="bi bi-geo-alt-fill fs-1 text-cb"></i><span class="badge bg-white text-navy position-absolute shadow-sm" style="bottom:14px">CareerBridge HQ — Bengaluru</span></div></div>
+    </div>
+  </div></div></section>
+{% endblock %}

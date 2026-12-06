@@ -1,0 +1,183 @@
+<footer class="cb-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <a class="cb-logo mb-3" href="{% url 'careerbridge:home' %}"
+          ><svg width="44" height="40" viewBox="0 0 44 40" fill="none">
+            <rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0" />
+            <path
+              d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9"
+              stroke="#4c93ff"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <circle cx="22" cy="23.5" r="8.2" fill="#fff" />
+            <path
+              d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9"
+              stroke="#1a6bf0"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              fill="none"
+            />
+          </svg>
+          <div>
+            <div class="brand-name">Career<span>Bridge</span></div>
+            <div class="brand-tag" style="color: #aab6cf">
+              Connect • Apply • Grow
+            </div>
+          </div></a
+        >
+        <p class="mt-3 mb-0" style="max-width: 230px; color: #b9c4da">
+          Your trusted job portal for a better career and brighter future.
+        </p>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>Quick Links</h6>
+        <a href="{% url 'careerbridge:jobs' %}">Jobs</a
+        ><a href="{% url 'careerbridge:companies' %}">Companies</a
+        ><a href="{% url 'careerbridge:faq' %}">Career Advice</a
+        ><a href="{% url 'careerbridge:about' %}">About Us</a
+        ><a href="{% url 'careerbridge:pricing' %}">Pricing</a>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>Support</h6>
+        <a href="{% url 'careerbridge:faq' %}">FAQ</a
+        ><a href="{% url 'careerbridge:contact' %}">Contact Us</a
+        ><a href="{% url 'careerbridge:faq' %}">Privacy Policy</a
+        ><a href="{% url 'careerbridge:faq' %}">Terms &amp; Conditions</a>
+      </div>
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>For Employers</h6>
+        <a href="{% url 'careerbridge:employer_post_job' %}">Post a Job</a
+        ><a href="{% url 'careerbridge:employer_dashboard' %}"
+          >Employer Dashboard</a
+        ><a href="{% url 'careerbridge:pricing' %}">Plans</a
+        ><a href="{% url 'careerbridge:login' %}">Employer Login</a>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6>Stay Connected</h6>
+        <div class="footer-social">
+          <a class="social-btn" href="#" aria-label="LinkedIn"
+            ><i class="bi bi-linkedin"></i></a
+          ><a class="social-btn" href="#" aria-label="Twitter / X"
+            ><i class="bi bi-twitter-x"></i></a
+          ><a class="social-btn" href="#" aria-label="YouTube"
+            ><i class="bi bi-youtube"></i></a
+          ><a class="social-btn" href="#" aria-label="Facebook"
+            ><i class="bi bi-facebook"></i></a
+          ><a class="social-btn" href="#" aria-label="Instagram"
+            ><i class="bi bi-instagram"></i
+          ></a>
+        </div>
+        <form class="footer-nl" data-form="newsletter">
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+          /><button type="submit" aria-label="Subscribe">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </form>
+        <div class="small mt-2" style="color: #8fa3c4">
+          Follow us for daily job updates.
+        </div>
+      </div>
+    </div>
+    <div class="footer-pages">
+      <h6>Explore All 31 Pages</h6>
+      <div class="row g-3">
+        <div class="col-lg-3 col-md-6">
+          <h6 class="mb-2" style="color: #fff; font-size: 14px">
+            Public Website
+          </h6>
+          <a href="{% url 'careerbridge:home' %}">Homepage</a
+          ><a href="{% url 'careerbridge:jobs' %}">Job Listing</a
+          ><a href="{% url 'careerbridge:job_details' %}">Job Details</a
+          ><a href="{% url 'careerbridge:advanced_search' %}">Advanced Search</a
+          ><a href="{% url 'careerbridge:companies' %}">Company Listing</a
+          ><a href="{% url 'careerbridge:company_profile' %}">Company Profile</a
+          ><a href="{% url 'careerbridge:about' %}">About Us</a
+          ><a href="{% url 'careerbridge:contact' %}">Contact Us</a
+          ><a href="{% url 'careerbridge:faq' %}">FAQ</a
+          ><a href="{% url 'careerbridge:pricing' %}">Pricing</a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="mb-2" style="color: #fff; font-size: 14px">
+            Authentication
+          </h6>
+          <a href="{% url 'careerbridge:login' %}">Login</a
+          ><a href="{% url 'careerbridge:register' %}">Registration Selection</a
+          ><a href="{% url 'careerbridge:register_candidate' %}"
+            >Candidate Registration</a
+          ><a href="{% url 'careerbridge:register_employer' %}"
+            >Employer Registration</a
+          ><a href="{% url 'careerbridge:forgot_password' %}">Forgot Password</a
+          ><a href="{% url 'careerbridge:reset_password' %}">Reset Password</a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="mb-2" style="color: #fff; font-size: 14px">
+            Candidate Dashboard
+          </h6>
+          <a href="{% url 'careerbridge:candidate_dashboard' %}">Dashboard</a
+          ><a href="{% url 'careerbridge:candidate_profile' %}"
+            >Candidate Profile</a
+          ><a href="{% url 'careerbridge:candidate_edit_profile' %}"
+            >Edit Profile</a
+          ><a href="{% url 'careerbridge:candidate_applications' %}"
+            >My Applications</a
+          ><a href="{% url 'careerbridge:candidate_saved_jobs' %}">Saved Jobs</a
+          ><a href="{% url 'careerbridge:candidate_recommended_jobs' %}"
+            >Recommended Jobs</a
+          ><a href="{% url 'careerbridge:candidate_resume' %}"
+            >Resume Management</a
+          ><a href="{% url 'careerbridge:candidate_notifications' %}"
+            >Notifications</a
+          >
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h6 class="mb-2" style="color: #fff; font-size: 14px">
+            Employer Dashboard
+          </h6>
+          <a href="{% url 'careerbridge:employer_dashboard' %}">Dashboard</a
+          ><a href="{% url 'careerbridge:employer_company_profile' %}"
+            >Company Profile</a
+          ><a href="{% url 'careerbridge:employer_post_job' %}"
+            >Post a New Job</a
+          ><a href="{% url 'careerbridge:employer_manage_jobs' %}"
+            >Manage Jobs</a
+          ><a href="{% url 'careerbridge:employer_applicants' %}">Applicants</a
+          ><a href="{% url 'careerbridge:employer_applicant_details' %}"
+            >Applicant Details</a
+          ><a href="{% url 'careerbridge:employer_edit_job' %}"
+            >Edit Posted Job</a
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div
+      class="container d-flex justify-content-between align-items-center flex-wrap gap-2"
+    >
+      <div>© 2025 CareerBridge. All rights reserved.</div>
+      <div class="tagline-end">
+        Dream. Apply. Achieve.
+        <svg
+          width="44"
+          height="10"
+          viewBox="0 0 44 10"
+          style="margin-left: 4px"
+        >
+          <path
+            d="M2 7C14 2 30 2 42 6"
+            stroke="#f6a723"
+            stroke-width="3"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</footer>

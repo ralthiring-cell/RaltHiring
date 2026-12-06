@@ -1,0 +1,55 @@
+{% extends "base_auth.html" %}
+{% block title %}Candidate Registration — CareerBridge{% endblock %}
+{% block body_page %}register-candidate{% endblock %}
+{% block content %}
+<div class="auth-left">
+    <div><a class="cb-logo" href="{% url 'careerbridge:home' %}"><svg width="42" height="38" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#fff"></rect><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#fff" stroke-width="3.2" stroke-linecap="round"></path><circle cx="22" cy="23.5" r="8.2" fill="#1a6bf0"></circle><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg><div><div class="brand-name" style="color:#fff">Career<span style="color:#bcd6ff">Bridge</span></div><div class="brand-tag" style="color:#d5e4ff">Connect • Apply • Grow</div></div></a>
+      <h2 class="mt-5">Start your career journey</h2><p style="color:#d5e4ff;max-width:440px">Create a profile that gets noticed by top recruiters.</p>
+      <div class="feat"><i class="bi bi-stars"></i><span>AI-matched job recommendations</span></div><div class="feat"><i class="bi bi-file-earmark-check"></i><span>Free resume management</span></div><div class="feat"><i class="bi bi-lightning"></i><span>One-click applications</span></div>
+    </div>
+    <div style="position:relative;z-index:2"><div class="p-3 rounded-4" style="background:rgba(255,255,255,.12);max-width:440px"><div class="stars mb-2">★★★★★</div><p class="small mb-2">“I got 4 interview calls in my first week. CareerBridge made my job search effortless.”</p><div class="small fw-600">— Ananya Iyer, Frontend Developer</div></div></div>
+  </div>
+  <div class="auth-right"><div class="auth-card" style="max-width:560px">
+    <h3 class="mb-1">Candidate Registration</h3><p class="text-muted-cb mb-4">Complete the steps below to create your free account</p>
+    <div class="stepper"><div class="step-dot active"><b>1</b>Account</div><div class="step-dot "><b>2</b>Profile</div><div class="step-dot "><b>3</b>Preferences</div></div>
+    <form data-form="register-candidate">
+      <div class="reg-step " data-step="1">
+        <div class="row g-3">
+          <div class="col-sm-6"><label class="form-label">First Name <span class="req">*</span></label><input class="form-control form-control-cb" name="fname" required=""></div>
+          <div class="col-sm-6"><label class="form-label">Last Name <span class="req">*</span></label><input class="form-control form-control-cb" name="lname" required=""></div>
+          <div class="col-12"><label class="form-label">Email <span class="req">*</span></label><input type="email" class="form-control form-control-cb" name="email" required=""></div>
+          <div class="col-sm-6"><label class="form-label">Password <span class="req">*</span></label><input type="password" class="form-control form-control-cb" name="password" minlength="6" required=""></div>
+          <div class="col-sm-6"><label class="form-label">Mobile <span class="req">*</span></label><input class="form-control form-control-cb" name="phone" required=""></div>
+        </div>
+      </div>
+      <div class="reg-step d-none" data-step="2">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label">Professional Headline</label><input class="form-control form-control-cb" name="headline" placeholder="e.g. Frontend Developer | React"></div>
+          <div class="col-sm-6"><label class="form-label">Current Location</label><input class="form-control form-control-cb" name="location" placeholder="Bengaluru"></div>
+          <div class="col-sm-6"><label class="form-label">Total Experience</label><select class="form-select form-select-cb" name="exp"><option>Fresher</option><option>1–3 Years</option><option>3–5 Years</option><option>5+ Years</option></select></div>
+          <div class="col-12"><label class="form-label">Key Skills</label><input class="form-control form-control-cb" name="skills" placeholder="React, Java, SQL (comma separated)"></div>
+          <div class="col-12"><label class="form-label">Resume (PDF/DOCX)</label><input type="file" class="form-control form-control-cb" name="resume" accept=".pdf,.doc,.docx"></div>
+        </div>
+      </div>
+      <div class="reg-step d-none" data-step="3">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label">Preferred Job Roles</label><input class="form-control form-control-cb" name="roles" placeholder="Frontend Developer, Full Stack"></div>
+          <div class="col-sm-6"><label class="form-label">Preferred Locations</label><input class="form-control form-control-cb" name="locs" placeholder="Bengaluru, Remote"></div>
+          <div class="col-sm-6"><label class="form-label">Expected Salary (LPA)</label><input class="form-control form-control-cb" name="sal" placeholder="18"></div>
+          <div class="col-12"><label class="form-label">Job Alerts</label><select class="form-select form-select-cb" name="alerts"><option>Daily alerts</option><option>Weekly digest</option><option>No alerts</option></select></div>
+          <div class="col-12"><label class="cb-check"><input type="checkbox" required=""><span>I agree to the Terms of Service &amp; Privacy Policy</span></label></div>
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-4">
+        
+        <button type="button" class="btn btn-cb flex-grow-1" data-action="reg-next">Continue</button>
+      </div>
+    </form>
+    <div class="d-flex align-items-center gap-3 my-4"><hr class="flex-grow-1"><span class="small text-muted-cb">or sign up with</span><hr class="flex-grow-1"></div>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-cb-outline flex-fill" data-action="social-login" data-provider="Google"><i class="bi bi-google me-2 text-danger"></i>Google</button>
+      <button type="button" class="btn btn-cb-outline flex-fill" data-action="social-login" data-provider="LinkedIn"><i class="bi bi-linkedin me-2 text-cb"></i>LinkedIn</button>
+    </div>
+    <p class="text-center small mt-4 mb-0">Already registered? <a href="{% url 'careerbridge:login' %}" class="fw-600">Login</a></p>
+  </div></div>
+{% endblock %}

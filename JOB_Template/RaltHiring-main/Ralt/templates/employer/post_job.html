@@ -1,0 +1,43 @@
+{% extends "base_employer.html" %}
+{% block title %}Post a New Job — CareerBridge{% endblock %}
+{% block body_page %}employer-post-job{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Post a New Job</h4><p class="text-muted-cb mb-0 small">Fill in the details below to publish your opening.</p></div></div><form data-form="post-job"><input type="hidden" name="id" value="">
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="dash-card mb-3"><div class="head"><h5>Basic Information</h5></div><div class="body"><div class="row g-3">
+        <div class="col-12"><label class="form-label">Job Title <span class="req">*</span></label><input class="form-control form-control-cb" name="title" value="" required="" placeholder="e.g. Senior Frontend Developer"></div>
+        <div class="col-md-4"><label class="form-label">Department</label><select class="form-select form-select-cb" name="dept"><option>Analytics</option><option>Cloud</option><option>Consulting</option><option>Content</option><option>Data Science</option><option>Design</option><option selected="">Engineering</option><option>Finance</option><option>Human Resources</option><option>Marketing</option><option>Product</option><option>Quality</option><option>Sales</option><option>Security</option></select></div>
+        <div class="col-md-4"><label class="form-label">Industry</label><select class="form-select form-select-cb" name="industry"><option>Banking &amp; Finance</option><option>Consulting</option><option>Consulting &amp; IT</option><option>E-Commerce</option><option>E-Commerce &amp; Cloud</option><option>Education</option><option>FinTech</option><option>Food Tech</option><option>Healthcare</option><option selected="">IT &amp; Software</option><option>Telecom</option></select></div>
+        <div class="col-md-4"><label class="form-label">Job Category</label><select class="form-select form-select-cb" name="category"><option selected="">IT &amp; Software</option><option>Marketing</option><option>Sales</option><option>Design</option><option>Finance</option><option>Healthcare</option><option>Education</option><option>Engineering</option></select></div>
+        <div class="col-md-4"><label class="form-label">Employment Type</label><select class="form-select form-select-cb" name="type"><option selected="">Full Time</option><option>Part Time</option><option>Contract</option><option>Internship</option></select></div>
+        <div class="col-md-4"><label class="form-label">Work Mode</label><select class="form-select form-select-cb" name="mode"><option selected="">On-site</option><option>Hybrid</option><option>Remote</option></select></div>
+        <div class="col-md-4"><label class="form-label">Openings</label><input type="number" min="1" class="form-control form-control-cb" name="openings" value="1"></div>
+      </div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Location, Experience &amp; Salary</h5></div><div class="body"><div class="row g-3">
+        <div class="col-md-4"><label class="form-label">City <span class="req">*</span></label><input class="form-control form-control-cb" name="loc" value="" required="" placeholder="Bengaluru"></div>
+        <div class="col-md-4"><label class="form-label">Min Experience (yrs)</label><input type="number" min="0" class="form-control form-control-cb" name="expMin" value="1"></div>
+        <div class="col-md-4"><label class="form-label">Max Experience (yrs)</label><input type="number" min="0" class="form-control form-control-cb" name="expMax" value="3"></div>
+        <div class="col-md-4"><label class="form-label">Min Salary (LPA)</label><input type="number" min="0" class="form-control form-control-cb" name="salMin" value="6"></div>
+        <div class="col-md-4"><label class="form-label">Max Salary (LPA)</label><input type="number" min="0" class="form-control form-control-cb" name="salMax" value="12"></div>
+        <div class="col-md-4"><label class="form-label">Education</label><select class="form-select form-select-cb" name="edu"><option selected="">Bachelor's Degree</option><option>Master's Degree</option><option>Diploma</option><option>Any Graduate</option></select></div>
+      </div></div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Description &amp; Requirements</h5></div><div class="body">
+        <div class="mb-3"><label class="form-label">Job Description <span class="req">*</span></label><textarea class="form-control form-control-cb" rows="4" name="desc" required="" placeholder="Describe the role, team and impact..."></textarea></div>
+        <div class="mb-3"><label class="form-label">Responsibilities (one per line)</label><textarea class="form-control form-control-cb" rows="4" name="responsibilities" placeholder="Own end-to-end feature delivery
+Collaborate with cross-functional teams"></textarea></div>
+        <div class="mb-3"><label class="form-label">Required Qualifications (one per line)</label><textarea class="form-control form-control-cb" rows="3" name="quals"></textarea></div>
+        <div><label class="form-label">Required Skills (comma separated) <span class="req">*</span></label><input class="form-control form-control-cb" name="skills" value="" required="" placeholder="React, TypeScript, REST APIs"></div>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="dash-card mb-3"><div class="head"><h5>Publish Settings</h5></div><div class="body">
+        <div class="mb-3"><label class="form-label">Application Deadline</label><input type="date" class="form-control form-control-cb" name="deadline" value=""></div>
+        <div class="mb-3"><label class="form-label">Visibility</label><select class="form-select form-select-cb" name="visibility"><option>Public</option><option>Internal only</option></select></div>
+        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="featuredSw" name="featured"><label class="form-check-label small fw-600" for="featuredSw">Feature this job on homepage</label></div>
+      </div></div>
+      <div class="dash-card mb-3"><div class="head"><h5>Live Preview</h5></div><div class="body"><div class="p-3 border rounded-3"><div class="fw-bold text-navy" id="pvTitle">Job Title</div><div class="small text-muted-cb">Infosys Limited</div><div class="job-meta flex-column gap-1 mt-2" style="font-size:13px"><span><i class="bi bi-geo-alt-fill"></i><span id="pvLoc">City</span></span><span><i class="bi bi-currency-rupee"></i><span id="pvSal">₹6 – 12 LPA</span></span></div></div></div></div>
+      <div class="dash-card p-3"><button class="btn btn-cb w-100 py-2 mb-2"><i class="bi bi-check2-circle me-1"></i>Publish Job</button><button type="button" class="btn btn-cb-outline w-100" data-action="save-draft">Save as Draft</button></div>
+    </div>
+  </div></form>
+{% endblock %}

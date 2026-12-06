@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CareerBridge — a modern job portal template. Connect, apply and grow your career.">
+<title>Companies — CareerBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="companies">
+<div id="publicShell">
+<header class="cb-header sticky-top">
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+<a class="cb-logo" href="index.html"><svg width="44" height="40" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"/><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#1a6bf0" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="23.5" r="8.2" fill="#fff"/><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><div><div class="brand-name">Career<span>Bridge</span></div><div class="brand-tag">Connect • Apply • Grow</div></div></a>
+<div class="d-flex align-items-center gap-2 order-lg-3">
+<div class="dropdown"><button class="notif-btn" data-bs-toggle="dropdown" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notif-badge">3</span></button><div class="dropdown-menu dropdown-menu-end notif-menu"><div class="notif-head"><strong class="text-navy">Notifications</strong><a class="small text-cb fw-600" href="candidate-notifications.html">View all</a></div><div style="max-height:340px;overflow:auto"><a class="notif-item unread" href="job-details.html"><span class="notif-ico" style="background:#e2f8ea;color:#17834a"><i class="bi bi-check2-circle"></i></span><span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Application shortlisted</span><span class="d-block text-muted-cb" style="font-size:13px">Your profile was shortlisted for Senior Software Engineer.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">2 hours ago</span></span></a><a class="notif-item unread" href="jobs.html"><span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span><span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">12 new jobs match your skills</span><span class="d-block text-muted-cb" style="font-size:13px">Fresh React and frontend roles posted today.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">5 hours ago</span></span></a><a class="notif-item" href="candidate-applications.html"><span class="notif-ico" style="background:#f2e9ff;color:#7c3aed"><i class="bi bi-calendar-event"></i></span><span class="flex-grow-1"><span class="d-block fw-600 text-navy" style="font-size:14px">Interview scheduled</span><span class="d-block text-muted-cb" style="font-size:13px">Google · Tomorrow at 10:30 AM.</span><span class="d-block text-muted-cb mt-1" style="font-size:12px">Yesterday</span></span></a></div></div></div>
+<div class="d-none d-lg-flex align-items-center gap-2"><a class="cb-login" href="login.html">Login</a><a class="cb-signup" href="register.html">Sign Up</a></div>
+<button class="navbar-toggler border-0 shadow-none ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+</div>
+<div class="collapse navbar-collapse order-lg-2" id="mainNav">
+<ul class="navbar-nav mx-lg-auto ms-lg-5 align-items-lg-center gap-lg-1">
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Jobs</a><ul class="dropdown-menu cb-dropdown"><li><a class="dropdown-item" href="jobs.html"><i class="bi bi-briefcase"></i>Browse All Jobs</a></li><li><a class="dropdown-item" href="advanced-search.html"><i class="bi bi-sliders"></i>Advanced Search</a></li><li><a class="dropdown-item" href="jobs.html"><i class="bi bi-house-door"></i>Remote Jobs</a></li><li><a class="dropdown-item" href="jobs.html"><i class="bi bi-mortarboard"></i>Fresher Jobs</a></li><li><a class="dropdown-item" href="jobs.html"><i class="bi bi-journal-code"></i>Internships</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="companies.html"><i class="bi bi-buildings"></i>Browse Companies</a></li></ul></li>
+<li class="nav-item"><a class="nav-link active" href="companies.html">Companies</a></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Career Advice</a><ul class="dropdown-menu cb-dropdown"><li><a class="dropdown-item" href="faq.html"><i class="bi bi-question-circle"></i>Career FAQs</a></li><li><a class="dropdown-item" href="pricing.html"><i class="bi bi-tag"></i>Pricing &amp; Plans</a></li><li><a class="dropdown-item" href="about.html"><i class="bi bi-info-circle"></i>About CareerBridge</a></li><li><a class="dropdown-item" href="contact.html"><i class="bi bi-headset"></i>Contact Support</a></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+</ul>
+<div class="d-lg-none mt-3 pb-2 d-flex gap-2"><a class="cb-login flex-fill text-center" href="login.html">Login</a><a class="cb-signup flex-fill text-center" href="register.html">Sign Up</a></div>
+</div>
+</div></nav>
+</header>
+<main id="publicMain"><section class="page-hero"><div class="container">
+    <div class="breadcrumb-cb"><a href="index.html">Home</a> / <span>Companies</span></div>
+    <h1>Browse Companies</h1><p class="text-muted-cb mb-4">Discover 25 verified employers hiring on CareerBridge</p>
+    <div class="row g-2">
+      <div class="col-md-6"><div class="hs-field bg-white rounded-3 border" style="border-color:var(--cb-border)!important"><i class="bi bi-search"></i><input type="text" id="coSearch" value="" placeholder="Search company name, industry or city..."></div></div>
+      <div class="col-md-3"><select class="form-select form-select-cb h-100" id="coIndustry"><option value="">All Industries</option><option>Banking &amp; Finance</option><option>Consulting</option><option>Consulting &amp; IT</option><option>E-Commerce</option><option>E-Commerce &amp; Cloud</option><option>Education</option><option>FinTech</option><option>Food Tech</option><option>Healthcare</option><option>IT &amp; Software</option><option>Telecom</option></select></div>
+      <div class="col-md-3"><select class="form-select form-select-cb h-100" id="coSort"><option value="rating" selected="">Top Rated</option><option value="jobs">Most Open Jobs</option><option value="name">Name (A–Z)</option></select></div>
+    </div>
+  </div></section>
+  <section class="section-sm"><div class="container">
+    <div class="results-bar"><div class="fw-600 text-navy">Showing <span class="text-cb" id="coCount">25</span> companies</div></div>
+    <div class="row g-3" id="coGrid"><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><svg width="30" height="30" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.5 2.6 30 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.2 17.8 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.4c-.5 2.9-2.2 5.4-4.7 7.1l7.3 5.7c4.3-4 6.9-9.9 6.9-17.1z"></path><path fill="#FBBC05" d="M10.5 28.7c-.5-1.6-.8-3.3-.8-5s.3-3.4.8-5l-7.9-6.1C1 16.3 0 20 0 23.7s1 7.4 2.6 11.1l7.9-6.1z"></path><path fill="#34A853" d="M24 48c6.5 0 12-2.1 16-5.8l-7.3-5.7c-2.2 1.5-5.1 2.4-8.7 2.4-6.2 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"></path></svg></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Google</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Organize the world's information and make it universally accessible.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.6</b> <span class="text-muted-cb">(12.5k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><svg width="27" height="27" viewBox="0 0 23 23"><rect width="10.5" height="10.5" fill="#f25022"></rect><rect x="12" width="10.5" height="10.5" fill="#7fba00"></rect><rect y="12" width="10.5" height="10.5" fill="#00a4ef"></rect><rect x="12" y="12" width="10.5" height="10.5" fill="#ffb900"></rect></svg></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Microsoft</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Empower every person and every organization to achieve more.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.5</b> <span class="text-muted-cb">(9.8k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#fa0f00;font-weight:800;;letter-spacing:-.4px">Adobe</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Adobe</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Changing the world through digital experiences.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.5</b> <span class="text-muted-cb">(4.3k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#00a1e0;font-weight:800;;letter-spacing:-.4px">salesforce</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Salesforce</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">The customer company.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.5</b> <span class="text-muted-cb">(3.9k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:20.25px;color:#111;font-weight:800;position:relative;display:inline-block;padding:0 6px 6px">a<svg viewBox="0 0 60 12" style="position:absolute;left:-2%;bottom:0;width:104%;height:11px"><path d="M2 3C15 13 45 13 58 3" stroke="#ff9900" stroke-width="3.4" fill="none" stroke-linecap="round"></path></svg></span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Amazon</a><div class="small text-muted-cb">E-Commerce &amp; Cloud</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Work hard, have fun, make history.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.3</b> <span class="text-muted-cb">(18.3k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#e4252b;font-weight:800;;letter-spacing:-.4px">Zoho</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Zoho</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Software that works for your business.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.3</b> <span class="text-muted-cb">(2.6k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#0072bc;font-weight:800;;letter-spacing:-.4px">Apollo</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Apollo Hospitals</a><div class="small text-muted-cb">Healthcare</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Touching lives, transforming care.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.3</b> <span class="text-muted-cb">(2.1k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:13.2px;color:#111;font-weight:800;letter-spacing:-.6px">Deloitte<span style="color:#86bc25">.</span></span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Deloitte India</a><div class="small text-muted-cb">Consulting</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Making an impact that matters.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.2</b> <span class="text-muted-cb">(6.4k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#2874f0;font-weight:800;font-style:italic;letter-spacing:-.4px">Flipkart</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Flipkart</a><div class="small text-muted-cb">E-Commerce</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">India’s homegrown e-commerce leader.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.2</b> <span class="text-muted-cb">(5.4k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#004c8f;font-weight:800;;letter-spacing:-.4px">HDFC</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">HDFC Bank</a><div class="small text-muted-cb">Banking &amp; Finance</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Understanding your needs, banking made simple.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.2</b> <span class="text-muted-cb">(8.1k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:15px;color:#e2001a;font-weight:700;letter-spacing:-1.5px">tcs</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">TCS</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Building on belief — technology that transforms businesses.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.1</b> <span class="text-muted-cb">(22.1k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:12.299999999999999px;color:#000;font-weight:700;letter-spacing:-.6px">accenture<sup style="color:#a100ff;font-size:.8em">›</sup></span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Accenture</a><div class="small text-muted-cb">Consulting &amp; IT</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Let there be change — technology with human ingenuity.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.1</b> <span class="text-muted-cb">(14.2k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#fc8019;font-weight:800;;letter-spacing:-.4px">Swiggy</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Swiggy</a><div class="small text-muted-cb">Food Tech</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Delivering convenience at the tap of a button.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.1</b> <span class="text-muted-cb">(3.2k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#0f62fe;font-weight:800;;letter-spacing:-.4px">IBM</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">IBM</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Let’s put smart to work.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.1</b> <span class="text-muted-cb">(8.9k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#b02a30;font-weight:800;;letter-spacing:-.4px">ICICI</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">ICICI Bank</a><div class="small text-muted-cb">Banking &amp; Finance</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Together we can build a better tomorrow.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4.1</b> <span class="text-muted-cb">(5.2k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:15px;color:#007cc3;font-weight:500;letter-spacing:-.5px">Infosys<sup style="font-size:.35em">®</sup></span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Infosys Limited</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Navigate your next with digital innovation.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4</b> <span class="text-muted-cb">(15.4k)</span></span>
+      <span class="text-cb fw-600">4 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#0b3a8f;font-weight:800;;letter-spacing:-.4px">HCLTech</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">HCLTech</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Supercharging progress for our people and planet.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4</b> <span class="text-muted-cb">(7.6k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#12abdb;font-weight:700;;letter-spacing:-.4px">Capgemini</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Capgemini</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Unleashing human energy through technology.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4</b> <span class="text-muted-cb">(6.9k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#e23744;font-weight:800;font-style:italic;letter-spacing:-.4px">zomato</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Zomato</a><div class="small text-muted-cb">Food Tech</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Better food for more people.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4</b> <span class="text-muted-cb">(2.8k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#c74634;font-weight:800;;letter-spacing:-.4px">ORACLE</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Oracle</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Hardware and software, engineered to work together.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4</b> <span class="text-muted-cb">(5.2k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#486aa8;font-weight:800;;letter-spacing:-.4px">TATA</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Tata Communications</a><div class="small text-muted-cb">Telecom</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Enabling a digital-first world.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>4</b> <span class="text-muted-cb">(1.7k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#0b5cab;font-weight:800;font-style:italic;letter-spacing:-.4px">Wipro</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Wipro</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Ambitions realized through technology.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>3.9</b> <span class="text-muted-cb">(9.8k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#1b4f9c;font-weight:700;;letter-spacing:-.4px">Cognizant</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Cognizant</a><div class="small text-muted-cb">IT &amp; Software</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Engineering modern business.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>3.9</b> <span class="text-muted-cb">(8.7k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#00baf2;font-weight:800;;letter-spacing:-.4px">Paytm</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">Paytm</a><div class="small text-muted-cb">FinTech</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">India’s leading payments &amp; financial services company.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>3.9</b> <span class="text-muted-cb">(2.4k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div><div class="col-sm-6 col-lg-4 col-xl-3"><div class="co-card">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      <a href="company-profile.html" class="co-logo-box flex-shrink-0"><span class="lg-text" style="font-size:10.200000000000001px;color:#813588;font-weight:800;;letter-spacing:-.4px">BYJU'S</span></a>
+      <div class="min-w-0"><a href="company-profile.html" class="fw-bold text-navy d-block text-truncate">BYJU'S</a><div class="small text-muted-cb">Education</div></div>
+    </div>
+    <p class="small text-muted-cb mb-3" style="min-height:42px">Making learning fun and effective.</p>
+    <div class="d-flex justify-content-between align-items-center small">
+      <span><span class="stars"><i class="bi bi-star-fill"></i></span> <b>3.7</b> <span class="text-muted-cb">(2.3k)</span></span>
+      <span class="text-cb fw-600">1 open jobs</span>
+    </div>
+  </div></div></div>
+  </div></section></main>
+<footer class="cb-footer">
+<div class="container">
+<div class="row g-4">
+<div class="col-lg-3 col-md-6"><a class="cb-logo mb-3" href="index.html"><svg width="44" height="40" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"/><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#4c93ff" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="23.5" r="8.2" fill="#fff"/><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><div><div class="brand-name">Career<span>Bridge</span></div><div class="brand-tag" style="color:#aab6cf">Connect • Apply • Grow</div></div></a><p class="mt-3 mb-0" style="max-width:230px;color:#b9c4da">Your trusted job portal for a better career and brighter future.</p></div>
+<div class="col-lg-2 col-md-6 col-6"><h6>Quick Links</h6><a href="jobs.html">Jobs</a><a href="companies.html">Companies</a><a href="faq.html">Career Advice</a><a href="about.html">About Us</a><a href="pricing.html">Pricing</a></div>
+<div class="col-lg-2 col-md-6 col-6"><h6>Support</h6><a href="faq.html">FAQ</a><a href="contact.html">Contact Us</a><a href="faq.html">Privacy Policy</a><a href="faq.html">Terms &amp; Conditions</a></div>
+<div class="col-lg-2 col-md-6 col-6"><h6>For Employers</h6><a href="employer-post-job.html">Post a Job</a><a href="employer-dashboard.html">Employer Dashboard</a><a href="pricing.html">Plans</a><a href="login.html">Employer Login</a></div>
+<div class="col-lg-3 col-md-6"><h6>Stay Connected</h6><div class="footer-social"><a class="social-btn" href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a><a class="social-btn" href="#" aria-label="Twitter / X"><i class="bi bi-twitter-x"></i></a><a class="social-btn" href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a class="social-btn" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a class="social-btn" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></div><form class="footer-nl" data-form="newsletter"><input type="email" name="email" placeholder="Enter your email address" required><button type="submit" aria-label="Subscribe"><i class="bi bi-send-fill"></i></button></form><div class="small mt-2" style="color:#8fa3c4">Follow us for daily job updates.</div></div>
+</div>
+<div class="footer-pages"><h6>Explore All 31 Pages</h6><div class="row g-3"><div class="col-lg-3 col-md-6"><h6 class="mb-2" style="color:#fff;font-size:14px">Public Website</h6><a href="index.html">Homepage</a><a href="jobs.html">Job Listing</a><a href="job-details.html">Job Details</a><a href="advanced-search.html">Advanced Search</a><a href="companies.html">Company Listing</a><a href="company-profile.html">Company Profile</a><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="faq.html">FAQ</a><a href="pricing.html">Pricing</a></div><div class="col-lg-3 col-md-6"><h6 class="mb-2" style="color:#fff;font-size:14px">Authentication</h6><a href="login.html">Login</a><a href="register.html">Registration Selection</a><a href="register-candidate.html">Candidate Registration</a><a href="register-employer.html">Employer Registration</a><a href="forgot-password.html">Forgot Password</a><a href="reset-password.html">Reset Password</a></div><div class="col-lg-3 col-md-6"><h6 class="mb-2" style="color:#fff;font-size:14px">Candidate Dashboard</h6><a href="candidate-dashboard.html">Dashboard</a><a href="candidate-profile.html">Candidate Profile</a><a href="candidate-edit-profile.html">Edit Profile</a><a href="candidate-applications.html">My Applications</a><a href="candidate-saved-jobs.html">Saved Jobs</a><a href="candidate-recommended-jobs.html">Recommended Jobs</a><a href="candidate-resume.html">Resume Management</a><a href="candidate-notifications.html">Notifications</a></div><div class="col-lg-3 col-md-6"><h6 class="mb-2" style="color:#fff;font-size:14px">Employer Dashboard</h6><a href="employer-dashboard.html">Dashboard</a><a href="employer-company-profile.html">Company Profile</a><a href="employer-post-job.html">Post a New Job</a><a href="employer-manage-jobs.html">Manage Jobs</a><a href="employer-applicants.html">Applicants</a><a href="employer-applicant-details.html">Applicant Details</a><a href="employer-edit-job.html">Edit Posted Job</a></div></div></div>
+</div>
+<div class="footer-bottom"><div class="container d-flex justify-content-between align-items-center flex-wrap gap-2"><div>© 2025 CareerBridge. All rights reserved.</div><div class="tagline-end">Dream. Apply. Achieve. <svg width="44" height="10" viewBox="0 0 44 10" style="margin-left:4px"><path d="M2 7C14 2 30 2 42 6" stroke="#f6a723" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></div></div>
+</footer>
+</div>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1090" id="toastBox"></div>
+<div class="modal fade" id="applyModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><div><h5 class="modal-title fw-bold mb-0">Apply for <span id="applyJobTitle" class="text-cb"></span></h5><div class="small text-muted-cb" id="applyJobMeta"></div></div><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><form data-form="apply" id="applyForm"><div class="modal-body"><input type="hidden" name="jobId" id="applyJobId"><div class="row g-3"><div class="col-md-6"><label class="form-label">Full Name <span class="req">*</span></label><input class="form-control form-control-cb" name="name" required></div><div class="col-md-6"><label class="form-label">Email <span class="req">*</span></label><input type="email" class="form-control form-control-cb" name="email" required></div><div class="col-md-6"><label class="form-label">Phone <span class="req">*</span></label><input class="form-control form-control-cb" name="phone" required></div><div class="col-md-6"><label class="form-label">Current Location</label><input class="form-control form-control-cb" name="location"></div><div class="col-md-6"><label class="form-label">Total Experience</label><select class="form-select form-select-cb" name="exp"><option>Fresher</option><option>1–3 Years</option><option>3–5 Years</option><option>5+ Years</option></select></div><div class="col-md-6"><label class="form-label">Notice Period</label><select class="form-select form-select-cb" name="notice"><option>Immediate</option><option>15 days</option><option>30 days</option><option>60+ days</option></select></div><div class="col-12"><label class="form-label">Resume <span class="req">*</span></label><select class="form-select form-select-cb" name="resume" required><option>My_Resume.pdf (Primary)</option><option>Upload a new resume</option></select></div><div class="col-12"><label class="form-label">Cover Letter / Message</label><textarea class="form-control form-control-cb" rows="3" name="cover" placeholder="Tell the recruiter why you're a great fit..."></textarea></div><div class="col-12"><label class="cb-check"><input type="checkbox" required> <span>I confirm that the information provided is accurate and I agree to share my profile with the employer.</span></label></div></div></div><div class="modal-footer"><button type="button" class="btn btn-cb-outline" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-cb"><i class="bi bi-send me-1"></i>Submit Application</button></div></form></div></div></div>
+<div class="modal fade" id="genericModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="genericTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body" id="genericBody"></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
