@@ -1,0 +1,64 @@
+<div class="dash-topbar">
+  <button class="btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#dashSidebar"><i class="bi bi-list fs-5"></i></button>
+  <div class="flex-grow-1 min-w-0"><div class="dash-title text-truncate">{{ dash_title|default:"Candidate Dashboard" }}</div></div>
+  <div class="d-none d-md-block" style="width:260px">
+    <div class="hs-field py-1 px-3 border rounded-3" style="border-color:var(--cb-border)!important">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="{{ dash_search|default:'Search jobs...' }}" id="dashSearch">
+    </div>
+  </div>
+  <div class="dropdown">
+    <button class="notif-btn" data-bs-toggle="dropdown" aria-label="Notifications">
+      <i class="bi bi-bell"></i>
+      {% if candidate_unread_notifs_count %}<span class="notif-badge">{{ candidate_unread_notifs_count }}</span>{% endif %}
+    </button>
+    <div class="dropdown-menu dropdown-menu-end notif-menu">
+      <div class="notif-head">
+        <strong>Notifications</strong>
+        <a class="small text-cb fw-600" href="{% url 'ralthiring:candidate_notifications' %}">View all</a>
+      </div>
+      <div style="max-height:320px;overflow:auto">
+        {% for notif in candidate_recent_notifs %}
+          <a class="notif-item{% if not notif.is_read %} unread{% endif %}" href="{{ notif.action_url|default:'/candidate/notifications/' }}">
+            <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
+            <span class="flex-grow-1">
+              <span class="d-block fw-600 text-navy" style="font-size:14px">{{ notif.title }}</span>
+              <span class="d-block text-muted-cb" style="font-size:13px">{{ notif.message }}</span>
+              <span class="d-block text-muted-cb mt-1" style="font-size:12px">{{ notif.created_at|timesince }} ago</span>
+            </span>
+          </a>
+        {% empty %}
+          <div class="p-4 text-center small text-muted-cb">No notifications yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="dropdown">
+    <button class="user-chip" data-bs-toggle="dropdown" type="button">
+      <span class="avatar avatar-sm">
+        {{ nav_user_initials }}
+        {% if nav_user_photo_url %}<img src="{{ nav_user_photo_url }}" alt="{{ nav_user_name }}">{% endif %}
+      </span>
+      <span class="d-none d-sm-inline">{{ nav_user_name }}</span>
+      <i class="bi bi-chevron-down small"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
+      <li class="px-3 py-2 border-bottom mb-1">
+        <div class="fw-bold">{{ nav_user_name }}</div>
+        <div class="small text-muted-cb">{{ nav_user_email }}</div>
+      </li>
+      <li><a class="dropdown-item" href="{% url 'ralthiring:candidate_profile' %}"><i class="bi bi-person"></i>My Profile</a></li>
+      <li><a class="dropdown-item" href="{% url 'ralthiring:candidate_resume' %}"><i class="bi bi-file-earmark-text"></i>Resume</a></li>
+      <li><a class="dropdown-item" href="{% url 'ralthiring:candidate_saved_jobs' %}"><i class="bi bi-bookmark"></i>Saved Jobs</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li>
+        <form method="post" action="{% url 'ralthiring:logout' %}" class="m-0">
+          {% csrf_token %}
+          <button type="submit" class="dropdown-item text-danger border-0 bg-transparent w-100 text-start" data-action="logout-form">
+            <i class="bi bi-box-arrow-right text-danger"></i>Logout
+          </button>
+        </form>
+      </li>
+    </ul>
+  </div>
+</div>

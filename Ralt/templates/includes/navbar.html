@@ -1,0 +1,80 @@
+<header class="cb-header sticky-top">
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+<a class="cb-logo" href="{% url 'ralthiring:home' %}"><svg width="44" height="40" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#1a6bf0"/><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#1a6bf0" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="23.5" r="8.2" fill="#fff"/><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#1a6bf0" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><div><div class="brand-name">Ralt<span>Hiring</span></div><div class="brand-tag">Connect • Apply • Grow</div></div></a>
+<div class="d-flex align-items-center gap-2 order-lg-3">
+{% if request.user.is_authenticated %}
+  {% if request.user.role == 'job_seeker' %}
+  <div class="dropdown">
+    <button class="notif-btn" data-bs-toggle="dropdown" aria-label="Notifications">
+      <i class="bi bi-bell"></i>
+      {% if candidate_unread_notifs_count %}<span class="notif-badge">{{ candidate_unread_notifs_count }}</span>{% endif %}
+    </button>
+    <div class="dropdown-menu dropdown-menu-end notif-menu">
+      <div class="notif-head"><strong class="text-navy">Notifications</strong><a class="small text-cb fw-600" href="{% url 'ralthiring:candidate_notifications' %}">View all</a></div>
+      <div style="max-height:340px;overflow:auto">
+        {% for notif in candidate_recent_notifs %}
+          <a class="notif-item{% if not notif.is_read %} unread{% endif %}" href="{{ notif.action_url|default:'/candidate/notifications/' }}">
+            <span class="notif-ico" style="background:#e7efff;color:#1856c9"><i class="bi bi-bell"></i></span>
+            <span class="flex-grow-1">
+              <span class="d-block fw-600 text-navy" style="font-size:14px">{{ notif.title }}</span>
+              <span class="d-block text-muted-cb" style="font-size:13px">{{ notif.message }}</span>
+              <span class="d-block text-muted-cb mt-1" style="font-size:12px">{{ notif.created_at|timesince }} ago</span>
+            </span>
+          </a>
+        {% empty %}
+          <div class="p-4 text-center small text-muted-cb">No notifications yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  <div class="dropdown" id="navAuthUserDesktop">
+    <button class="user-chip" data-bs-toggle="dropdown" type="button">
+      <span class="avatar avatar-sm">
+        {{ nav_user_initials }}
+        {% if nav_user_photo_url %}<img src="{{ nav_user_photo_url }}" alt="{{ nav_user_name }}">{% endif %}
+      </span>
+      <span class="d-none d-sm-inline">{{ nav_user_name }}</span>
+      <i class="bi bi-chevron-down small"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end cb-dropdown">
+      <li class="px-3 py-2 border-bottom mb-1"><div class="fw-bold">{{ nav_user_name }}</div><div class="small text-muted-cb">{{ nav_user_email }}</div></li>
+      {% if request.user.role == 'employer' %}
+        <li><a class="dropdown-item" href="{% url 'ralthiring:employer_dashboard' %}"><i class="bi bi-speedometer2"></i>Dashboard</a></li>
+        <li><a class="dropdown-item" href="{% url 'ralthiring:employer_company_profile' %}"><i class="bi bi-building"></i>Company Profile</a></li>
+      {% else %}
+        <li><a class="dropdown-item" href="{% url 'ralthiring:candidate_dashboard' %}"><i class="bi bi-speedometer2"></i>Dashboard</a></li>
+        <li><a class="dropdown-item" href="{% url 'ralthiring:candidate_profile' %}"><i class="bi bi-person"></i>My Profile</a></li>
+        <li><a class="dropdown-item" href="{% url 'ralthiring:candidate_saved_jobs' %}"><i class="bi bi-bookmark"></i>Saved Jobs</a></li>
+      {% endif %}
+      <li><hr class="dropdown-divider"></li>
+      <li>
+        <form method="post" action="{% url 'ralthiring:logout' %}" class="m-0">
+          {% csrf_token %}
+          <button type="submit" class="dropdown-item text-danger border-0 bg-transparent w-100 text-start" data-action="logout-form">
+            <i class="bi bi-box-arrow-right text-danger"></i>Logout
+          </button>
+        </form>
+      </li>
+    </ul>
+  </div>
+{% else %}
+  <div class="d-none d-lg-flex align-items-center gap-2" id="navAuthGuestDesktop"><a class="cb-login" href="{% url 'ralthiring:login' %}">Login</a><a class="cb-signup" href="{% url 'ralthiring:register' %}">Sign Up</a></div>
+  <div class="dropdown d-none" id="navAuthUserDesktop"></div>
+{% endif %}
+<button class="navbar-toggler border-0 shadow-none ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+</div>
+<div class="collapse navbar-collapse order-lg-2" id="mainNav">
+<ul class="navbar-nav mx-lg-auto ms-lg-5 align-items-lg-center gap-lg-1">
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Jobs</a><ul class="dropdown-menu cb-dropdown"><li><a class="dropdown-item" href="{% url 'ralthiring:jobs' %}"><i class="bi bi-briefcase"></i>Browse All Jobs</a></li><li><a class="dropdown-item" href="{% url 'ralthiring:advanced_search' %}"><i class="bi bi-sliders"></i>Advanced Search</a></li><li><a class="dropdown-item" href="{% url 'ralthiring:jobs' %}"><i class="bi bi-house-door"></i>Remote Jobs</a></li><li><a class="dropdown-item" href="{% url 'ralthiring:jobs' %}"><i class="bi bi-mortarboard"></i>Fresher Jobs</a></li><li><a class="dropdown-item" href="{% url 'ralthiring:jobs' %}"><i class="bi bi-journal-code"></i>Internships</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="{% url 'ralthiring:companies' %}"><i class="bi bi-buildings"></i>Browse Companies</a></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="{% url 'ralthiring:companies' %}">Companies</a></li>
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Career Advice</a><ul class="dropdown-menu cb-dropdown"><li><a class="dropdown-item" href="{% url 'ralthiring:faq' %}"><i class="bi bi-question-circle"></i>Career FAQs</a></li><li><a class="dropdown-item" href="{% url 'ralthiring:pricing' %}"><i class="bi bi-tag"></i>Pricing &amp; Plans</a></li><li><a class="dropdown-item" href="{% url 'ralthiring:about' %}"><i class="bi bi-info-circle"></i>About RaltHiring</a></li><li><a class="dropdown-item" href="{% url 'ralthiring:contact' %}"><i class="bi bi-headset"></i>Contact Support</a></li></ul></li>
+<li class="nav-item"><a class="nav-link" href="{% url 'ralthiring:about' %}">About</a></li>
+</ul>
+{% if not request.user.is_authenticated %}
+<div class="d-lg-none mt-3 pb-2 d-flex gap-2" id="navAuthGuestMobile"><a class="cb-login flex-fill text-center" href="{% url 'ralthiring:login' %}">Login</a><a class="cb-signup flex-fill text-center" href="{% url 'ralthiring:register' %}">Sign Up</a></div>
+{% endif %}
+</div>
+</div></nav>
+</header>

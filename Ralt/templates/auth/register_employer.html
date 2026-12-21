@@ -1,0 +1,73 @@
+{% extends "base_auth.html" %}
+{% block title %}Employer Registration — RaltHiring{% endblock %}
+{% block body_page %}register-employer{% endblock %}
+{% block content %}
+<div class="auth-left">
+    <div><a class="cb-logo" href="{% url 'ralthiring:home' %}"><svg width="42" height="38" viewBox="0 0 44 40" fill="none"><rect x="1" y="9" width="42" height="29" rx="7" fill="#fff"></rect><path d="M14 9V6.5C14 4.6 15.6 3 17.5 3H26.5C28.4 3 30 4.6 30 6.5V9" stroke="#fff" stroke-width="3.2" stroke-linecap="round"></path><circle cx="22" cy="23.5" r="8.2" fill="#2563eb"></circle><path d="M25.4 20.6a4.3 4.3 0 1 0 0 5.9" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"></path></svg><div><div class="brand-name" style="color:#fff">Ralt<span style="color:#bcd6ff">Hiring</span></div><div class="brand-tag" style="color:#d5e4ff">Connect • Apply • Grow</div></div></a>
+      <h2 class="mt-5">Hire the right talent, faster</h2><p style="color:#d5e4ff;max-width:440px">Post jobs and manage applicants with powerful hiring tools.</p>
+      <div class="feat"><i class="bi bi-megaphone"></i><span>Reach 1.2M+ active candidates</span></div><div class="feat"><i class="bi bi-funnel"></i><span>Smart applicant filtering</span></div><div class="feat"><i class="bi bi-bar-chart"></i><span>Hiring analytics &amp; reports</span></div>
+    </div>
+    <div style="position:relative;z-index:2"><div class="p-3 rounded-4" style="background:rgba(255,255,255,.12);max-width:440px"><div class="stars mb-2">★★★★★</div><p class="small mb-2">“I got 4 interview calls in my first week. RaltHiring made my job search effortless.”</p><div class="small fw-600">— Ananya Iyer, Frontend Developer</div></div></div>
+  </div>
+  <div class="auth-right"><div class="auth-card" style="max-width:580px">
+    <h3 class="mb-1">Employer Registration</h3><p class="text-muted-cb mb-4">Set up your company account to start hiring</p>
+    <form data-form="register-employer" novalidate>
+      <div class="alert alert-danger py-2 small d-none" data-form-alert></div>
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <label class="form-label">Full Name <span class="req">*</span></label>
+          <input class="form-control form-control-cb" name="full_name" placeholder="Priya Nair" required>
+          <div class="cb-field-error" data-error-for="full_name"></div>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label">Designation <span class="req">*</span></label>
+          <input class="form-control form-control-cb" name="designation" required placeholder="HR Manager">
+          <div class="cb-field-error" data-error-for="designation"></div>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label">Work Email <span class="req">*</span></label>
+          <input type="email" class="form-control form-control-cb" name="email" placeholder="hr@company.com" required>
+          <div class="cb-email-hint" data-email-hint></div>
+          <div class="cb-field-error" data-error-for="email"></div>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label">Mobile (India) <span class="req">*</span></label>
+          <input class="form-control form-control-cb" name="mobile" placeholder="9876543210" maxlength="10" required>
+          <div class="cb-field-error" data-error-for="mobile"></div>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label">Password <span class="req">*</span></label>
+          <div class="position-relative">
+            <input type="password" class="form-control form-control-cb" name="password" id="newPw" minlength="8" maxlength="64" required style="padding-right:42px">
+            <button type="button" class="pw-toggle" data-action="toggle-pw"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="strength"><span id="pwBar"></span></div>
+          <div class="small text-muted-cb mt-1" id="pwText">8+ chars, upper, lower, digit &amp; symbol</div>
+          <div class="cb-field-error" data-error-for="password"></div>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label">Confirm Password <span class="req">*</span></label>
+          <div class="position-relative">
+            <input type="password" class="form-control form-control-cb" name="confirm_password" minlength="8" maxlength="64" required style="padding-right:42px">
+            <button type="button" class="pw-toggle" data-action="toggle-pw"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="cb-field-error" data-error-for="confirm_password"></div>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Company Name <span class="req">*</span></label>
+          <input class="form-control form-control-cb" name="company_name" placeholder="Acme Tech India" required>
+          <div class="cb-field-error" data-error-for="company_name"></div>
+        </div>
+        <div class="col-12">
+          <label class="cb-check">
+            <input type="checkbox" name="terms_accepted" required>
+            <span>I accept the Terms of Service and confirm I am authorized to hire for this company</span>
+          </label>
+          <div class="cb-field-error" data-error-for="terms_accepted"></div>
+        </div>
+        <div class="col-12"><button type="submit" class="btn btn-cb w-100 py-2">Create Employer Account</button></div>
+      </div>
+    </form>
+    <p class="text-center small mt-4 mb-0">Already registered? <a href="{% url 'ralthiring:login' %}" class="fw-600">Login</a></p>
+  </div></div>
+{% endblock %}

@@ -1,0 +1,333 @@
+{% extends "base_candidate.html" %}
+{% block title %}Edit Profile — RaltHiring{% endblock %}
+{% block body_page %}candidate-edit-profile{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div>
+    <h4 class="fw-800 mb-1">Edit Profile</h4>
+    <p class="text-muted-cb mb-0 small">Keep your profile updated to attract the right recruiters.</p>
+  </div>
+  <a href="{% url 'ralthiring:candidate_profile' %}" class="btn btn-cb-outline btn-cb-sm">Back to Profile</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" id="profileEditForm" novalidate>
+  {% csrf_token %}
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="dash-card mb-3" id="basicInfoSection">
+        <div class="head"><h5>Basic Information</h5></div>
+        <div class="body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full Name <span class="req">*</span></label>
+              <input class="form-control form-control-cb{% if form.full_name.errors %} is-invalid{% endif %}" name="full_name" value="{{ form.full_name.value|default:'' }}" required>
+              {% for err in form.full_name.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email (read-only)</label>
+              <input type="email" class="form-control form-control-cb bg-light" value="{{ request.user.email }}" readonly disabled>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Mobile (India) <span class="req">*</span></label>
+              <input class="form-control form-control-cb{% if form.mobile.errors %} is-invalid{% endif %}" name="mobile" value="{{ form.mobile.value|default:'' }}" maxlength="10" placeholder="9876543210" required>
+              {% for err in form.mobile.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Current City</label>
+              <input class="form-control form-control-cb{% if form.current_city.errors %} is-invalid{% endif %}" name="current_city" value="{{ form.current_city.value|default:'' }}" placeholder="Bengaluru">
+              {% for err in form.current_city.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">State</label>
+              <input class="form-control form-control-cb{% if form.state.errors %} is-invalid{% endif %}" name="state" value="{{ form.state.value|default:'' }}" placeholder="Karnataka">
+              {% for err in form.state.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Headline (max 100 chars)</label>
+              <input class="form-control form-control-cb{% if form.headline.errors %} is-invalid{% endif %}" name="headline" maxlength="100" value="{{ form.headline.value|default:'' }}" placeholder="e.g. Python &amp; Django Backend Developer">
+              {% for err in form.headline.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Work Status</label>
+              <select class="form-select form-select-cb" name="experience_level">
+                {% for val, label in form.fields.experience_level.choices %}
+                  <option value="{{ val }}"{% if form.experience_level.value == val %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Total Experience (Years)</label>
+              <input type="number" step="0.5" min="0" max="50" class="form-control form-control-cb{% if form.total_experience_years.errors %} is-invalid{% endif %}" name="total_experience_years" value="{{ form.total_experience_years.value|default:'0' }}">
+              {% for err in form.total_experience_years.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">LinkedIn Profile URL</label>
+              <input class="form-control form-control-cb{% if form.linkedin_url.errors %} is-invalid{% endif %}" name="linkedin_url" value="{{ form.linkedin_url.value|default:'' }}" placeholder="https://www.linkedin.com/in/your-handle">
+              {% for err in form.linkedin_url.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label">About Me / Summary (20–1000 chars when filled)</label>
+              <textarea class="form-control form-control-cb{% if form.summary.errors %} is-invalid{% endif %}" rows="4" name="summary" placeholder="Tell recruiters about your key projects, strengths, and career goals...">{{ form.summary.value|default:'' }}</textarea>
+              {% for err in form.summary.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">GitHub URL</label>
+              <input class="form-control form-control-cb{% if form.github_url.errors %} is-invalid{% endif %}" name="github_url" value="{{ form.github_url.value|default:'' }}" placeholder="https://github.com/username">
+              {% for err in form.github_url.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Portfolio URL</label>
+              <input class="form-control form-control-cb{% if form.portfolio_url.errors %} is-invalid{% endif %}" name="portfolio_url" value="{{ form.portfolio_url.value|default:'' }}" placeholder="https://yourportfolio.dev">
+              {% for err in form.portfolio_url.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card mb-3" id="skillsSection">
+        <div class="head"><h5>Skills (max 30)</h5></div>
+        <div class="body">
+          <input type="hidden" name="skills_input" id="skillsHiddenInput" value="{{ form.skills_input.value|default:'' }}">
+          <div class="d-flex flex-wrap gap-2 mb-3" id="skillTagContainer"></div>
+          <div class="input-group" style="max-width:440px">
+            <input class="form-control form-control-cb" id="skillAutocompleteInput" list="skillsDatalist" placeholder="Type a skill (e.g. Python, React)">
+            <button type="button" class="btn btn-cb" id="addSkillBtn">Add</button>
+          </div>
+          <datalist id="skillsDatalist">
+            {% for sname in all_skill_names %}<option value="{{ sname }}"></option>{% endfor %}
+          </datalist>
+          {% for err in form.skills_input.errors %}<div class="cb-field-error mt-1">{{ err }}</div>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="dash-card mb-3" id="photoSection">
+        <div class="head"><h5>Profile Photo</h5></div>
+        <div class="body text-center">
+          <span class="avatar avatar-lg mx-auto mb-3 d-inline-flex">
+            {{ nav_user_initials }}
+            {% if profile.photo %}<img src="{{ profile.photo.url }}" alt="{{ request.user.full_name }}">{% endif %}
+          </span>
+          <input type="file" class="form-control form-control-cb{% if form.photo.errors %} is-invalid{% endif %}" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" name="photo" id="photoInput">
+          <div class="small text-muted-cb mt-2">JPG, PNG or WEBP, max 2 MB</div>
+          {% for err in form.photo.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+        </div>
+      </div>
+
+      <div class="dash-card mb-3">
+        <div class="head"><h5>Job Preferences</h5></div>
+        <div class="body">
+          <div class="mb-3">
+            <label class="form-label">Preferred Roles</label>
+            <input class="form-control form-control-cb" name="preferred_roles" value="{{ form.preferred_roles.value|default:'' }}" placeholder="Backend Developer, Full Stack">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Preferred Locations</label>
+            <input class="form-control form-control-cb" name="preferred_locations" value="{{ form.preferred_locations.value|default:'' }}" placeholder="Bengaluru, Pune, Remote">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Expected Salary (LPA)</label>
+            <input type="number" step="0.5" min="0" class="form-control form-control-cb{% if form.expected_salary_lpa.errors %} is-invalid{% endif %}" name="expected_salary_lpa" value="{{ form.expected_salary_lpa.value|default:'' }}" placeholder="18">
+            {% for err in form.expected_salary_lpa.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Preferred Job Type</label>
+            <select class="form-select form-select-cb" name="job_type_preference">
+              <option value="">Not specified</option>
+              {% for val, label in form.fields.job_type_preference.choices %}
+                {% if val %}
+                  <option value="{{ val }}"{% if form.job_type_preference.value == val %} selected{% endif %}>{{ label }}</option>
+                {% endif %}
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Notice Period</label>
+            <select class="form-select form-select-cb" name="notice_period">
+              {% for val, label in form.fields.notice_period.choices %}
+                <option value="{{ val }}"{% if form.notice_period.value == val %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <label class="cb-check">
+            <input type="checkbox" name="is_open_to_work"{% if form.is_open_to_work.value %} checked{% endif %}>
+            <span>Actively looking for jobs</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="dash-card p-3">
+        <button type="submit" class="btn btn-cb w-100 py-2"><i class="bi bi-check2-circle me-1"></i>Save Profile Changes</button>
+        <a href="{% url 'ralthiring:candidate_profile' %}" class="btn btn-cb-outline w-100 mt-2">Cancel</a>
+      </div>
+    </div>
+  </div>
+</form>
+
+<div class="row g-3 mt-1">
+  <div class="col-lg-6">
+    <div class="dash-card" id="experienceSection">
+      <div class="head"><h5>Work Experience</h5></div>
+      <div class="body">
+        {% for exp in experiences %}
+          <div class="p-3 border rounded-3 mb-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-bold">{{ exp.job_title }}</div>
+                <div class="small text-cb fw-600">{{ exp.company_name }}{% if exp.location %} · {{ exp.location }}{% endif %}</div>
+                <div class="small text-muted-cb">{{ exp.start_date|date:"M Y" }} – {% if exp.is_current or not exp.end_date %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}</div>
+              </div>
+              <form method="post" action="{% url 'ralthiring:candidate_experience_delete' exp.id %}" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-xs text-danger" title="Delete experience"><i class="bi bi-trash"></i></button>
+              </form>
+            </div>
+            {% if exp.description %}<p class="small text-muted-cb mt-2 mb-0">{{ exp.description }}</p>{% endif %}
+          </div>
+        {% empty %}
+          <p class="small text-muted-cb">No work experience added yet.</p>
+        {% endfor %}
+
+        <form method="post" action="{% url 'ralthiring:candidate_experience_save' %}" class="border-top pt-3 mt-2">
+          {% csrf_token %}
+          <div class="fw-bold small mb-2">Add Work Experience</div>
+          <div class="row g-2">
+            <div class="col-md-6"><input class="form-control form-control-cb" name="job_title" placeholder="Job Title *" required></div>
+            <div class="col-md-6"><input class="form-control form-control-cb" name="company_name" placeholder="Company Name *" required></div>
+            <div class="col-md-6"><input class="form-control form-control-cb" name="location" placeholder="Location"></div>
+            <div class="col-md-6 d-flex align-items-center">
+              <label class="cb-check mb-0"><input type="checkbox" name="is_current" id="expIsCurrent"><span>Currently working here</span></label>
+            </div>
+            <div class="col-md-6"><label class="form-label small mb-1">Start Date *</label><input type="date" class="form-control form-control-cb" name="start_date" required></div>
+            <div class="col-md-6"><label class="form-label small mb-1">End Date</label><input type="date" class="form-control form-control-cb" name="end_date" id="expEndDate"></div>
+            <div class="col-12"><textarea class="form-control form-control-cb" rows="2" name="description" placeholder="Key achievements"></textarea></div>
+            <div class="col-12"><button type="submit" class="btn btn-cb-soft btn-cb-sm"><i class="bi bi-plus me-1"></i>Add Experience</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="dash-card" id="educationSection">
+      <div class="head"><h5>Education</h5></div>
+      <div class="body">
+        {% for edu in educations %}
+          <div class="p-3 border rounded-3 mb-3">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="fw-bold">{{ edu.degree }}{% if edu.field_of_study %} in {{ edu.field_of_study }}{% endif %}</div>
+                <div class="small text-muted-cb">{{ edu.institution }}</div>
+                <div class="small text-muted-cb">{{ edu.start_year }} – {% if edu.is_current or not edu.end_year %}Present{% else %}{{ edu.end_year }}{% endif %}{% if edu.grade %} · {{ edu.grade }}{% endif %}</div>
+              </div>
+              <form method="post" action="{% url 'ralthiring:candidate_education_delete' edu.id %}" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-xs text-danger" title="Delete education"><i class="bi bi-trash"></i></button>
+              </form>
+            </div>
+          </div>
+        {% empty %}
+          <p class="small text-muted-cb">No education added yet.</p>
+        {% endfor %}
+
+        <form method="post" action="{% url 'ralthiring:candidate_education_save' %}" class="border-top pt-3 mt-2">
+          {% csrf_token %}
+          <div class="fw-bold small mb-2">Add Education</div>
+          <div class="row g-2">
+            <div class="col-md-6"><input class="form-control form-control-cb" name="degree" placeholder="Degree (e.g. B.Tech) *" required></div>
+            <div class="col-md-6"><input class="form-control form-control-cb" name="field_of_study" placeholder="Field of Study"></div>
+            <div class="col-12"><input class="form-control form-control-cb" name="institution" placeholder="Institution *" required></div>
+            <div class="col-md-4"><input type="number" class="form-control form-control-cb" name="start_year" min="1950" max="2030" placeholder="Start Year *" required></div>
+            <div class="col-md-4"><input type="number" class="form-control form-control-cb" name="end_year" id="eduEndYear" min="1950" max="2035" placeholder="End Year"></div>
+            <div class="col-md-4"><input class="form-control form-control-cb" name="grade" placeholder="Grade / CGPA"></div>
+            <div class="col-12">
+              <label class="cb-check mb-1"><input type="checkbox" name="is_current" id="eduIsCurrent"><span>Currently studying</span></label>
+            </div>
+            <div class="col-12"><button type="submit" class="btn btn-cb-soft btn-cb-sm"><i class="bi bi-plus me-1"></i>Add Education</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function () {
+  var hidden = document.getElementById('skillsHiddenInput');
+  var container = document.getElementById('skillTagContainer');
+  var input = document.getElementById('skillAutocompleteInput');
+  var addBtn = document.getElementById('addSkillBtn');
+  var datalist = document.getElementById('skillsDatalist');
+  if (!hidden || !container || !input || !addBtn) return;
+
+  var skills = (hidden.value || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+
+  function sync() {
+    hidden.value = skills.join(', ');
+    container.innerHTML = '';
+    skills.forEach(function (skill, idx) {
+      var tag = document.createElement('span');
+      tag.className = 'skill-tag';
+      tag.appendChild(document.createTextNode(skill));
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.innerHTML = '<i class="bi bi-x"></i>';
+      btn.addEventListener('click', function () {
+        skills.splice(idx, 1);
+        sync();
+      });
+      tag.appendChild(btn);
+      container.appendChild(tag);
+    });
+  }
+
+  function addSkill() {
+    var val = (input.value || '').trim();
+    if (!val || skills.length >= 30) return;
+    if (!skills.some(function (s) { return s.toLowerCase() === val.toLowerCase(); })) {
+      skills.push(val);
+      sync();
+    }
+    input.value = '';
+  }
+
+  addBtn.addEventListener('click', addSkill);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); addSkill(); }
+  });
+  input.addEventListener('input', function () {
+    var q = input.value.trim();
+    if (q.length < 2 || !datalist) return;
+    fetch('/api/v1/skills/?q=' + encodeURIComponent(q))
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        var list = (res && res.data && res.data.results) ? res.data.results : [];
+        if (!list.length) return;
+        datalist.innerHTML = list.map(function (item) {
+          return '<option value="' + item.name.replace(/"/g, '&quot;') + '"></option>';
+        }).join('');
+      }).catch(function () {});
+  });
+  sync();
+
+  var expChk = document.getElementById('expIsCurrent');
+  var expEnd = document.getElementById('expEndDate');
+  if (expChk && expEnd) {
+    expChk.addEventListener('change', function () {
+      expEnd.disabled = expChk.checked;
+      if (expChk.checked) expEnd.value = '';
+    });
+  }
+  var eduChk = document.getElementById('eduIsCurrent');
+  var eduEnd = document.getElementById('eduEndYear');
+  if (eduChk && eduEnd) {
+    eduChk.addEventListener('change', function () {
+      eduEnd.disabled = eduChk.checked;
+      if (eduChk.checked) eduEnd.value = '';
+    });
+  }
+})();
+</script>
+{% endblock %}

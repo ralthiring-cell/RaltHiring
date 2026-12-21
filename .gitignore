@@ -1,0 +1,28 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & Local DB
+.env
+*.sqlite3
+Ralt/db.sqlite3
+
+# Media & Collected Static
+Ralt/media/
+Ralt/staticfiles/
+logs/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+Ralt/RaltHiring/
+.claude/
