@@ -11,10 +11,10 @@ from core.models import SoftDeleteModel, TimeStampedModel
 
 
 def resume_upload_path(instance, filename: str) -> str:
-    """Generate collision-safe, path-traversal-proof upload path for resumes."""
+    """Generate collision-safe UUID path under resumes/<user_id>/."""
     _, ext = os.path.splitext(os.path.basename(filename or ""))
-    now = timezone.now()
-    return f"resumes/{now:%Y}/{now:%m}/{uuid.uuid4().hex}{ext.lower()}"
+    user_id = getattr(getattr(instance, "profile", None), "user_id", None) or "unknown"
+    return f"resumes/{user_id}/{uuid.uuid4().hex}{ext.lower()}"
 
 
 def profile_photo_upload_path(instance, filename: str) -> str:
@@ -214,24 +214,28 @@ class WorkExperience(TimeStampedModel):
         return f"{self.job_title} @ {self.company_name}"
 
 
-class Resume(SoftDeleteModel):
-    """Uploaded PDF/DOC/DOCX resume metadata and file reference."""
+class Resume(TimeStampedModel):
+    """Single uploaded PDF/DOC/DOCX resume per job seeker."""
 
-    profile = models.ForeignKey(
+    profile = models.OneToOneField(
         JobSeekerProfile,
         on_delete=models.CASCADE,
-        related_name="resumes",
+        related_name="resume",
     )
-    title = models.CharField(max_length=150)
+    title = models.CharField(max_length=100)
     file = models.FileField(upload_to=resume_upload_path)
     original_filename = models.CharField(max_length=255)
     file_size = models.PositiveIntegerField()
     mime_type = models.CharField(max_length=120)
-    is_primary = models.BooleanField(default=False, db_index=True)
 
     class Meta:
         db_table = "resumes"
-        ordering = ["-is_primary", "-created_at"]
+        ordering = ["-created_at"]
+
+    @property
+    def file_extension(self) -> str:
+        _, ext = os.path.splitext(self.original_filename or self.file.name or "")
+        return ext.lower().lstrip(".")
 
     def __str__(self) -> str:
         return f"{self.title} ({self.original_filename})"

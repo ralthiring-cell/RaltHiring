@@ -89,12 +89,12 @@ class TestApplicationsFlow:
         assert r_expired.data["code"] == "JOB_NOT_ACTIVE"
 
     def test_withdraw_application_blocks_further_employer_status_updates(
-        self, auth_client, employer_client, active_job
+        self, auth_client, employer_client, active_job, valid_pdf_file
     ):
         r = auth_client.post(
             f"/api/v1/jobs/{active_job.id}/apply/",
-            {"cover_note": "Initial application"},
-            format="json",
+            {"cover_note": "Initial application", "resume_file": valid_pdf_file},
+            format="multipart",
         )
         app_id = r.data["data"]["id"]
 

@@ -1,5 +1,5 @@
 """Job Seeker profile, skills, education, work experience, and resume API views."""
-from django.http import FileResponse
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema
@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 
 from core.permissions import IsJobSeeker
 from core.responses import success_response
+from core.throttling import ResumeUploadRateThrottle
 
 from .models import Resume
 from .selectors import get_or_create_seeker_profile
@@ -27,13 +28,12 @@ from .services import (
     delete_education,
     delete_experience,
     delete_resume,
-    set_primary_resume,
+    remove_seeker_skill,
+    replace_resume,
     sync_seeker_skills,
     update_education,
     update_experience,
     update_seeker_profile,
-    upload_resume,
-    remove_seeker_skill,
 )
 
 
@@ -200,52 +200,46 @@ class ExperienceDetailView(APIView):
 
 
 class ResumeListUploadView(APIView):
-    """List resumes or upload a validated PDF/DOC/DOCX resume (max 5 MB)."""
+    """Get or replace the candidate's single PDF/DOC/DOCX resume (max 5 MB)."""
 
     permission_classes = (IsJobSeeker,)
     parser_classes = (MultiPartParser, FormParser)
 
+    def get_throttles(self):
+        if self.request.method == "POST":
+            return [ResumeUploadRateThrottle()]
+        return super().get_throttles()
+
     @extend_schema(tags=["Profile"], responses={200: ResumeSerializer(many=True)})
     def get(self, request):
         profile = get_or_create_seeker_profile(request.user)
-        data = ResumeSerializer(profile.resumes.all(), many=True).data
-        return success_response(data=data, message="Resumes fetched.")
+        resume = Resume.objects.filter(profile=profile).first()
+        data = [ResumeSerializer(resume).data] if resume else []
+        return success_response(data=data, message="Resume fetched.")
 
     @extend_schema(tags=["Profile"], request=ResumeUploadSerializer, responses={201: ResumeSerializer})
     def post(self, request):
         serializer = ResumeUploadSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        profile = get_or_create_seeker_profile(request.user)
-        resume = upload_resume(
-            profile=profile,
-            uploaded_file=serializer.validated_data["file"],
+        resume = replace_resume(
+            user=request.user,
+            file=serializer.validated_data["file"],
             title=serializer.validated_data.get("title", ""),
-            is_primary=serializer.validated_data.get("is_primary", True),
+        )
+        msg = (
+            "Resume uploaded. Your previous resume was replaced."
+            if getattr(resume, "_replaced_previous", False)
+            else "Resume uploaded successfully."
         )
         return success_response(
             data=ResumeSerializer(resume).data,
-            message="Resume uploaded successfully.",
+            message=msg,
             status_code=status.HTTP_201_CREATED,
         )
 
 
-class ResumeSetPrimaryView(APIView):
-    """Mark one of the seeker's resumes as primary."""
-
-    permission_classes = (IsJobSeeker,)
-
-    @extend_schema(tags=["Profile"], request=None, responses={200: ResumeSerializer})
-    def post(self, request, pk: int):
-        profile = get_or_create_seeker_profile(request.user)
-        resume = set_primary_resume(profile=profile, resume_id=pk)
-        return success_response(
-            data=ResumeSerializer(resume).data,
-            message="Primary resume updated.",
-        )
-
-
 class ResumeDeleteView(APIView):
-    """Soft-delete a resume owned by the Job Seeker."""
+    """Delete the candidate's resume row and file on disk."""
 
     permission_classes = (IsJobSeeker,)
 
@@ -257,7 +251,7 @@ class ResumeDeleteView(APIView):
 
 
 class ResumeDownloadView(APIView):
-    """Securely download a resume file owned by the seeker."""
+    """Securely download the resume file owned by the logged-in seeker."""
 
     permission_classes = (IsJobSeeker,)
 
@@ -265,8 +259,14 @@ class ResumeDownloadView(APIView):
     def get(self, request, pk: int):
         profile = get_or_create_seeker_profile(request.user)
         resume = get_object_or_404(Resume, pk=pk, profile=profile)
+        if not resume.file:
+            raise Http404("Resume file not found.")
+        try:
+            fh = resume.file.open("rb")
+        except FileNotFoundError:
+            raise Http404("Resume file not found.")
         return FileResponse(
-            resume.file.open("rb"),
+            fh,
             as_attachment=True,
             filename=resume.original_filename,
             content_type=resume.mime_type,

@@ -12,7 +12,6 @@ from .views import (
     ResumeDeleteView,
     ResumeDownloadView,
     ResumeListUploadView,
-    ResumeSetPrimaryView,
 )
 
 urlpatterns = [
@@ -24,7 +23,6 @@ urlpatterns = [
     path("me/experience/", ExperienceListCreateView.as_view(), name="profile-experience-list"),
     path("me/experience/<int:pk>/", ExperienceDetailView.as_view(), name="profile-experience-detail"),
     path("me/resumes/", ResumeListUploadView.as_view(), name="profile-resume-list"),
-    path("me/resumes/<int:pk>/set-primary/", ResumeSetPrimaryView.as_view(), name="profile-resume-primary"),
     path("me/resumes/<int:pk>/download/", ResumeDownloadView.as_view(), name="profile-resume-download"),
     path("me/resumes/<int:pk>/", ResumeDeleteView.as_view(), name="profile-resume-delete"),
 ]

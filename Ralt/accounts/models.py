@@ -19,6 +19,7 @@ class UserManager(BaseUserManager):
     def _create_user(self, email: str, password: str | None = None, **extra_fields):
         if not email:
             raise ValueError("Email address must be provided.")
+        skip_employer_signal = extra_fields.pop("_skip_employer_signal", False)
         if "is_verified" in extra_fields:
             extra_fields.setdefault("is_email_verified", extra_fields.pop("is_verified"))
         if "phone" in extra_fields and "mobile" not in extra_fields and extra_fields["phone"]:
@@ -28,6 +29,8 @@ class UserManager(BaseUserManager):
 
         normalized_email = self.normalize_email(email).strip().lower()
         user = self.model(email=normalized_email, **extra_fields)
+        if skip_employer_signal:
+            user._skip_employer_signal = True
         if password:
             user.set_password(password)
         else:
@@ -88,6 +91,7 @@ class User(AbstractBaseUser, PermissionsMixin, SoftDeleteModel):
     last_login_ip = models.GenericIPAddressField(null=True, blank=True)
     auth_provider = models.CharField(max_length=20, default="email")
     google_sub = models.CharField(max_length=255, blank=True, default="")
+    linkedin_sub = models.CharField(max_length=255, blank=True, default="")
 
     objects = UserManager()
     all_objects = AllUsersManager()

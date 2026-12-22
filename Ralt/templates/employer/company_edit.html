@@ -1,0 +1,151 @@
+{% extends "base_employer.html" %}
+{% block title %}Edit Company Profile — RaltHiring{% endblock %}
+{% block body_page %}employer-company-edit{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div>
+    <h4 class="fw-800 mb-1">Edit Company Profile</h4>
+    <p class="text-muted-cb mb-0 small">Profile completion updates automatically when valid company details are saved.</p>
+  </div>
+  <a href="{% url 'ralthiring:employer_company_profile' %}" class="btn btn-cb-outline btn-cb-sm"><i class="bi bi-arrow-left me-1"></i>Back to Profile</a>
+</div>
+
+<form method="post" action="{% url 'ralthiring:employer_company_edit' %}" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  <div class="row g-3">
+    <div class="col-lg-8">
+      <div class="dash-card mb-3">
+        <div class="head"><h5>Company Information</h5></div>
+        <div class="body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Company Name <span class="req">*</span></label>
+              <input type="text" name="name" class="form-control form-control-cb{% if form.name.errors %} is-invalid{% endif %}" value="{{ form.name.value|default:'' }}" required>
+              {% for err in form.name.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Your Designation</label>
+              <input type="text" name="designation" class="form-control form-control-cb{% if form.designation.errors %} is-invalid{% endif %}" value="{{ form.designation.value|default:'' }}" placeholder="e.g. HR Manager">
+              {% for err in form.designation.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Industry</label>
+              <select name="industry" class="form-select form-select-cb{% if form.industry.errors %} is-invalid{% endif %}">
+                {% for val, label in form.industry.field.choices %}
+                  <option value="{{ val }}"{% if form.industry.value == val %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              {% for err in form.industry.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Company Size</label>
+              <select name="company_size" class="form-select form-select-cb{% if form.company_size.errors %} is-invalid{% endif %}">
+                {% for val, label in form.company_size.field.choices %}
+                  <option value="{{ val }}"{% if form.company_size.value == val %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              {% for err in form.company_size.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Founded Year</label>
+              <input type="number" name="founded_year" min="1900" class="form-control form-control-cb{% if form.founded_year.errors %} is-invalid{% endif %}" value="{{ form.founded_year.value|default:'' }}" placeholder="2018">
+              {% for err in form.founded_year.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Website</label>
+              <input type="url" name="website" class="form-control form-control-cb{% if form.website.errors %} is-invalid{% endif %}" value="{{ form.website.value|default:'' }}" placeholder="https://yourcompany.com">
+              {% for err in form.website.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label">LinkedIn Company Page</label>
+              <input type="url" name="linkedin_url" class="form-control form-control-cb{% if form.linkedin_url.errors %} is-invalid{% endif %}" value="{{ form.linkedin_url.value|default:'' }}" placeholder="https://www.linkedin.com/company/your-company">
+              {% for err in form.linkedin_url.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label">About Company (50–2000 characters)</label>
+              <textarea name="about" rows="4" class="form-control form-control-cb{% if form.about.errors %} is-invalid{% endif %}" placeholder="Describe your company's mission, products, and work culture (minimum 50 characters)...">{{ form.about.value|default:'' }}</textarea>
+              {% for err in form.about.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="head"><h5>Location &amp; Contact</h5></div>
+        <div class="body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Headquarters</label>
+              <input type="text" name="headquarters" class="form-control form-control-cb{% if form.headquarters.errors %} is-invalid{% endif %}" value="{{ form.headquarters.value|default:'' }}" placeholder="Bengaluru">
+              {% for err in form.headquarters.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">City</label>
+              <input type="text" name="city" class="form-control form-control-cb{% if form.city.errors %} is-invalid{% endif %}" value="{{ form.city.value|default:'' }}" placeholder="Bengaluru">
+              {% for err in form.city.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">State</label>
+              <input type="text" name="state" class="form-control form-control-cb{% if form.state.errors %} is-invalid{% endif %}" value="{{ form.state.value|default:'' }}" placeholder="Karnataka">
+              {% for err in form.state.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Office Address</label>
+              <input type="text" name="address" class="form-control form-control-cb{% if form.address.errors %} is-invalid{% endif %}" value="{{ form.address.value|default:'' }}" placeholder="Street, Tech Park, Pin Code">
+              {% for err in form.address.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Contact Email</label>
+              <input type="email" name="contact_email" class="form-control form-control-cb{% if form.contact_email.errors %} is-invalid{% endif %}" value="{{ form.contact_email.value|default:'' }}" placeholder="careers@yourcompany.com">
+              {% for err in form.contact_email.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Contact Phone (India)</label>
+              <input type="text" name="contact_phone" maxlength="10" class="form-control form-control-cb{% if form.contact_phone.errors %} is-invalid{% endif %}" value="{{ form.contact_phone.value|default:'' }}" placeholder="9876543210">
+              {% for err in form.contact_phone.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">GSTIN (Optional)</label>
+              <input type="text" name="gstin" maxlength="15" class="form-control form-control-cb{% if form.gstin.errors %} is-invalid{% endif %}" value="{{ form.gstin.value|default:'' }}" placeholder="27AAPFU0939F1ZV">
+              {% for err in form.gstin.errors %}<div class="cb-field-error">{{ err }}</div>{% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="dash-card mb-3">
+        <div class="head"><h5>Company Logo</h5></div>
+        <div class="body text-center">
+          <div class="co-logo-box mx-auto mb-3 d-flex align-items-center justify-content-center rounded-3 border bg-light overflow-hidden" style="width:96px;height:96px">
+            {% if company.display_logo_url %}
+              <img src="{{ company.display_logo_url }}" alt="{{ company.name }}" style="width:100%;height:100%;object-fit:cover">
+            {% else %}
+              <span class="fw-800 text-cb fs-3">{{ company.name|slice:":2"|upper }}</span>
+            {% endif %}
+          </div>
+          <input type="file" name="logo" class="form-control form-control-cb{% if form.logo.errors %} is-invalid{% endif %}" accept="image/png,image/jpeg,image/webp">
+          {% for err in form.logo.errors %}<div class="cb-field-error text-start mt-1">{{ err }}</div>{% endfor %}
+          <div class="small text-muted-cb mt-2">JPG, PNG, or WEBP · max 2 MB</div>
+        </div>
+      </div>
+
+      <div class="dash-card mb-3">
+        <div class="head"><h5>Current Completion</h5></div>
+        <div class="body">
+          <div class="d-flex justify-content-between small mb-1"><span>Completed</span><b>{{ completion }}%</b></div>
+          <div class="progress-cb mb-2"><span style="width:{{ completion }}%"></span></div>
+          {% if missing_items %}
+            <div class="small text-muted-cb">{{ missing_items.0.hint }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="dash-card p-3">
+        <button type="submit" class="btn btn-cb w-100 py-2"><i class="bi bi-check2-circle me-1"></i>Save Company Profile</button>
+      </div>
+    </div>
+  </div>
+</form>
+{% endblock %}

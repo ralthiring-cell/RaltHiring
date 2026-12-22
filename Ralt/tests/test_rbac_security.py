@@ -44,13 +44,13 @@ class TestRBACAndSecurity:
         assert r2.status_code == status.HTTP_403_FORBIDDEN
 
     def test_cross_company_employer_isolation(
-        self, other_employer_user, auth_client, active_job
+        self, other_employer_user, auth_client, active_job, valid_pdf_file
     ):
         # Seeker applies to Company A's job
         app_resp = auth_client.post(
             f"/api/v1/jobs/{active_job.id}/apply/",
-            {"cover_note": "Application to Company A"},
-            format="json",
+            {"cover_note": "Application to Company A", "resume_file": valid_pdf_file},
+            format="multipart",
         )
         app_id = app_resp.data["data"]["id"]
 
@@ -74,12 +74,12 @@ class TestRBACAndSecurity:
         assert r_app.status_code == status.HTTP_403_FORBIDDEN
 
     def test_candidate_isolation_cannot_read_other_candidate_application(
-        self, auth_client, second_seeker_user, active_job
+        self, auth_client, second_seeker_user, active_job, valid_pdf_file
     ):
         app_resp = auth_client.post(
             f"/api/v1/jobs/{active_job.id}/apply/",
-            {"cover_note": "Private cover note"},
-            format="json",
+            {"cover_note": "Private cover note", "resume_file": valid_pdf_file},
+            format="multipart",
         )
         app_id = app_resp.data["data"]["id"]
 

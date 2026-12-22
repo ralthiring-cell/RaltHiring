@@ -8,7 +8,7 @@ from .models import Application
 def get_my_applications(*, user, status_filter: str | None = None) -> QuerySet[Application]:
     qs = (
         Application.objects.select_related(
-            "job", "job__company", "job__category", "resume"
+            "job", "job__company", "job__category"
         )
         .prefetch_related("status_history")
         .filter(applicant=user)
@@ -31,7 +31,6 @@ def get_employer_applicants(
             "job__company",
             "applicant",
             "applicant__seeker_profile",
-            "resume",
         )
         .prefetch_related("status_history", "applicant__seeker_profile__skills")
         .filter(job__company=company)
@@ -58,7 +57,6 @@ def get_application_for_participant(*, application_id: int) -> Application:
             "job__company",
             "applicant",
             "applicant__seeker_profile",
-            "resume",
         ).prefetch_related("status_history"),
         pk=application_id,
     )

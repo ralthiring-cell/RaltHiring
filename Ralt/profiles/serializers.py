@@ -142,9 +142,9 @@ class ResumeSerializer(serializers.ModelSerializer):
             "original_filename",
             "file_size",
             "mime_type",
-            "is_primary",
             "download_url",
             "created_at",
+            "updated_at",
         )
         read_only_fields = fields
 
@@ -153,12 +153,11 @@ class ResumeSerializer(serializers.ModelSerializer):
 
 
 class ResumeUploadSerializer(serializers.Serializer):
-    title = serializers.CharField(max_length=150, required=False, allow_blank=True, default="")
+    title = serializers.CharField(max_length=100, required=False, allow_blank=True, default="")
     file = serializers.FileField()
-    is_primary = serializers.BooleanField(required=False, default=True)
 
     def validate_title(self, value: str) -> str:
-        return sanitize_plain_text(value)[:150]
+        return sanitize_plain_text(value)[:100]
 
     def validate_file(self, value):
         return validate_resume_file(value)
@@ -192,7 +191,8 @@ class JobSeekerProfileSerializer(serializers.ModelSerializer):
     skills = SkillTagSerializer(many=True, read_only=True)
     educations = EducationSerializer(many=True, read_only=True)
     experiences = WorkExperienceSerializer(many=True, read_only=True)
-    resumes = ResumeSerializer(many=True, read_only=True)
+    resume = ResumeSerializer(read_only=True)
+    resumes = serializers.SerializerMethodField()
     completion_breakdown = serializers.SerializerMethodField()
     missing_sections = serializers.SerializerMethodField()
 
@@ -230,9 +230,16 @@ class JobSeekerProfileSerializer(serializers.ModelSerializer):
             "skills",
             "educations",
             "experiences",
+            "resume",
             "resumes",
             "updated_at",
         )
+
+    def get_resumes(self, obj: JobSeekerProfile) -> list[dict]:
+        res = getattr(obj, "resume", None)
+        if res is None:
+            return []
+        return [ResumeSerializer(res).data]
 
     def get_photo_url(self, obj: JobSeekerProfile) -> str:
         return obj.photo.url if obj.photo else ""

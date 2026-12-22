@@ -5,11 +5,26 @@ from django.shortcuts import get_object_or_404
 from rest_framework import status
 
 from accounts.services import record_audit_log
+from companies.selectors import get_or_create_employer_profile
 from core.choices import ApprovalStatus, JobStatus
-from core.exceptions import CompanyBannedException
+from core.exceptions import AppAPIException, CompanyBannedException
 from core.utils import unique_slugify
 
 from .models import Job, JobAlert, JobSkill, SavedJob, SearchHistory, Skill
+
+
+def check_company_job_limit(company) -> None:
+    """Raise AppAPIException if the company has reached its plan job_limit."""
+    used_count = Job.objects.filter(company=company).count()
+    if used_count >= company.job_limit:
+        raise AppAPIException(
+            detail=(
+                f"You have reached your {company.plan_name} plan limit of "
+                f"{company.job_limit} job postings. Please upgrade your plan to post more jobs."
+            ),
+            code="PLAN_JOB_LIMIT_REACHED",
+            status_code=status.HTTP_403_FORBIDDEN,
+        )
 
 
 def _sync_job_skills(*, job: Job, skill_names: list[str]) -> None:
@@ -36,16 +51,31 @@ def _sync_job_skills(*, job: Job, skill_names: list[str]) -> None:
 @transaction.atomic
 def create_job(*, employer_user, validated_data: dict, request=None) -> Job:
     """Create a new job posting on behalf of the employer's company."""
-    company = employer_user.employer_profile.company
+    company = get_or_create_employer_profile(employer_user).company
     if company.approval_status == ApprovalStatus.BANNED:
         raise CompanyBannedException()
 
+    check_company_job_limit(company)
+
     skill_names = validated_data.pop("skills", [])
+    requested_status = validated_data.pop("status", JobStatus.ACTIVE)
+    if requested_status == JobStatus.DRAFT:
+        final_status = JobStatus.DRAFT
+        is_approved = False
+    elif not company.is_verified:
+        final_status = JobStatus.PENDING_REVIEW
+        is_approved = False
+    else:
+        final_status = requested_status
+        is_approved = True
+
     title = validated_data["title"]
     job = Job.objects.create(
         company=company,
         posted_by=employer_user,
         slug=unique_slugify(Job, f"{title}-{company.name}", max_length=190),
+        status=final_status,
+        is_approved=is_approved,
         **validated_data,
     )
     _sync_job_skills(job=job, skill_names=skill_names)
@@ -156,7 +186,9 @@ def moderate_job(
     """Admin approves/rejects or features a job posting."""
     job = get_object_or_404(Job, pk=job_id)
     job.is_approved = is_approved
-    if not is_approved and job.status == JobStatus.ACTIVE:
+    if is_approved and job.status == JobStatus.PENDING_REVIEW:
+        job.status = JobStatus.ACTIVE
+    elif not is_approved and job.status in (JobStatus.ACTIVE, JobStatus.PENDING_REVIEW):
         job.status = JobStatus.CLOSED
     if is_featured is not None:
         job.is_featured = is_featured

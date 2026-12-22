@@ -25,9 +25,26 @@ class WorkMode(models.TextChoices):
 
 class JobStatus(models.TextChoices):
     DRAFT = "draft", "Draft"
+    PENDING_REVIEW = "pending_review", "Pending review"
     ACTIVE = "active", "Active"
     CLOSED = "closed", "Closed"
     EXPIRED = "expired", "Expired"
+
+
+class CompanyVerificationStatus(models.TextChoices):
+    PENDING = "pending", "Pending"
+    VERIFIED = "verified", "Verified"
+    REJECTED = "rejected", "Rejected"
+
+
+class CompanySizeChoices(models.TextChoices):
+    SIZE_1_10 = "1-10", "1-10 employees"
+    SIZE_11_50 = "11-50", "11-50 employees"
+    SIZE_51_200 = "51-200", "51-200 employees"
+    SIZE_201_500 = "201-500", "201-500 employees"
+    SIZE_501_1000 = "501-1000", "501-1,000 employees"
+    SIZE_1001_5000 = "1001-5000", "1,001-5,000 employees"
+    SIZE_5000_PLUS = "5000+", "5,000+ employees"
 
 
 class ApplicationStatus(models.TextChoices):

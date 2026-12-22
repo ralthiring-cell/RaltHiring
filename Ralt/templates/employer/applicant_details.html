@@ -2,46 +2,174 @@
 {% block title %}Applicant Details — RaltHiring{% endblock %}
 {% block body_page %}employer-applicant-details{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Applicant Details</h4><p class="text-muted-cb mb-0 small">Review the candidate profile, resume and take action.</p></div><a href="{% url 'ralthiring:employer_applicants' %}" class="btn btn-cb-outline btn-cb-sm"><i class="bi bi-arrow-left me-1"></i>Back to Applicants</a></div>
-  <div class="row g-3">
-    <div class="col-lg-8">
-      <div class="dash-card mb-3"><div class="body">
-        <div class="d-flex gap-3 align-items-start flex-wrap"><span class="avatar avatar-lg">RM<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div class="flex-grow-1">
-          <h5 class="fw-bold mb-1">Rohan Mehta</h5><div class="text-muted-cb small mb-2">Software Engineer at Persistent Systems</div>
-          <div class="d-flex flex-wrap gap-3 small"><span><i class="bi bi-geo-alt text-cb me-1"></i>Pune</span><span><i class="bi bi-briefcase text-cb me-1"></i>3 years</span><span><i class="bi bi-mortarboard text-cb me-1"></i>B.Tech, COEP Pune</span></div>
-          <div class="d-flex flex-wrap gap-2 mt-3"><span class="skill-chip">Java</span><span class="skill-chip">Spring Boot</span><span class="skill-chip">SQL</span><span class="skill-chip">Linux</span></div>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div>
+    <h4 class="fw-800 mb-1">Applicant Details</h4>
+    <p class="text-muted-cb mb-0 small">Review candidate profile, resume, and update application status.</p>
+  </div>
+  <a href="{% url 'ralthiring:employer_applicants' %}" class="btn btn-cb-outline btn-cb-sm"><i class="bi bi-arrow-left me-1"></i>Back to Applicants</a>
+</div>
+
+{% with cand=application.applicant %}
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="dash-card mb-3">
+      <div class="body">
+        <div class="d-flex gap-3 align-items-start flex-wrap">
+          <span class="avatar avatar-lg">
+            {{ cand.full_name|default:cand.email|slice:":2"|upper }}
+            {% if seeker_profile and seeker_profile.photo %}<img src="{{ seeker_profile.photo.url }}" alt="{{ cand.full_name }}">{% endif %}
+          </span>
+          <div class="flex-grow-1">
+            <h5 class="fw-bold mb-1">{{ cand.full_name|default:cand.email }}</h5>
+            <div class="text-muted-cb small mb-2">
+              {% if seeker_profile and seeker_profile.headline %}{{ seeker_profile.headline }}{% else %}{{ cand.email }}{% endif %}
+            </div>
+            <div class="d-flex flex-wrap gap-3 small">
+              <span><i class="bi bi-geo-alt text-cb me-1"></i>{{ application.current_location|default:seeker_profile.current_city|default:"Location not specified" }}</span>
+              <span><i class="bi bi-briefcase text-cb me-1"></i>{% if seeker_profile %}{{ seeker_profile.total_experience_years }} yrs{% else %}0 yrs{% endif %}</span>
+              {% if educations %}
+                <span><i class="bi bi-mortarboard text-cb me-1"></i>{{ educations.0.degree }}, {{ educations.0.institution }}</span>
+              {% endif %}
+            </div>
+            {% if skills %}
+              <div class="d-flex flex-wrap gap-2 mt-3">
+                {% for sk in skills %}<span class="skill-chip">{{ sk.name }}</span>{% endfor %}
+              </div>
+            {% else %}
+              <div class="small text-muted-cb mt-3">No skills listed on candidate profile.</div>
+            {% endif %}
+          </div>
+          <div class="match-ring" style="--p:{{ application.match_score|default:0 }};width:70px;height:70px">
+            <span style="width:56px;height:56px">{% if application.match_score is not None %}{{ application.match_score }}%{% else %}-{% endif %}</span>
+          </div>
         </div>
-        <div class="match-ring" style="--p:92;width:70px;height:70px"><span style="width:56px;height:56px">92%</span></div></div>
-      </div></div>
-      <div class="dash-card mb-3"><div class="head"><h5>Summary</h5></div><div class="body"><p class="mb-0">Backend engineer with 3 years of experience in Java and Spring Boot, supporting enterprise infrastructure and incident management.</p></div></div>
-      <div class="dash-card mb-3"><div class="head"><h5>Resume</h5><span class="small text-muted-cb">Rohan_Mehta_Resume.pdf</span></div><div class="body">
-        <div class="p-4 rounded-3 border" style="background:#fafcff;min-height:280px">
-          <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3"><div class="d-flex align-items-center gap-3"><div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div><div><div class="fw-bold">Rohan Mehta</div><div class="small text-muted-cb">Software Engineer at Persistent Systems</div></div></div><button class="btn btn-cb-outline btn-xs" data-action="download-resume" data-id="ap1"><i class="bi bi-download me-1"></i>Download</button></div>
-          <h6 class="fw-bold">Experience</h6><p class="small text-muted-cb">Software Engineer at Persistent Systems — 3 years of professional experience.</p>
-          <h6 class="fw-bold">Education</h6><p class="small text-muted-cb mb-0">B.Tech, COEP Pune</p>
-        </div>
-      </div></div>
-      <div class="dash-card"><div class="head"><h5>Recruiter Notes</h5></div><div class="body">
-        <form data-form="applicant-note"><input type="hidden" name="id" value="ap1"><textarea class="form-control form-control-cb mb-2" rows="3" name="notes" placeholder="Add private notes about this candidate...">Strong Linux fundamentals. Good communication in screening call.</textarea><button class="btn btn-cb btn-cb-sm">Save Note</button></form>
-      </div></div>
+      </div>
     </div>
-    <div class="col-lg-4">
-      <div class="dash-card mb-3"><div class="head"><h5>Application Status</h5></div><div class="body">
-        <div class="mb-3"><span class="status-badge st-shortlisted"><i class="bi bi-dot"></i>Shortlisted</span></div>
-        <label class="form-label">Change Status</label><select class="form-select form-select-cb mb-3" id="apStatusSel"><option>Applied</option><option selected="">Shortlisted</option><option>Interview</option><option>Hired</option><option>Rejected</option></select>
-        <button class="btn btn-cb w-100 mb-2" data-action="save-ap-status" data-id="ap1">Update Status</button>
-        <div class="d-flex gap-2"><button class="btn btn-cb-outline flex-fill btn-cb-sm" data-action="applicant-status" data-id="ap1" data-status="Shortlisted"><i class="bi bi-check2-circle me-1"></i>Shortlist</button><button class="btn btn-cb-outline flex-fill btn-cb-sm text-danger" data-action="applicant-status" data-id="ap1" data-status="Rejected"><i class="bi bi-x-circle me-1"></i>Reject</button></div>
-      </div></div>
-      <div class="dash-card mb-3"><div class="head"><h5>Schedule Interview</h5></div><div class="body">
-        <form data-form="schedule-interview"><input type="hidden" name="id" value="ap1">
-          <div class="mb-2"><label class="form-label">Date</label><input type="date" class="form-control form-control-cb" name="date" required=""></div>
-          <div class="mb-2"><label class="form-label">Time</label><input type="time" class="form-control form-control-cb" name="time" required=""></div>
-          <div class="mb-3"><label class="form-label">Mode</label><select class="form-select form-select-cb" name="mode"><option>Video call</option><option>On-site</option><option>Phone</option></select></div>
-          <button class="btn btn-cb-soft w-100"><i class="bi bi-calendar-plus me-1"></i>Send Invite</button>
+
+    <div class="dash-card mb-3">
+      <div class="head"><h5>Summary &amp; Cover Note</h5></div>
+      <div class="body">
+        {% if application.cover_note %}
+          <p class="mb-2"><strong>Cover note:</strong> {{ application.cover_note }}</p>
+        {% endif %}
+        {% if seeker_profile and seeker_profile.summary %}
+          <p class="mb-0 text-muted-cb">{{ seeker_profile.summary }}</p>
+        {% elif not application.cover_note %}
+          <div class="small text-muted-cb">No summary or cover note provided.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="dash-card mb-3">
+      <div class="head">
+        <h5>Resume &amp; Background</h5>
+        {% if application.resume_snapshot %}<span class="small text-muted-cb">{{ application.resume_original_filename }}</span>{% endif %}
+      </div>
+      <div class="body">
+        {% if application.resume_snapshot %}
+          <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+              <div>
+                <div class="fw-bold">{{ application.resume_original_filename|default:"Applicant Resume" }}</div>
+                <div class="small text-muted-cb">Submitted snapshot · {{ application.resume_file_size|filesizeformat }}</div>
+              </div>
+            </div>
+            <a href="{% url 'ralthiring:employer_applicant_resume_download' application.id %}" class="btn btn-cb-outline btn-xs"><i class="bi bi-download me-1"></i>Download</a>
+          </div>
+        {% else %}
+          <div class="small text-muted-cb mb-3">No resume file attached to this application.</div>
+        {% endif %}
+
+        <h6 class="fw-bold">Experience</h6>
+        {% if experiences %}
+          {% for exp in experiences %}
+            <p class="small text-muted-cb mb-2"><strong>{{ exp.job_title }}</strong> at {{ exp.company_name }} ({{ exp.start_date|date:"M Y" }} – {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %})</p>
+          {% endfor %}
+        {% else %}
+          <p class="small text-muted-cb">No work experience listed.</p>
+        {% endif %}
+
+        <h6 class="fw-bold mt-3">Education</h6>
+        {% if educations %}
+          {% for edu in educations %}
+            <p class="small text-muted-cb mb-1"><strong>{{ edu.degree }}</strong>, {{ edu.institution }} ({{ edu.start_year }}{% if edu.is_current %} – Present{% elif edu.end_year %} – {{ edu.end_year }}{% endif %})</p>
+          {% endfor %}
+        {% else %}
+          <p class="small text-muted-cb mb-0">No education listed.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <div class="head"><h5>Recruiter Notes</h5></div>
+      <div class="body">
+        <form method="post" action="{% url 'ralthiring:employer_applicant_details_pk' application.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="note">
+          <textarea class="form-control form-control-cb mb-2" rows="3" name="employer_notes" placeholder="Add private notes about this candidate...">{{ application.employer_notes }}</textarea>
+          <button type="submit" class="btn btn-cb btn-cb-sm">Save Note</button>
         </form>
-      </div></div>
-      <div class="dash-card mb-3"><div class="head"><h5>Candidate Rating</h5></div><div class="body"><div class="d-flex gap-2 fs-4" id="ratingStars"><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="1" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="2" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="3" style="cursor:pointer"></i><i class="bi bi-star-fill text-warning" data-action="rate-applicant" data-id="ap1" data-rate="4" style="cursor:pointer"></i><i class="bi bi-star text-warning" data-action="rate-applicant" data-id="ap1" data-rate="5" style="cursor:pointer"></i></div><div class="small text-muted-cb mt-2">Applied for <b>System Engineer</b> · 2 hours ago</div></div></div>
-      <div class="dash-card"><div class="head"><h5>Other Applicants</h5></div><div class="body"><a href="{% url 'ralthiring:employer_applicant_details' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><span class="avatar avatar-sm">KV<img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div><div class="fw-600 text-navy small">Karan Verma</div><div class="small text-muted-cb">66% match</div></div></a><a href="{% url 'ralthiring:employer_applicant_details' %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none"><span class="avatar avatar-sm">DM<img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" onerror="this.remove()"></span><div><div class="fw-600 text-navy small">Divya Menon</div><div class="small text-muted-cb">58% match</div></div></a></div></div>
+      </div>
     </div>
   </div>
+
+  <div class="col-lg-4">
+    <div class="dash-card mb-3">
+      <div class="head"><h5>Application Status</h5></div>
+      <div class="body">
+        <div class="mb-3"><span class="status-badge st-{{ application.status }}"><i class="bi bi-dot"></i>{{ application.get_status_display }}</span></div>
+        <form method="post" action="{% url 'ralthiring:employer_applicant_details_pk' application.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="status">
+          <label class="form-label">Change Status</label>
+          <select class="form-select form-select-cb mb-2" name="status">
+            <option value="applied"{% if application.status == 'applied' %} selected{% endif %}>Applied</option>
+            <option value="shortlisted"{% if application.status == 'shortlisted' %} selected{% endif %}>Shortlisted</option>
+            <option value="interview"{% if application.status == 'interview' %} selected{% endif %}>Interview</option>
+            <option value="hired"{% if application.status == 'hired' %} selected{% endif %}>Hired</option>
+            <option value="rejected"{% if application.status == 'rejected' %} selected{% endif %}>Rejected</option>
+          </select>
+          <textarea class="form-control form-control-cb mb-3" rows="2" name="note" placeholder="Optional note for status history..."></textarea>
+          <button type="submit" class="btn btn-cb w-100 mb-2">Update Status</button>
+        </form>
+        <div class="small text-muted-cb mt-2">Applied for <b>{{ application.job.title }}</b> · {{ application.applied_at|timesince }} ago</div>
+      </div>
+    </div>
+
+    <div class="dash-card mb-3">
+      <div class="head"><h5>Status History</h5></div>
+      <div class="body">
+        {% for item in status_history %}
+          <div class="small mb-2 pb-2 border-bottom">
+            <div class="fw-600 text-navy">{{ item.to_status|title }}</div>
+            <div class="text-muted-cb">{{ item.changed_at|date:"d M Y, H:i" }}</div>
+            {% if item.note %}<div>{{ item.note }}</div>{% endif %}
+          </div>
+        {% empty %}
+          <div class="small text-muted-cb">No status history recorded.</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <div class="head"><h5>Other Applicants</h5></div>
+      <div class="body">
+        {% for other in other_applicants %}
+          <a href="{% url 'ralthiring:employer_applicant_details_pk' other.id %}" class="d-flex align-items-center gap-3 py-2 text-decoration-none">
+            <span class="avatar avatar-sm">{{ other.applicant.full_name|default:other.applicant.email|slice:":2"|upper }}</span>
+            <div>
+              <div class="fw-600 text-navy small">{{ other.applicant.full_name|default:other.applicant.email }}</div>
+              <div class="small text-muted-cb">{{ other.job.title }} · {% if other.match_score is not None %}{{ other.match_score }}% match{% else %}-{% endif %}</div>
+            </div>
+          </a>
+        {% empty %}
+          <div class="small text-muted-cb">No other applicants yet.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endwith %}
 {% endblock %}

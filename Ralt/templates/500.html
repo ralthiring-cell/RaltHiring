@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Server Error (500) — RaltHiring{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container text-center py-5">
+    <div class="display-1 fw-800 text-danger mb-2">500</div>
+    <h2 class="fw-bold mb-2">Something Went Wrong</h2>
+    <p class="text-muted-cb mb-4">An unexpected error occurred on our side. Please try again in a moment.</p>
+    <a href="{% url 'ralthiring:home' %}" class="btn btn-cb">Back to Home</a>
+  </div>
+</section>
+{% endblock %}

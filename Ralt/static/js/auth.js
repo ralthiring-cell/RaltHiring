@@ -275,6 +275,8 @@
   }
 
   function getCsrfToken() {
+    var input = document.querySelector('input[name="csrfmiddlewaretoken"]');
+    if (input && input.value) return input.value;
     var match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
     return match ? decodeURIComponent(match[1]) : '';
   }
@@ -290,17 +292,16 @@
       } catch (e) {}
     }
     clearAuthSession();
-    try {
-      await fetch('/logout/', {
-        method: 'POST',
-        headers: { 'X-CSRFToken': getCsrfToken() }
-      });
-    } catch (e) {}
-    if (window.cbToast) window.cbToast('Logged out successfully.', 'info');
-    var loginUrl = (window.CB_URLS && window.CB_URLS.login) || '/login/';
-    setTimeout(function () {
-      window.location.href = loginUrl;
-    }, 300);
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '/logout/';
+    var csrfInput = document.createElement('input');
+    csrfInput.type = 'hidden';
+    csrfInput.name = 'csrfmiddlewaretoken';
+    csrfInput.value = getCsrfToken();
+    form.appendChild(csrfInput);
+    document.body.appendChild(form);
+    form.submit();
   }
 
   function bindAuthForms() {
@@ -341,6 +342,21 @@
     document.addEventListener('submit', function (e) {
       var form = e.target;
       if (form && form.querySelector('[data-action="logout-form"]')) {
+        var refresh = getRefreshToken();
+        var access = getAccessToken();
+        if (refresh && access) {
+          try {
+            fetch(API_BASE + '/auth/logout/', {
+              method: 'POST',
+              keepalive: true,
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + access
+              },
+              body: JSON.stringify({ refresh: refresh })
+            });
+          } catch (err) {}
+        }
         clearAuthSession();
       }
     });

@@ -7,6 +7,7 @@ import pytest
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
+import pypdf
 from rest_framework.test import APIClient
 
 from accounts.models import User
@@ -105,6 +106,7 @@ def employer_user(db, company) -> User:
         phone="9876543211",
         role=UserRole.EMPLOYER,
         is_verified=True,
+        _skip_employer_signal=True,
     )
     EmployerProfile.objects.create(
         user=user,
@@ -124,6 +126,7 @@ def other_employer_user(db, second_company) -> User:
         phone="9876543212",
         role=UserRole.EMPLOYER,
         is_verified=True,
+        _skip_employer_signal=True,
     )
     EmployerProfile.objects.create(
         user=user,
@@ -262,9 +265,13 @@ def expired_job(db, company, employer_user, category) -> Job:
 
 @pytest.fixture
 def valid_pdf_file() -> SimpleUploadedFile:
+    buf = BytesIO()
+    writer = pypdf.PdfWriter()
+    writer.add_blank_page(width=200, height=200)
+    writer.write(buf)
     return SimpleUploadedFile(
         "resume.pdf",
-        b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n",
+        buf.getvalue(),
         content_type="application/pdf",
     )
 

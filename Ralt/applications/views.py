@@ -159,7 +159,7 @@ class ApplicationStatusUpdateView(APIView):
 
 
 class ApplicationResumeDownloadView(APIView):
-    """Download resume attached to an application (applicant or job's employer)."""
+    """Download the immutable resume snapshot attached to an application."""
 
     permission_classes = (IsAuthenticated,)
 
@@ -167,17 +167,25 @@ class ApplicationResumeDownloadView(APIView):
     def get(self, request, pk: int):
         application = get_application_for_participant(application_id=pk)
         _check_application_participant(request.user, application)
-        if not application.resume or not application.resume.file:
+        if not application.resume_snapshot:
             return success_response(
                 data={},
                 message="No resume attached to this application.",
                 status_code=status.HTTP_404_NOT_FOUND,
             )
+        try:
+            fh = application.resume_snapshot.open("rb")
+        except FileNotFoundError:
+            return success_response(
+                data={},
+                message="Resume snapshot file not found.",
+                status_code=status.HTTP_404_NOT_FOUND,
+            )
         return FileResponse(
-            application.resume.file.open("rb"),
+            fh,
             as_attachment=True,
-            filename=application.resume.original_filename,
-            content_type=application.resume.mime_type,
+            filename=application.resume_original_filename or "resume.pdf",
+            content_type=application.resume_mime_type or "application/pdf",
         )
 
 

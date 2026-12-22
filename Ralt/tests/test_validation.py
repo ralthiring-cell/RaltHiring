@@ -182,16 +182,17 @@ class TestStrictValidation:
         # 4. Valid PDF accepted
         r4 = auth_client.post(
             "/api/v1/profiles/me/resumes/",
-            {"title": "Primary CV", "file": valid_pdf_file, "is_primary": True},
+            {"title": "Primary CV", "file": valid_pdf_file},
             format="multipart",
         )
         assert r4.status_code == status.HTTP_201_CREATED
-        assert r4.data["data"]["is_primary"] is True
+        assert r4.data["data"]["original_filename"] == "resume.pdf"
 
-        # 5. Valid DOCX accepted
+        # 5. Valid DOCX accepted and replaces previous single resume
         r5 = auth_client.post(
             "/api/v1/profiles/me/resumes/",
-            {"title": "Word CV", "file": valid_docx_file, "is_primary": False},
+            {"title": "Word CV", "file": valid_docx_file},
             format="multipart",
         )
         assert r5.status_code == status.HTTP_201_CREATED
+        assert r5.data["message"] == "Resume uploaded. Your previous resume was replaced."

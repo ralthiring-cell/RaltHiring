@@ -1,16 +1,21 @@
 """Strict server-side validators for RaltHiring."""
+from io import BytesIO
 import os
 import re
 from urllib.parse import urlparse
+import uuid
 import zipfile
-from io import BytesIO
 
 from django.conf import settings
 from django.contrib.auth.password_validation import validate_password as django_validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.core.files.uploadedfile import InMemoryUploadedFile
 from django.core.validators import EmailValidator, URLValidator
 from django.utils import timezone
+import magic
 from PIL import Image, UnidentifiedImageError
+import pypdf
+from pypdf.errors import PdfReadError
 from rest_framework import serializers
 
 INDIAN_PHONE_REGEX = re.compile(r"^[6-9]\d{9}$")
@@ -58,10 +63,23 @@ DISPOSABLE_EMAIL_DOMAINS = frozenset({
 
 ALLOWED_RESUME_EXTENSIONS = {
     ".pdf": {"application/pdf"},
-    ".doc": {"application/msword"},
+    ".doc": {
+        "application/msword",
+        "application/x-ole-storage",
+        "application/cdfv2",
+        "application/vnd.ms-office",
+    },
     ".docx": {
         "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/zip",
+        "application/x-zip-compressed",
     },
+}
+
+CANONICAL_RESUME_MIME = {
+    ".pdf": "application/pdf",
+    ".doc": "application/msword",
+    ".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 }
 
 _email_format_validator = EmailValidator(message="Enter a valid email address.")
@@ -185,6 +203,156 @@ def validate_linkedin_url(url: str) -> str:
     return cleaned
 
 
+COMPANY_LINKEDIN_PATH_RE = re.compile(r"^/company/[A-Za-z0-9._-]+/?$")
+GSTIN_RE = re.compile(r"^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$")
+PAN_RE = re.compile(r"^[A-Z]{5}[0-9]{4}[A-Z]$")
+_GSTIN_CHARSET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+def validate_safe_url(url: str, *, require_scheme: bool = True) -> str:
+    """Validate an http(s) URL and reject dangerous schemes like javascript: or data:."""
+    cleaned = (url or "").strip()
+    if not cleaned:
+        return ""
+    lowered = cleaned.lower()
+    if lowered.startswith(("javascript:", "data:", "vbscript:", "file:")):
+        raise serializers.ValidationError("Unsafe URL scheme is not allowed.")
+    if not cleaned.startswith(("http://", "https://")):
+        if require_scheme:
+            raise serializers.ValidationError("URL must start with http:// or https://.")
+        cleaned = f"https://{cleaned}"
+    try:
+        URLValidator(schemes=["http", "https"])(cleaned)
+    except DjangoValidationError:
+        raise serializers.ValidationError("Enter a valid http(s) URL.")
+    host = (urlparse(cleaned).hostname or "").lower()
+    if "." not in host:
+        raise serializers.ValidationError("Enter a valid domain name.")
+    return cleaned
+
+
+def validate_pan(value: str) -> str:
+    """Validate optional 10-character Indian PAN format (e.g. ABCDE1234F)."""
+    cleaned = (value or "").strip().upper()
+    if not cleaned:
+        return ""
+    if not PAN_RE.fullmatch(cleaned):
+        raise serializers.ValidationError(
+            "Enter a valid 10-character PAN (e.g., ABCDE1234F)."
+        )
+    return cleaned
+
+
+def validate_year_range(year: int | None, *, min_year: int = 1900, max_year: int | None = None, field_label: str = "Year") -> int | None:
+    """Validate integer year falls within [min_year, max_year]."""
+    if year is None:
+        return None
+    upper = max_year if max_year is not None else timezone.now().year
+    if year < min_year or year > upper:
+        raise serializers.ValidationError(
+            f"{field_label} must be between {min_year} and {upper}."
+        )
+    return year
+
+
+def validate_salary_range(sal_min, sal_max):
+    """Validate non-negative salary bounds with sal_min <= sal_max."""
+    if sal_min is not None and sal_min < 0:
+        raise serializers.ValidationError("Minimum salary cannot be negative.")
+    if sal_max is not None and sal_max < 0:
+        raise serializers.ValidationError("Maximum salary cannot be negative.")
+    if sal_min is not None and sal_max is not None and sal_min > sal_max:
+        raise serializers.ValidationError("Maximum salary must be greater than or equal to minimum salary.")
+    return sal_min, sal_max
+
+
+def validate_experience_range(exp_min, exp_max, *, max_years: int = 50):
+    """Validate experience bounds 0 <= exp_min <= exp_max <= max_years."""
+    if exp_min is not None and (exp_min < 0 or exp_min > max_years):
+        raise serializers.ValidationError(f"Minimum experience must be between 0 and {max_years} years.")
+    if exp_max is not None and (exp_max < 0 or exp_max > max_years):
+        raise serializers.ValidationError(f"Maximum experience must be between 0 and {max_years} years.")
+    if exp_min is not None and exp_max is not None and exp_min > exp_max:
+        raise serializers.ValidationError("Maximum experience must be greater than or equal to minimum experience.")
+    return exp_min, exp_max
+
+
+def validate_company_website(url: str) -> str:
+    """Ensure company website is a valid http(s) URL with a real hostname."""
+    return validate_safe_url(url, require_scheme=True)
+
+
+def validate_company_linkedin_url(url: str) -> str:
+    """Ensure company LinkedIn URL points to linkedin.com/company/<slug>."""
+    cleaned = validate_linkedin_url(url)
+    if not cleaned:
+        return ""
+    parsed = urlparse(cleaned)
+    if not COMPANY_LINKEDIN_PATH_RE.fullmatch(parsed.path or ""):
+        raise serializers.ValidationError(
+            "LinkedIn URL must be a company page like https://www.linkedin.com/company/your-company."
+        )
+    return cleaned
+
+
+def validate_gstin(value: str) -> str:
+    """Validate optional 15-character Indian GSTIN format and mod-36 check digit."""
+    cleaned = (value or "").strip().upper()
+    if not cleaned:
+        return ""
+    if not GSTIN_RE.fullmatch(cleaned):
+        raise serializers.ValidationError(
+            "Enter a valid 15-character GSTIN (e.g., 27AAPFU0939F1ZV)."
+        )
+    total = 0
+    for idx, ch in enumerate(cleaned[:14]):
+        code_point = _GSTIN_CHARSET.index(ch)
+        factor = 1 if idx % 2 == 0 else 2
+        product = code_point * factor
+        total += (product // 36) + (product % 36)
+    expected_char = _GSTIN_CHARSET[(36 - (total % 36)) % 36]
+    if cleaned[14] != expected_char:
+        raise serializers.ValidationError("Invalid GSTIN checksum digit.")
+    return cleaned
+
+
+def reencode_image_upload(uploaded_file) -> InMemoryUploadedFile | None:
+    """Validate and re-encode an uploaded JPG/PNG/WEBP image with a UUID filename."""
+    if uploaded_file is None:
+        return None
+    validate_profile_photo(uploaded_file)
+
+    filename = os.path.basename(uploaded_file.name or "")
+    _, ext = os.path.splitext(filename.lower())
+    fmt_map = {
+        ".jpg": ("JPEG", "image/jpeg", ".jpg"),
+        ".jpeg": ("JPEG", "image/jpeg", ".jpg"),
+        ".png": ("PNG", "image/png", ".png"),
+        ".webp": ("WEBP", "image/webp", ".webp"),
+    }
+    pil_fmt, mime_type, out_ext = fmt_map[ext]
+
+    uploaded_file.seek(0)
+    with Image.open(uploaded_file) as img:
+        if pil_fmt == "JPEG" and img.mode not in ("RGB", "L"):
+            img = img.convert("RGB")
+        elif pil_fmt in ("PNG", "WEBP") and img.mode == "P":
+            img = img.convert("RGBA")
+        out_buf = BytesIO()
+        img.save(out_buf, format=pil_fmt)
+
+    size = out_buf.tell()
+    out_buf.seek(0)
+    return InMemoryUploadedFile(
+        file=out_buf,
+        field_name=getattr(uploaded_file, "field_name", "logo"),
+        name=f"{uuid.uuid4().hex}{out_ext}",
+        content_type=mime_type,
+        size=size,
+        charset=None,
+    )
+
+
 ALLOWED_PHOTO_EXTENSIONS = {
     ".jpg": {"image/jpeg", "image/jpg"},
     ".jpeg": {"image/jpeg", "image/jpg"},
@@ -239,15 +407,26 @@ def validate_job_title(title: str) -> str:
     return cleaned
 
 
-def validate_future_datetime(dt):
-    """Ensure expiration datetime is strictly in the future."""
-    if dt <= timezone.now():
+def validate_future_datetime(dt, *, max_days: int | None = 90):
+    """Ensure expiration datetime is strictly in the future and optionally within max_days."""
+    now = timezone.now()
+    if dt <= now:
         raise serializers.ValidationError("Expiration date must be in the future.")
+    if max_days is not None and dt > now + timezone.timedelta(days=max_days):
+        raise serializers.ValidationError(f"Expiration date cannot be more than {max_days} days in the future.")
     return dt
 
 
+def sanitize_resume_filename(raw_name: str) -> str:
+    """Strip directory/path traversal characters from an uploaded resume filename."""
+    cleaned = (raw_name or "").replace("\x00", "").replace("\\", "/")
+    base = os.path.basename(cleaned).strip()
+    base = re.sub(r'[<>:"/\\|?*]+', "_", base)
+    return base[:255] or "resume.pdf"
+
+
 def validate_resume_file(uploaded_file):
-    """Strictly validate resume extension, max 5 MB size, MIME type, and file signature."""
+    """Strictly validate resume extension, max 5 MB size, python-magic MIME, and container integrity."""
     if uploaded_file is None:
         raise serializers.ValidationError("Resume file is required.")
 
@@ -257,29 +436,46 @@ def validate_resume_file(uploaded_file):
     if uploaded_file.size > max_size:
         raise serializers.ValidationError("Resume file size must not exceed 5 MB.")
 
-    filename = os.path.basename(uploaded_file.name or "")
+    filename = sanitize_resume_filename(getattr(uploaded_file, "name", "") or "")
     _, ext = os.path.splitext(filename.lower())
     if ext not in ALLOWED_RESUME_EXTENSIONS:
         raise serializers.ValidationError(
             "Unsupported file extension. Only PDF, DOC, and DOCX files are allowed."
         )
 
-    content_type = (getattr(uploaded_file, "content_type", "") or "").split(";")[0].strip().lower()
-    if content_type not in ALLOWED_RESUME_EXTENSIONS[ext]:
-        raise serializers.ValidationError(
-            f"Invalid MIME type '{content_type or 'unknown'}' for {ext.upper()} resume."
-        )
-
-    # Read magic bytes and verify container integrity
     current_pos = uploaded_file.tell() if hasattr(uploaded_file, "tell") else 0
     uploaded_file.seek(0)
     raw_bytes = uploaded_file.read()
     uploaded_file.seek(current_pos)
 
+    if not raw_bytes:
+        raise serializers.ValidationError("Uploaded resume file cannot be empty.")
+
+    # Inspect real file bytes via python-magic (never trust browser Content-Type)
+    detected_mime = (magic.from_buffer(raw_bytes[:8192], mime=True) or "").strip().lower()
+    if detected_mime not in ALLOWED_RESUME_EXTENSIONS[ext]:
+        raise serializers.ValidationError(
+            f"File content ({detected_mime or 'unknown'}) does not match {ext.upper()} format."
+        )
+
     if ext == ".pdf":
         if not raw_bytes.startswith(b"%PDF-"):
             raise serializers.ValidationError(
                 "File content does not match a valid PDF document."
+            )
+        try:
+            reader = pypdf.PdfReader(BytesIO(raw_bytes), strict=False)
+            if reader.is_encrypted:
+                raise serializers.ValidationError(
+                    "Password-protected PDF files are not allowed. Please upload an unlocked PDF."
+                )
+            if len(reader.pages) < 1:
+                raise serializers.ValidationError("Uploaded PDF document contains no pages.")
+        except serializers.ValidationError:
+            raise
+        except (PdfReadError, Exception):
+            raise serializers.ValidationError(
+                "Corrupt or unreadable PDF file. Please upload a valid PDF."
             )
     elif ext == ".doc":
         if not raw_bytes.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
@@ -301,4 +497,22 @@ def validate_resume_file(uploaded_file):
         except zipfile.BadZipFile:
             raise serializers.ValidationError("Corrupted DOCX archive.")
 
+    uploaded_file._detected_mime_type = CANONICAL_RESUME_MIME[ext]
     return uploaded_file
+
+
+# Canonical reusable aliases requested across RaltHiring modules
+indian_mobile = validate_indian_phone
+person_name = validate_person_name
+work_email = validate_email_address
+strong_password = validate_strong_password
+safe_url = validate_safe_url
+linkedin_url = validate_linkedin_url
+gstin = validate_gstin
+pan = validate_pan
+year_range = validate_year_range
+salary_range = validate_salary_range
+experience_range = validate_experience_range
+future_date = validate_future_datetime
+file_type = validate_resume_file
+image_file = validate_profile_photo

@@ -34,6 +34,10 @@ class ApplyRateThrottle(_IPOrUserThrottle):
     scope = "apply"
 
 
+class ResumeUploadRateThrottle(_IPOrUserThrottle):
+    scope = "resume_upload"
+
+
 class SearchRateThrottle(_IPOrUserThrottle):
     scope = "search"
 

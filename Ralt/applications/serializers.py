@@ -22,7 +22,6 @@ class ApplicationStatusHistorySerializer(serializers.ModelSerializer):
 
 class ApplicationCreateSerializer(serializers.Serializer):
     job = serializers.IntegerField(required=False)
-    resume_id = serializers.IntegerField(required=False, allow_null=True)
     resume_file = serializers.FileField(required=False, allow_null=True)
     cover_note = serializers.CharField(
         max_length=4000, required=False, allow_blank=True, default=""
@@ -50,13 +49,6 @@ class ApplicationCreateSerializer(serializers.Serializer):
         if value is not None:
             return validate_resume_file(value)
         return value
-
-    def validate(self, attrs: dict) -> dict:
-        if attrs.get("resume_id") and attrs.get("resume_file"):
-            raise serializers.ValidationError(
-                "Provide either resume_id or resume_file, not both."
-            )
-        return attrs
 
 
 class ApplicationStatusUpdateSerializer(serializers.Serializer):
@@ -105,7 +97,10 @@ class ApplicationSerializer(serializers.ModelSerializer):
     job = JobListSerializer(read_only=True)
     applicant = ApplicantSummarySerializer(read_only=True)
     resume_filename = serializers.CharField(
-        source="resume.original_filename", read_only=True, default=""
+        source="resume_original_filename", read_only=True, default=""
+    )
+    resume_snapshot_path = serializers.CharField(
+        source="resume_snapshot.name", read_only=True, default=""
     )
     resume_download_url = serializers.SerializerMethodField()
     status_history = ApplicationStatusHistorySerializer(many=True, read_only=True)
@@ -116,7 +111,7 @@ class ApplicationSerializer(serializers.ModelSerializer):
             "id",
             "job",
             "applicant",
-            "resume",
+            "resume_snapshot_path",
             "resume_filename",
             "resume_download_url",
             "cover_note",
@@ -124,6 +119,8 @@ class ApplicationSerializer(serializers.ModelSerializer):
             "notice_period",
             "expected_salary_lpa",
             "status",
+            "match_score",
+            "viewed_at",
             "employer_notes",
             "applied_at",
             "updated_at",
@@ -131,6 +128,6 @@ class ApplicationSerializer(serializers.ModelSerializer):
         )
 
     def get_resume_download_url(self, obj: Application) -> str:
-        if obj.resume_id:
+        if obj.resume_snapshot:
             return f"/api/v1/applications/{obj.id}/resume/download/"
         return ""

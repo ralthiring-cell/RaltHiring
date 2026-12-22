@@ -1,9 +1,19 @@
 """Application and ApplicationStatusHistory models."""
+import os
+import uuid
+
 from django.conf import settings
 from django.db import models
 
 from core.choices import ApplicationStatus
 from core.models import SoftDeleteModel
+
+
+def application_resume_snapshot_path(instance, filename: str) -> str:
+    """Store immutable per-application resume snapshot under applications/<application_id>/<uuid>.<ext>."""
+    _, ext = os.path.splitext(os.path.basename(filename or ""))
+    app_id = instance.pk or "pending"
+    return f"applications/{app_id}/{uuid.uuid4().hex}{ext.lower()}"
 
 
 class Application(SoftDeleteModel):
@@ -19,13 +29,14 @@ class Application(SoftDeleteModel):
         on_delete=models.CASCADE,
         related_name="applications",
     )
-    resume = models.ForeignKey(
-        "profiles.Resume",
+    resume_snapshot = models.FileField(
+        upload_to=application_resume_snapshot_path,
         null=True,
         blank=True,
-        on_delete=models.SET_NULL,
-        related_name="applications",
     )
+    resume_original_filename = models.CharField(max_length=255, blank=True, default="")
+    resume_mime_type = models.CharField(max_length=120, blank=True, default="")
+    resume_file_size = models.PositiveIntegerField(default=0)
     cover_note = models.TextField(blank=True, default="")
     current_location = models.CharField(max_length=120, blank=True, default="")
     notice_period = models.CharField(max_length=30, blank=True, default="")
@@ -38,6 +49,8 @@ class Application(SoftDeleteModel):
         default=ApplicationStatus.APPLIED,
         db_index=True,
     )
+    match_score = models.PositiveSmallIntegerField(null=True, blank=True)
+    viewed_at = models.DateTimeField(null=True, blank=True, db_index=True)
     employer_notes = models.TextField(blank=True, default="")
     applied_at = models.DateTimeField(auto_now_add=True, db_index=True)
 

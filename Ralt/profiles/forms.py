@@ -265,12 +265,11 @@ class WorkExperienceForm(forms.ModelForm):
 
 
 class ResumeUploadForm(forms.Form):
-    title = forms.CharField(max_length=150, required=False)
+    title = forms.CharField(max_length=100, required=False)
     file = forms.FileField(required=True)
-    is_primary = forms.BooleanField(required=False, initial=True)
 
     def clean_title(self) -> str:
-        return sanitize_plain_text(self.cleaned_data.get("title", ""))[:150]
+        return sanitize_plain_text(self.cleaned_data.get("title", ""))[:100]
 
     def clean_file(self):
         return _drf_to_django_error(validate_resume_file, self.cleaned_data.get("file"))

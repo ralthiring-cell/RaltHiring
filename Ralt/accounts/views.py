@@ -1,4 +1,5 @@
 """Authentication, email check, user profile summary, and Admin user management views."""
+from django.contrib import messages
 from django.contrib.auth import login as django_login, logout as django_logout
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
@@ -57,9 +58,10 @@ from .services import (
 
 
 def _sync_browser_session(request, user, remember_me: bool = True) -> None:
-    """Establish Django session cookie alongside JWT so SSR views recognize browser login."""
+    """Establish Django session cookie alongside JWT and clear any stale flash messages."""
     http_req = getattr(request, "_request", request)
     if hasattr(http_req, "session"):
+        list(messages.get_messages(http_req))
         django_login(http_req, user, backend="django.contrib.auth.backends.ModelBackend")
         http_req.session.set_expiry(30 * 86400 if remember_me else 0)
 

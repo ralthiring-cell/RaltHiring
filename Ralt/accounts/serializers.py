@@ -223,11 +223,11 @@ class JobSeekerRegisterSerializer(_BaseRegistrationSerializer):
 
 class EmployerRegisterSerializer(_BaseRegistrationSerializer):
     company_name = serializers.CharField(max_length=100)
-    designation = serializers.CharField(max_length=100, required=False, default="Recruiter")
+    designation = serializers.CharField(max_length=100, required=False, allow_blank=True, default="")
     department = serializers.CharField(max_length=100, required=False, allow_blank=True, default="")
-    industry = serializers.CharField(max_length=100, required=False, default="IT & Software")
-    company_size = serializers.CharField(max_length=40, required=False, default="50-200")
-    headquarters = serializers.CharField(max_length=120, required=False, default="Bengaluru")
+    industry = serializers.CharField(max_length=100, required=False, allow_blank=True, default="")
+    company_size = serializers.CharField(max_length=40, required=False, allow_blank=True, default="")
+    headquarters = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
     website = serializers.URLField(max_length=255, required=False, allow_blank=True, default="")
 
     def validate_company_name(self, value: str) -> str:
@@ -238,7 +238,7 @@ class EmployerRegisterSerializer(_BaseRegistrationSerializer):
 
     def validate_designation(self, value: str) -> str:
         cleaned = sanitize_plain_text(value)
-        if len(cleaned) < 2 or len(cleaned) > 100:
+        if cleaned and (len(cleaned) < 2 or len(cleaned) > 100):
             raise serializers.ValidationError("Designation must be between 2 and 100 characters.")
         return cleaned
 
@@ -246,10 +246,10 @@ class EmployerRegisterSerializer(_BaseRegistrationSerializer):
         return sanitize_plain_text(value)[:100]
 
     def validate_industry(self, value: str) -> str:
-        return sanitize_plain_text(value)[:100] or "IT & Software"
+        return sanitize_plain_text(value)[:100]
 
     def validate_headquarters(self, value: str) -> str:
-        return sanitize_plain_text(value)[:120] or "Bengaluru"
+        return sanitize_plain_text(value)[:120]
 
 
 class LoginSerializer(serializers.Serializer):

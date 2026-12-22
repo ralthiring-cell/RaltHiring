@@ -1,34 +1,151 @@
 {% extends "base_employer.html" %}
-{% block title %}Company Profile Management — RaltHiring{% endblock %}
+{% block title %}Company Profile — RaltHiring{% endblock %}
 {% block body_page %}employer-company-profile{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><h4 class="fw-800 mb-1">Company Profile</h4><p class="text-muted-cb mb-0 small">A complete company profile attracts 2x more qualified applicants.</p></div><a href="{% url 'ralthiring:company_profile' %}" class="btn btn-cb-outline btn-cb-sm" target="_blank"><i class="bi bi-eye me-1"></i>Preview Public Profile</a></div>
-  <form data-form="company-manage"><div class="row g-3">
-    <div class="col-lg-8">
-      <div class="dash-card mb-3"><div class="head"><h5>Company Information</h5></div><div class="body"><div class="row g-3">
-        <div class="col-md-6"><label class="form-label">Company Name <span class="req">*</span></label><input class="form-control form-control-cb" name="name" value="Infosys Limited" required=""></div>
-        <div class="col-md-6"><label class="form-label">Industry</label><select class="form-select form-select-cb" name="industry"><option selected="">IT &amp; Software</option><option>E-Commerce &amp; Cloud</option><option>Consulting &amp; IT</option><option>Consulting</option><option>E-Commerce</option><option>Food Tech</option><option>Banking &amp; Finance</option><option>FinTech</option><option>Healthcare</option><option>Telecom</option><option>Education</option></select></div>
-        <div class="col-md-6"><label class="form-label">Company Size</label><select class="form-select form-select-cb" name="size"><option>1–50 employees</option><option>50–200 employees</option><option>200–1,000 employees</option><option>1,000–5,000 employees</option><option selected="">10,000+ employees</option></select></div>
-        <div class="col-md-6"><label class="form-label">Headquarters</label><input class="form-control form-control-cb" name="hq" value="Bengaluru, India"></div>
-        <div class="col-md-6"><label class="form-label">Founded</label><input class="form-control form-control-cb" name="founded" value="1981"></div>
-        <div class="col-md-6"><label class="form-label">Website</label><input class="form-control form-control-cb" name="website" value="career.infosys.com"></div>
-        <div class="col-12"><label class="form-label">Tagline</label><input class="form-control form-control-cb" name="tagline" value="Navigate your next with digital innovation."></div>
-        <div class="col-12"><label class="form-label">About Company</label><textarea class="form-control form-control-cb" rows="4" name="about">Infosys is a global leader in next-generation digital services and consulting, helping clients in 50+ countries navigate their digital transformation with cloud, AI and automation.</textarea></div>
-      </div></div></div>
-      <div class="dash-card"><div class="head"><h5>Culture &amp; Benefits</h5></div><div class="body">
-        <label class="form-label">Work Culture (one per line)</label><textarea class="form-control form-control-cb mb-3" rows="3" name="culture">Infosys Springboard learning
-Zero-distance leadership
-Inclusive workplace</textarea>
-        <label class="form-label">Benefits &amp; Perks (one per line)</label><textarea class="form-control form-control-cb" rows="4" name="benefits">Medical &amp; life insurance
-Performance bonuses
-Global assignments
-Continuous learning</textarea>
-      </div></div>
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div>
+    <h4 class="fw-800 mb-1">Company Profile</h4>
+    <p class="text-muted-cb mb-0 small">Keep your company details accurate so candidates trust your openings.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'ralthiring:employer_company_edit' %}" class="btn btn-cb btn-cb-sm"><i class="bi bi-pencil-square me-1"></i>Edit Company Profile</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="dash-card mb-3">
+      <div class="body">
+        <div class="d-flex align-items-start gap-3 flex-wrap">
+          <div class="co-logo-box d-flex align-items-center justify-content-center rounded-3 border bg-light overflow-hidden" style="width:84px;height:84px;flex-shrink:0">
+            {% if company.display_logo_url %}
+              <img src="{{ company.display_logo_url }}" alt="{{ company.name }}" style="width:100%;height:100%;object-fit:cover">
+            {% else %}
+              <span class="fw-800 text-cb fs-4">{{ company.name|slice:":2"|upper }}</span>
+            {% endif %}
+          </div>
+          <div class="flex-grow-1">
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+              <h5 class="fw-bold mb-0">{{ company.name }}</h5>
+              {% if company.is_verified %}
+                <span class="badge bg-success-subtle text-success"><i class="bi bi-patch-check-fill me-1"></i>Verified</span>
+              {% else %}
+                <span class="badge bg-warning-subtle text-warning-emphasis"><i class="bi bi-clock me-1"></i>{{ company.get_verification_status_display }}</span>
+              {% endif %}
+            </div>
+            <div class="small text-muted-cb mb-2">
+              {% if emp_profile.designation %}Your designation: <strong>{{ emp_profile.designation }}</strong>{% else %}Designation not set{% endif %}
+            </div>
+            <div class="d-flex flex-wrap gap-3 small text-muted-cb">
+              <span><i class="bi bi-briefcase me-1 text-cb"></i>{{ company.industry|default:"Industry not added" }}</span>
+              <span><i class="bi bi-people me-1 text-cb"></i>{{ company.company_size|default:"Size not added" }}</span>
+              <span><i class="bi bi-geo-alt me-1 text-cb"></i>{{ company.headquarters|default:company.city|default:"Location not added" }}</span>
+              {% if company.founded_year %}<span><i class="bi bi-calendar3 me-1 text-cb"></i>Founded {{ company.founded_year }}</span>{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="col-lg-4">
-      <div class="dash-card mb-3"><div class="head"><h5>Company Logo</h5></div><div class="body text-center"><div class="co-logo-box mx-auto mb-3" style="width:96px;height:96px"><span class="lg-text" style="font-size:20px;color:#007cc3;font-weight:500;letter-spacing:-.5px">Infosys<sup style="font-size:.35em">®</sup></span></div><input type="file" class="form-control form-control-cb" accept="image/*"><div class="small text-muted-cb mt-2">PNG or JPG, min 200×200 px</div></div></div>
-      <div class="dash-card mb-3"><div class="head"><h5>Profile Completeness</h5></div><div class="body"><div class="d-flex justify-content-between small mb-1"><span>Completed</span><b>88%</b></div><div class="progress-cb mb-3"><span style="width:88%"></span></div><div class="small text-muted-cb"><i class="bi bi-info-circle me-1"></i>Add office photos to reach 100%.</div></div></div>
-      <div class="dash-card p-3"><button class="btn btn-cb w-100 py-2"><i class="bi bi-check2-circle me-1"></i>Save Company Profile</button></div>
+
+    <div class="dash-card mb-3">
+      <div class="head"><h5>About Company</h5></div>
+      <div class="body">
+        {% if company.about %}
+          <p class="mb-0" style="white-space:pre-line">{{ company.about }}</p>
+        {% else %}
+          <div class="text-muted-cb small py-2">
+            You haven't added a company overview yet.
+            <a href="{% url 'ralthiring:employer_company_edit' %}" class="fw-600 ms-1">Write about {{ company.name }}</a>
+          </div>
+        {% endif %}
+      </div>
     </div>
-  </div></form>
+
+    <div class="dash-card mb-3">
+      <div class="head"><h5>Contact &amp; Location Details</h5></div>
+      <div class="body">
+        <div class="row g-3 small">
+          <div class="col-md-6">
+            <div class="text-muted-cb">Website</div>
+            {% if company.website %}
+              <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer" class="fw-600">{{ company.website }}</a>
+            {% else %}
+              <span class="text-muted-cb">Not added yet</span>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <div class="text-muted-cb">LinkedIn Company Page</div>
+            {% if company.linkedin_url %}
+              <a href="{{ company.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="fw-600">{{ company.linkedin_url }}</a>
+            {% else %}
+              <span class="text-muted-cb">Not added yet</span>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <div class="text-muted-cb">Contact Email</div>
+            <div class="fw-600 text-navy">{{ company.contact_email|default:"Not added yet" }}</div>
+          </div>
+          <div class="col-md-6">
+            <div class="text-muted-cb">Contact Phone</div>
+            <div class="fw-600 text-navy">{{ company.contact_phone|default:"Not added yet" }}</div>
+          </div>
+          <div class="col-md-6">
+            <div class="text-muted-cb">Headquarters / City / State</div>
+            <div class="fw-600 text-navy">
+              {% if company.headquarters or company.city or company.state %}
+                {{ company.headquarters }}{% if company.city %} · {{ company.city }}{% endif %}{% if company.state %}, {{ company.state }}{% endif %}
+              {% else %}
+                Not added yet
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="text-muted-cb">GSTIN (Optional)</div>
+            <div class="fw-600 text-navy">{{ company.gstin|default:"Not provided" }}</div>
+          </div>
+          <div class="col-12">
+            <div class="text-muted-cb">Office Address</div>
+            <div class="fw-600 text-navy">{{ company.address|default:"Not added yet" }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="dash-card mb-3">
+      <div class="head"><h5>Profile Completeness</h5></div>
+      <div class="body">
+        <div class="d-flex justify-content-between small mb-1">
+          <span>Completed</span>
+          <b>{{ completion }}%</b>
+        </div>
+        <div class="progress-cb mb-3"><span style="width:{{ completion }}%"></span></div>
+        {% if missing_items %}
+          <div class="small fw-600 text-navy mb-2">Missing items</div>
+          <ul class="list-unstyled small mb-3">
+            {% for item in missing_items %}
+              <li class="d-flex align-items-start gap-2 mb-2 text-muted-cb">
+                <i class="bi bi-circle text-cb mt-1" style="font-size:10px"></i>
+                <span>{{ item.hint }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+          <a href="{% url 'ralthiring:employer_company_edit' %}" class="btn btn-cb-soft w-100 btn-cb-sm">Complete Missing Details</a>
+        {% else %}
+          <div class="small text-success fw-600"><i class="bi bi-check-circle-fill me-1"></i>Your company profile is 100% complete!</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="dash-card">
+      <div class="head"><h5>Current Plan</h5></div>
+      <div class="body">
+        <div class="fw-bold text-navy mb-1">{{ company.plan_name }} Plan</div>
+        <div class="small text-muted-cb mb-3">{{ jobs_used }} of {{ company.job_limit }} job postings used</div>
+        <a href="{% url 'ralthiring:pricing' %}" class="btn btn-cb-outline w-100 btn-cb-sm">View / Upgrade Plan</a>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}

@@ -6,8 +6,8 @@ def get_or_create_seeker_profile(user) -> JobSeekerProfile:
     """Return the user's JobSeekerProfile with related data preloaded."""
     profile, _ = JobSeekerProfile.objects.get_or_create(user=user)
     return (
-        JobSeekerProfile.objects.select_related("user")
-        .prefetch_related("skills", "educations", "experiences", "resumes")
+        JobSeekerProfile.objects.select_related("user", "resume")
+        .prefetch_related("skills", "educations", "experiences")
         .get(pk=profile.pk)
     )
 

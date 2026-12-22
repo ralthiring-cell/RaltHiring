@@ -215,14 +215,20 @@
         <a href="{% url 'ralthiring:candidate_resume' %}" class="small fw-600">Manage</a>
       </div>
       <div class="body">
-        {% if primary_resume %}
+        {% if resume %}
           <div class="resume-item">
-            <div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div>
-            <div class="flex-grow-1 min-w-0">
-              <div class="fw-600 text-truncate">{{ primary_resume.original_filename }}</div>
-              <div class="small text-muted-cb">{{ primary_resume.file_size|filesizeformat }} · Uploaded {{ primary_resume.created_at|date:"d M Y" }}</div>
+            <div class="pdf-thumb">
+              {% if resume.file_extension == 'doc' or resume.file_extension == 'docx' %}
+                <i class="bi bi-file-earmark-word-fill text-primary"></i>
+              {% else %}
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+              {% endif %}
             </div>
-            {% if primary_resume.is_primary %}<span class="tag-chip tag-remote">Primary</span>{% endif %}
+            <div class="flex-grow-1 min-w-0">
+              <div class="fw-600 text-truncate">{{ resume.original_filename }}</div>
+              <div class="small text-muted-cb">{{ resume.file_size|filesizeformat }} · Uploaded {{ resume.created_at|date:"d M Y" }}</div>
+            </div>
+            <a class="btn-icon" style="width:36px;height:36px" href="{% url 'ralthiring:candidate_resume_download' %}" title="Download"><i class="bi bi-download"></i></a>
           </div>
         {% else %}
           <div class="text-muted-cb small py-2">

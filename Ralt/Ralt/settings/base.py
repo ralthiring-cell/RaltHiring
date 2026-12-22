@@ -160,10 +160,18 @@ STORAGES = {
     },
 }
 
+# Security defaults (prod.py enables HTTPS-only cookie flags & HSTS)
+SESSION_COOKIE_HTTPONLY = True
+CSRF_COOKIE_HTTPONLY = False  # Allows JS logout/AJAX helpers to read CSRF cookie; DOM token also preferred
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+X_FRAME_OPTIONS = "DENY"
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
 # Upload & request limits
 MAX_UPLOAD_SIZE_MB = env.int("MAX_UPLOAD_SIZE_MB", default=5)
 MAX_RESUME_SIZE_BYTES = MAX_UPLOAD_SIZE_MB * 1024 * 1024
-DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024
+DATA_UPLOAD_MAX_MEMORY_SIZE = MAX_RESUME_SIZE_BYTES + (1024 * 1024)
 FILE_UPLOAD_MAX_MEMORY_SIZE = MAX_RESUME_SIZE_BYTES
 
 # DRF configuration
@@ -192,6 +200,7 @@ REST_FRAMEWORK = {
         "login": "5/min",
         "register": "10/hour",
         "apply": "30/hour",
+        "resume_upload": "10/hour",
         "search": "60/min",
         "password_reset": "5/hour",
     },
@@ -293,6 +302,9 @@ REQUIRE_EMAIL_VERIFICATION_FOR_LOGIN = env.bool(
     "REQUIRE_EMAIL_VERIFICATION_FOR_LOGIN", default=False
 )
 GOOGLE_OAUTH_CLIENT_ID = env.str("GOOGLE_OAUTH_CLIENT_ID", default="")
+GOOGLE_OAUTH_CLIENT_SECRET = env.str("GOOGLE_OAUTH_CLIENT_SECRET", default="")
+LINKEDIN_OAUTH_CLIENT_ID = env.str("LINKEDIN_OAUTH_CLIENT_ID", default="")
+LINKEDIN_OAUTH_CLIENT_SECRET = env.str("LINKEDIN_OAUTH_CLIENT_SECRET", default="")
 
 # Logging
 LOGGING = {

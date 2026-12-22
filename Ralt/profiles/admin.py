@@ -21,5 +21,5 @@ class WorkExperienceAdmin(admin.ModelAdmin):
 
 @admin.register(Resume)
 class ResumeAdmin(admin.ModelAdmin):
-    list_display = ("profile", "title", "original_filename", "file_size", "is_primary", "created_at")
-    list_filter = ("is_primary", "mime_type")
+    list_display = ("profile", "title", "original_filename", "file_size", "created_at")
+    list_filter = ("mime_type",)

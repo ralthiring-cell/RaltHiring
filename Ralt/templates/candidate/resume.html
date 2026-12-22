@@ -5,7 +5,7 @@
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
   <div>
     <h4 class="fw-800 mb-1">Resume Management</h4>
-    <p class="text-muted-cb mb-0 small">Upload PDF, DOC, or DOCX resumes (max 5 MB). Your primary resume is used for one-click applications.</p>
+    <p class="text-muted-cb mb-0 small">Upload one PDF, DOC, or DOCX resume (max 5 MB) for your job applications.</p>
   </div>
 </div>
 <div class="row g-3">
@@ -13,54 +13,58 @@
     <div class="dash-card mb-3">
       <div class="head"><h5>Upload Resume</h5></div>
       <div class="body">
-        <form method="post" enctype="multipart/form-data">
+        <form method="post" action="{% url 'ralthiring:candidate_resume' %}" enctype="multipart/form-data" id="resumeUploadForm">
           {% csrf_token %}
           <div class="mb-3">
-            <label class="form-label">Resume Title</label>
-            <input class="form-control form-control-cb" name="title" placeholder="e.g. Backend Developer CV">
+            <label class="form-label">Resume Title <span class="text-muted-cb small">(optional)</span></label>
+            <input class="form-control form-control-cb" name="title" maxlength="100" value="{{ form.title.value|default:'' }}" placeholder="Defaults to the file name">
           </div>
           <div class="mb-3">
             <label class="form-label">File (PDF, DOC, DOCX · max 5 MB) <span class="req">*</span></label>
             <input type="file" class="form-control form-control-cb" name="file" accept=".pdf,.doc,.docx" required>
+            <div class="small text-muted-cb mt-2">
+              <i class="bi bi-info-circle me-1"></i>Uploading a new resume will replace your current one.
+            </div>
           </div>
-          <div class="mb-3">
-            <label class="cb-check">
-              <input type="checkbox" name="is_primary" checked>
-              <span>Set as primary resume</span>
-            </label>
-          </div>
-          <button type="submit" class="btn btn-cb btn-cb-sm"><i class="bi bi-cloud-arrow-up me-1"></i>Upload Resume</button>
+          <button type="submit" class="btn btn-cb btn-cb-sm" id="resumeUploadBtn">
+            <i class="bi bi-cloud-arrow-up me-1"></i>Upload Resume
+          </button>
         </form>
       </div>
     </div>
 
     <div class="dash-card">
-      <div class="head"><h5>My Resumes ({{ resumes|length }})</h5></div>
+      <div class="head"><h5>My Resume</h5></div>
       <div class="body">
-        {% for resume in resumes %}
-          <div class="resume-item mb-2">
-            <div class="pdf-thumb"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+        {% if resume %}
+          <div class="resume-item">
+            <div class="pdf-thumb">
+              {% if resume.file_extension == 'doc' or resume.file_extension == 'docx' %}
+                <i class="bi bi-file-earmark-word-fill text-primary"></i>
+              {% else %}
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+              {% endif %}
+            </div>
             <div class="flex-grow-1 min-w-0">
               <div class="fw-600 text-truncate">{{ resume.original_filename }}</div>
+              {% if resume.title and resume.title != resume.original_filename %}
+                <div class="small text-navy text-truncate">{{ resume.title }}</div>
+              {% endif %}
               <div class="small text-muted-cb">{{ resume.file_size|filesizeformat }} · Uploaded {{ resume.created_at|date:"d M Y" }}</div>
             </div>
-            {% if resume.is_primary %}
-              <span class="tag-chip tag-remote">Primary</span>
-            {% else %}
-              <form method="post" action="{% url 'ralthiring:candidate_resume_primary' resume.id %}" class="m-0">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-cb-soft btn-xs">Set Primary</button>
-              </form>
-            {% endif %}
-            <a class="btn-icon" style="width:36px;height:36px" href="{{ resume.file.url }}" target="_blank" title="Download"><i class="bi bi-download"></i></a>
-            <form method="post" action="{% url 'ralthiring:candidate_resume_delete' resume.id %}" class="m-0">
+            <a class="btn-icon" style="width:36px;height:36px" href="{% url 'ralthiring:candidate_resume_download' %}" title="Download"><i class="bi bi-download"></i></a>
+            <form method="post" action="{% url 'ralthiring:candidate_resume_delete' %}" class="m-0" onsubmit="return confirm('Delete your resume? You will need to upload a new one before applying to jobs.');">
               {% csrf_token %}
               <button type="submit" class="btn-icon" style="width:36px;height:36px;color:#d9383a" title="Delete"><i class="bi bi-trash"></i></button>
             </form>
           </div>
-        {% empty %}
-          <div class="text-muted-cb small py-2">No resumes uploaded yet. Upload your first resume above.</div>
-        {% endfor %}
+        {% else %}
+          <div class="text-center py-4">
+            <i class="bi bi-file-earmark-text fs-1 text-muted-cb d-block mb-2"></i>
+            <div class="fw-600 text-navy mb-1">No resume uploaded yet</div>
+            <p class="small text-muted-cb mb-0">Upload a PDF, DOC, or DOCX file above to complete your profile and apply for jobs.</p>
+          </div>
+        {% endif %}
       </div>
     </div>
   </div>
@@ -82,10 +86,24 @@
           <span style="width:70px;height:70px">{{ candidate_profile_completion }}%</span>
         </div>
         <div class="fw-bold">{% if candidate_profile_completion >= 80 %}Strong Profile{% else %}Keep Going{% endif %}</div>
-        <p class="small text-muted-cb mb-3">A complete profile and primary resume improve recruiter visibility.</p>
+        <p class="small text-muted-cb mb-3">A complete profile and up-to-date resume improve recruiter visibility.</p>
         <a href="{% url 'ralthiring:candidate_edit_profile' %}" class="btn btn-cb-soft btn-xs">Edit Profile</a>
       </div>
     </div>
   </div>
 </div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('resumeUploadForm');
+  var btn = document.getElementById('resumeUploadBtn');
+  if (form && btn) {
+    form.addEventListener('submit', function () {
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Uploading...';
+    });
+  }
+});
+</script>
 {% endblock %}

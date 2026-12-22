@@ -13,7 +13,7 @@ from rest_framework.exceptions import AuthenticationFailed, PermissionDenied
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from core.choices import ApprovalStatus, UserRole
+from core.choices import ApprovalStatus, CompanyVerificationStatus, UserRole
 from core.exceptions import (
     AccountLockedException,
     AppAPIException,
@@ -124,12 +124,13 @@ def register_user_unified(*, validated_data: dict, request=None) -> tuple[User, 
             company = Company.objects.create(
                 name=company_name,
                 slug=unique_slugify(Company, company_name, max_length=190),
-                industry=validated_data.get("industry", "IT & Software"),
-                company_size=validated_data.get("company_size", "50-200"),
-                headquarters=validated_data.get("headquarters", "Bengaluru"),
-                website=validated_data.get("website", ""),
+                industry=(validated_data.get("industry") or "").strip(),
+                company_size=(validated_data.get("company_size") or "").strip(),
+                headquarters=(validated_data.get("headquarters") or "").strip(),
+                website=(validated_data.get("website") or "").strip(),
                 approval_status=ApprovalStatus.APPROVED,
                 is_verified=False,
+                verification_status=CompanyVerificationStatus.PENDING,
             )
 
     user = User.objects.create_user(
@@ -141,6 +142,7 @@ def register_user_unified(*, validated_data: dict, request=None) -> tuple[User, 
         mobile=mobile or None,
         phone=mobile,
         role=role,
+        _skip_employer_signal=(role == UserRole.EMPLOYER),
     )
 
     if role == UserRole.JOB_SEEKER:
@@ -162,10 +164,11 @@ def register_user_unified(*, validated_data: dict, request=None) -> tuple[User, 
         EmployerProfile.objects.create(
             user=user,
             company=company,
-            designation=validated_data.get("designation", "Recruiter") or "Recruiter",
-            department=validated_data.get("department", ""),
+            designation=(validated_data.get("designation") or "").strip(),
+            department=(validated_data.get("department") or "").strip(),
             is_primary_contact=not company.employers.exists(),
         )
+        company.recalculate_completion(save=True)
         audit_action = "EMPLOYER_REGISTERED"
         target_type = "Company"
         target_id = company.id
@@ -284,6 +287,10 @@ def authenticate_user(
         raise AuthenticationFailed("Invalid credentials.")
 
     if expected_role and user.role != expected_role:
+        if expected_role == UserRole.EMPLOYER:
+            raise AuthenticationFailed("No employer account found with these details.")
+        if expected_role == UserRole.JOB_SEEKER:
+            raise AuthenticationFailed("No candidate account found with these details.")
         raise AuthenticationFailed("Invalid credentials.")
 
     if (

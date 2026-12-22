@@ -4,7 +4,7 @@ from django.shortcuts import get_object_or_404
 from rest_framework import status
 
 from accounts.services import record_audit_log
-from core.choices import ApprovalStatus, JobStatus
+from core.choices import ApprovalStatus, CompanyVerificationStatus, JobStatus
 from core.exceptions import AppAPIException
 
 from .models import Company, CompanyReview
@@ -15,7 +15,12 @@ def update_company_profile(*, company: Company, validated_data: dict, actor, req
     """Update an employer's own company details."""
     for field, value in validated_data.items():
         setattr(company, field, value)
+    if "about" in validated_data and "description" not in validated_data:
+        company.description = company.about
+    elif "description" in validated_data and "about" not in validated_data:
+        company.about = company.description
     company.save()
+    company.recalculate_completion(save=True)
     record_audit_log(
         action="COMPANY_UPDATED",
         actor=actor,
@@ -64,7 +69,8 @@ def approve_company(*, company_id: int, admin_user, request=None) -> Company:
     company = get_object_or_404(Company, pk=company_id)
     company.approval_status = ApprovalStatus.APPROVED
     company.is_verified = True
-    company.save(update_fields=["approval_status", "is_verified", "updated_at"])
+    company.verification_status = CompanyVerificationStatus.VERIFIED
+    company.save(update_fields=["approval_status", "is_verified", "verification_status", "updated_at"])
     record_audit_log(
         action="COMPANY_APPROVED",
         actor=admin_user,
@@ -83,7 +89,8 @@ def ban_company(*, company_id: int, admin_user, reason: str = "", request=None) 
     company = get_object_or_404(Company, pk=company_id)
     company.approval_status = ApprovalStatus.BANNED
     company.is_verified = False
-    company.save(update_fields=["approval_status", "is_verified", "updated_at"])
+    company.verification_status = CompanyVerificationStatus.REJECTED
+    company.save(update_fields=["approval_status", "is_verified", "verification_status", "updated_at"])
     Job.objects.filter(company=company, status=JobStatus.ACTIVE).update(
         status=JobStatus.CLOSED,
         is_approved=False,

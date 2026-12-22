@@ -1,10 +1,14 @@
 """Business logic services for job seeker profile, skills, education, experience, and resumes."""
 import os
+import uuid
 
+from django.core.files.storage import default_storage
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 
+from core.sanitization import sanitize_plain_text
 from core.utils import unique_slugify
+from core.validators import sanitize_resume_filename, validate_resume_file
 from jobs.models import Skill
 
 from .models import Education, JobSeekerProfile, Resume, WorkExperience
@@ -140,46 +144,68 @@ def delete_experience(*, profile: JobSeekerProfile, exp_id: int) -> None:
     refresh_profile_completion(profile)
 
 
+def replace_resume(user, file, title: str = "") -> Resume:
+    """Safely validate and replace a candidate's single resume.
+
+    Order:
+      1. Validate new file FIRST (before touching DB or storage).
+      2. Inside transaction.atomic(), lock the profile & existing resume row with select_for_update().
+      3. Save new file to storage under resumes/<user_id>/<uuid>.<ext>.
+      4. Delete old Resume row (post_delete schedules old file removal on_commit) and save new Resume row.
+         If DB save fails, delete the newly written file and roll back so the old resume stays untouched.
+    """
+    validate_resume_file(file)
+    orig_name = sanitize_resume_filename(getattr(file, "name", "") or "resume.pdf")
+    _, ext = os.path.splitext(orig_name.lower())
+    clean_title = sanitize_plain_text(title or "")[:100]
+    if not clean_title:
+        clean_title = orig_name[:100]
+    detected_mime = getattr(file, "_detected_mime_type", "application/octet-stream")[:120]
+
+    with transaction.atomic():
+        profile, _ = JobSeekerProfile.objects.get_or_create(user=user)
+        profile = JobSeekerProfile.objects.select_for_update().get(pk=profile.pk)
+        old_resume = Resume.objects.select_for_update().filter(profile=profile).first()
+        replaced_previous = old_resume is not None
+
+        target_path = f"resumes/{user.id}/{uuid.uuid4().hex}{ext}"
+        file.seek(0)
+        saved_path = default_storage.save(target_path, file)
+
+        try:
+            if old_resume is not None:
+                old_resume.delete()
+
+            resume = Resume.objects.create(
+                profile=profile,
+                title=clean_title,
+                file=saved_path,
+                original_filename=orig_name,
+                file_size=file.size,
+                mime_type=detected_mime,
+            )
+        except Exception:
+            try:
+                default_storage.delete(saved_path)
+            except FileNotFoundError:
+                pass
+            raise
+
+        refresh_profile_completion(profile)
+        resume._replaced_previous = replaced_previous
+        return resume
+
+
 @transaction.atomic
-def upload_resume(*, profile: JobSeekerProfile, uploaded_file, title: str, is_primary: bool = True) -> Resume:
-    """Persist a validated resume upload and update primary flag."""
-    if is_primary or not profile.resumes.exists():
-        Resume.objects.filter(profile=profile, is_primary=True).update(is_primary=False)
-        is_primary = True
-
-    orig_name = os.path.basename(uploaded_file.name or "resume.pdf")[:255]
-    resume = Resume.objects.create(
-        profile=profile,
-        title=title or os.path.splitext(orig_name)[0][:150],
-        file=uploaded_file,
-        original_filename=orig_name,
-        file_size=uploaded_file.size,
-        mime_type=(getattr(uploaded_file, "content_type", "") or "application/octet-stream")[:120],
-        is_primary=is_primary,
-    )
-    refresh_profile_completion(profile)
-    return resume
-
-
-@transaction.atomic
-def set_primary_resume(*, profile: JobSeekerProfile, resume_id: int) -> Resume:
-    resume = get_object_or_404(Resume, pk=resume_id, profile=profile)
-    Resume.objects.filter(profile=profile, is_primary=True).update(is_primary=False)
-    resume.is_primary = True
-    resume.save(update_fields=["is_primary", "updated_at"])
-    return resume
-
-
-@transaction.atomic
-def delete_resume(*, profile: JobSeekerProfile, resume_id: int) -> None:
-    resume = get_object_or_404(Resume, pk=resume_id, profile=profile)
-    was_primary = resume.is_primary
-    resume.is_primary = False
-    resume.save(update_fields=["is_primary", "updated_at"])
+def delete_resume(*, profile: JobSeekerProfile, resume_id: int | None = None) -> bool:
+    """Delete the candidate's single resume row (signal cleans up file on commit)."""
+    qs = Resume.objects.select_for_update().filter(profile=profile)
+    if resume_id is not None:
+        resume = get_object_or_404(qs, pk=resume_id)
+    else:
+        resume = qs.first()
+        if resume is None:
+            return False
     resume.delete()
-    if was_primary:
-        next_resume = profile.resumes.first()
-        if next_resume:
-            next_resume.is_primary = True
-            next_resume.save(update_fields=["is_primary", "updated_at"])
     refresh_profile_completion(profile)
+    return True
