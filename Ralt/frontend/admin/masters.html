@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Data — RALT Hiring Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <div class="hh-admin-shell"><aside id="admin-sidebar"></aside>
+    <main class="hh-admin-main">
+      <h1 class="mb-4">Master Data</h1>
+      <div id="master-tabs" class="mb-4"></div>
+      <form id="master-add-form" class="hh-card flex gap-2 flex-wrap mb-4" style="padding:14px;">
+        <input id="m-name" class="hh-input" placeholder="Name / City" style="width:240px;" required>
+        <input id="m-extra" class="hh-input" placeholder="State (locations) / Category (skills)" style="width:240px;">
+        <button type="submit" class="hh-btn hh-btn-primary hh-btn-sm">+ Add</button>
+      </form>
+      <div id="master-host"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/adminMasters.js"></script>
+</body></html>

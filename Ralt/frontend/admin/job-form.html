@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Form — RALT Hiring Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <div class="hh-admin-shell">
+    <aside id="admin-sidebar"></aside>
+    <main class="hh-admin-main" style="max-width:900px;">
+      <h1 id="form-heading" class="mb-4">Post a New Job</h1>
+      <div id="jf-error" class="hh-field-error mb-3" role="alert"></div>
+      <form id="job-form" class="hh-card" style="padding:24px;" novalidate>
+        <div class="hh-field"><label class="hh-label" for="jf-title">Job Title *</label><input id="jf-title" class="hh-input" required></div>
+        <div class="hh-kpi-grid">
+          <div class="hh-field" id="company-field-wrap"><label class="hh-label" for="jf-company">Company *</label><select id="jf-company" class="hh-select"></select></div>
+          <div class="hh-field"><label class="hh-label" for="jf-location">Location *</label><select id="jf-location" class="hh-select"></select></div>
+          <div class="hh-field"><label class="hh-label" for="jf-industry">Industry *</label><select id="jf-industry" class="hh-select"></select></div>
+          <div class="hh-field"><label class="hh-label" for="jf-department">Department *</label><select id="jf-department" class="hh-select"></select></div>
+        </div>
+        <div class="hh-kpi-grid">
+          <div class="hh-field"><label class="hh-label" for="jf-work-mode">Work Mode</label><select id="jf-work-mode" class="hh-select"><option value="hybrid">Hybrid</option><option value="remote">Remote</option><option value="onsite">On-site</option></select></div>
+          <div class="hh-field"><label class="hh-label" for="jf-job-type">Job Type</label><select id="jf-job-type" class="hh-select"><option value="full_time">Full Time</option><option value="part_time">Part Time</option><option value="contract">Contract</option><option value="internship">Internship</option><option value="freelance">Freelance</option></select></div>
+          <div class="hh-field"><label class="hh-label" for="jf-exp-level">Experience Level</label><select id="jf-exp-level" class="hh-select"><option value="fresher">Fresher</option><option value="junior">Junior</option><option value="mid">Mid-Level</option><option value="senior">Senior</option><option value="lead">Lead</option><option value="executive">Executive</option></select></div>
+          <div class="hh-field"><label class="hh-label" for="jf-status">Status</label><select id="jf-status" class="hh-select"><option value="draft">Draft</option><option value="published">Published</option><option value="closed">Closed</option></select></div>
+        </div>
+        <div class="hh-kpi-grid">
+          <div class="hh-field"><label class="hh-label" for="jf-exp-min">Exp Min (yrs)</label><input id="jf-exp-min" class="hh-input" type="number" min="0" value="1"></div>
+          <div class="hh-field"><label class="hh-label" for="jf-exp-max">Exp Max (yrs)</label><input id="jf-exp-max" class="hh-input" type="number" min="0" value="4"></div>
+          <div class="hh-field"><label class="hh-label" for="jf-sal-min">Salary Min (LPA)</label><input id="jf-sal-min" class="hh-input" type="number" step="0.5" min="0"></div>
+          <div class="hh-field"><label class="hh-label" for="jf-sal-max">Salary Max (LPA)</label><input id="jf-sal-max" class="hh-input" type="number" step="0.5" min="0"></div>
+        </div>
+        <div class="hh-field"><label class="hh-label" for="jf-desc">Description *</label><textarea id="jf-desc" class="hh-textarea" rows="5" required></textarea></div>
+        <div class="hh-field"><label class="hh-label" for="jf-req">Requirements</label><textarea id="jf-req" class="hh-textarea" rows="3"></textarea></div>
+        <div class="hh-field"><label class="hh-label" for="jf-ben">Benefits</label><textarea id="jf-ben" class="hh-textarea" rows="2"></textarea></div>
+        <div class="flex gap-4 flex-wrap mb-4">
+          <label class="flex items-center gap-2 text-sm"><input id="jf-hide-sal" type="checkbox"> Hide Salary</label>
+          <label class="flex items-center gap-2 text-sm"><input id="jf-urgent" type="checkbox"> Mark Urgent</label>
+        </div>
+        <div class="flex gap-2">
+          <button id="jf-submit" type="submit" class="hh-btn hh-btn-primary">Save Job</button>
+          <a href="/admin/jobs.html" class="hh-btn hh-btn-outline">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/adminJobForm.js"></script>
+</body>
+</html>

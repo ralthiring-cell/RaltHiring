@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommended Jobs — RALT Hiring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/naukri-theme.css">
+</head>
+<body>
+  <a class="skip-link" href="#jobs-list">Skip to jobs</a>
+  <div id="hh-navbar"></div>
+
+  <div id="jobs-sticky-bar" class="nh-sticky-jobs-bar">
+    <div class="container" style="padding-top:14px;">
+      <div class="flex justify-between items-center flex-wrap gap-3">
+        <div>
+          <h1 style="font-size:1.35rem;">Recommended jobs for you</h1>
+          <div id="result-summary" class="text-xs text-muted mt-1">Loading live jobs...</div>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap">
+          <span id="batch-hint" class="text-sm fw-600">You can select up to 8 jobs to apply</span>
+          <button id="btn-batch-clear" type="button" class="text-xs fw-600 hidden" style="border:0;background:none;color:var(--nh-muted);cursor:pointer;">Clear</button>
+          <button id="btn-batch-apply" type="button" class="nh-blue-pill" disabled>Apply</button>
+        </div>
+      </div>
+      <div id="rec-tabs" class="nh-tabs-bar mt-2"></div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="nh-jobs-layout">
+      <section>
+        <div id="jobs-list" class="flex flex-col gap-3"></div>
+        <div id="jobs-pagination"></div>
+      </section>
+
+      <aside class="nh-sticky-col" aria-label="Preferences and filters">
+        <div class="nh-card">
+          <div class="flex justify-between items-center mb-3">
+            <h2 style="font-size:1.05rem;">Preferences &amp; filters</h2>
+            <button id="btn-clear-all" type="button" class="text-xs fw-600" style="border:0;background:none;color:var(--nh-blue);cursor:pointer;">Clear all</button>
+          </div>
+          <div class="mb-3">
+            <label class="text-xs fw-700 text-muted" for="f-q">Keyword / Skill</label>
+            <input id="f-q" class="hh-input mt-1" type="search" placeholder="e.g., Python, React">
+          </div>
+          <div class="mb-3">
+            <label class="text-xs fw-700 text-muted" for="f-salary-min">Min salary (LPA)</label>
+            <input id="f-salary-min" class="hh-input mt-1" type="number" min="0" step="1" placeholder="e.g., 12">
+          </div>
+          <div class="mb-3">
+            <label class="text-xs fw-700 text-muted" for="f-sort">Sort by</label>
+            <select id="f-sort" class="hh-select mt-1">
+              <option value="relevance">Relevance</option>
+              <option value="latest">Latest posted</option>
+              <option value="salary">Highest salary</option>
+            </select>
+          </div>
+          <div id="pref-groups"></div>
+        </div>
+
+        <div class="nh-card" style="background:linear-gradient(135deg,#f8fafc,#eef2ff);">
+          <span class="hh-chip hh-chip-primary">Instant Alerts</span>
+          <h3 class="mt-2" style="font-size:1rem;">Never miss a matching job</h3>
+          <p class="text-xs text-muted mt-1">Get daily or instant email alerts tailored to your skills and preferred cities.</p>
+          <a href="/user/alerts.html" class="nh-outline-pill mt-3" style="width:100%;justify-content:center;padding:8px 16px;">Create Job Alert</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="hh-footer"></div>
+  <script type="module" src="/assets/js/pages/jobs.js"></script>
+</body>
+</html>

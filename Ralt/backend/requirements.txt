@@ -1,0 +1,41 @@
+# =============================================================================
+# HireHub Backend — Python Dependencies
+# Install: pip install -r requirements.txt (or uv pip install -r requirements.txt)
+# =============================================================================
+
+# Core framework
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4.0
+djangorestframework-simplejwt>=5.5,<6.0
+django-filter>=25.1
+django-cors-headers>=4.7
+django-environ>=0.12
+drf-spectacular>=0.28
+
+# Database drivers (MySQL 8 utf8mb4 primary)
+mysqlclient>=2.2.7
+PyMySQL>=1.1.1
+
+# Cache, Queue & Scheduler
+redis>=5.2
+celery>=5.5
+django-celery-beat>=2.7
+django-redis>=5.4
+
+# Security, Validation, Sanitization & Files
+argon2-cffi>=25.1
+nh3>=0.2.20
+bleach>=6.2.0
+python-magic-bin>=0.4.14; sys_platform == "win32"
+python-magic>=0.4.27; sys_platform != "win32"
+Pillow>=11.1
+pypdf>=5.3
+python-docx>=1.1.2
+
+# Export & Production Server
+openpyxl>=3.1.5
+gunicorn>=23.0
+whitenoise>=6.9
+
+# Logging & Monitoring
+python-json-logger>=3.2

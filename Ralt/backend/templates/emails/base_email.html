@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ subject }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f5f8fd;font-family:Inter,Arial,sans-serif;color:#1b2644;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="padding:28px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border:1px solid #e5ebf4;border-radius:14px;overflow:hidden;">
+          <tr>
+            <td style="background:#2563EB;padding:20px 28px;color:#ffffff;font-size:22px;font-weight:800;letter-spacing:-0.4px;">
+              RALT Hiring
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              {% block content %}{% endblock %}
+            </td>
+          </tr>
+          <tr>
+            <td style="background:#f8fafc;padding:16px 28px;border-top:1px solid #e5ebf4;font-size:12px;color:#64748b;">
+              You received this email because of your activity on RALT Hiring. Manage alert preferences in your account settings.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

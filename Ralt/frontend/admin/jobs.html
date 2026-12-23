@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Jobs — RALT Hiring Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <div class="hh-admin-shell">
+    <aside id="admin-sidebar"></aside>
+    <main class="hh-admin-main">
+      <div class="flex justify-between items-center flex-wrap gap-3 mb-4">
+        <h1>Jobs Management</h1>
+        <a href="/admin/job-form.html" class="hh-btn hh-btn-primary">+ Post New Job</a>
+      </div>
+      <div class="flex justify-between items-center flex-wrap gap-2 mb-3">
+        <div class="flex gap-2 flex-wrap">
+          <input id="aj-q" class="hh-input" placeholder="Search title..." style="width:220px;">
+          <select id="aj-status" class="hh-select" style="width:auto;">
+            <option value="">All Statuses</option><option value="published">Published</option><option value="draft">Draft</option><option value="closed">Closed</option><option value="expired">Expired</option>
+          </select>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button id="bulk-pub" type="button" class="hh-btn hh-btn-sm hh-btn-soft">Publish Selected</button>
+          <button id="bulk-close" type="button" class="hh-btn hh-btn-sm hh-btn-outline">Close Selected</button>
+          <button id="bulk-del" type="button" class="hh-btn hh-btn-sm hh-btn-danger">Delete Selected</button>
+        </div>
+      </div>
+      <div id="jobs-table-host"></div>
+      <div id="jobs-pag"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/adminJobs.js"></script>
+</body>
+</html>
