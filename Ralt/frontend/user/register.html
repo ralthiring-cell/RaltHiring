@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — RALT Hiring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/naukri-theme.css">
+</head>
+<body data-auth-mode="register">
+  <div id="hh-navbar"></div>
+  <main class="hh-auth-wrap">
+    <div class="hh-card hh-auth-card">
+      <h1 style="font-size:1.5rem;">Create your RALT Hiring account</h1>
+      <p class="text-sm text-muted mt-2 mb-4">Find jobs or hire top talent across India.</p>
+      <div id="auth-error" class="hh-field-error mb-2" role="alert"></div>
+      <form id="register-form" novalidate>
+        <div class="hh-field">
+          <label class="hh-label" for="full_name">Full Name</label>
+          <input id="full_name" class="hh-input" type="text" required placeholder="Aarav Sharma">
+        </div>
+        <div class="hh-field">
+          <label class="hh-label" for="email">Email</label>
+          <input id="email" class="hh-input" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="hh-field">
+          <label class="hh-label" for="phone">Mobile (+91, optional)</label>
+          <input id="phone" class="hh-input" type="tel" placeholder="+919876543210">
+        </div>
+        <div class="hh-field">
+          <label class="hh-label" for="role">I am a</label>
+          <select id="role" class="hh-select">
+            <option value="job_seeker">Job Seeker</option>
+            <option value="recruiter">Recruiter / Employer</option>
+          </select>
+        </div>
+        <div class="hh-field">
+          <label class="hh-label" for="password">Password (min 8 chars, letter + number)</label>
+          <input id="password" class="hh-input" type="password" autocomplete="new-password" required placeholder="••••••••">
+        </div>
+        <button id="auth-submit" type="submit" class="hh-btn hh-btn-primary" style="width:100%;">Create Account</button>
+      </form>
+      <p class="text-sm text-muted mt-4" style="text-align:center;">
+        Already have an account? <a href="/user/login.html" class="fw-600">Sign in</a>
+      </p>
+    </div>
+  </main>
+  <script type="module" src="/assets/js/pages/authPages.js"></script>
+</body>
+</html>

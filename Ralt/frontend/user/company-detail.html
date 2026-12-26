@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Profile — RALT Hiring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/naukri-theme.css">
+</head>
+<body>
+  <div id="hh-navbar"></div>
+  <main class="container mt-6" style="padding-bottom:48px;">
+    <a href="/user/companies.html" class="text-sm fw-600">← Back to Companies</a>
+    <div id="company-header" class="mt-4"></div>
+    <section class="mt-6">
+      <h2 class="mb-4">Open Roles</h2>
+      <div id="company-jobs" class="hh-jobs-list is-grid"></div>
+    </section>
+    <section class="mt-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2>Reviews &amp; Ratings</h2>
+        <button id="btn-write-review" type="button" class="hh-btn hh-btn-primary hh-btn-sm">Write a Review</button>
+      </div>
+      <div id="company-reviews" class="flex flex-col gap-3"></div>
+    </section>
+  </main>
+  <div id="hh-footer"></div>
+  <script type="module" src="/assets/js/pages/companyDetail.js"></script>
+</body>
+</html>

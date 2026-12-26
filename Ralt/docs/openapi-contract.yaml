@@ -1,0 +1,335 @@
+openapi: 3.1.0
+info:
+  title: HireHub Job Portal API
+  version: 1.0.0
+  description: >
+    API-first contract for HireHub (Job Seeker Portal + Recruiter/Admin Panel).
+    Every endpoint returns the standard envelope {success, data, meta} or
+    {success: false, error: {code, message, details}}.
+servers:
+  - url: http://127.0.0.1:8000/api/v1
+    description: Local development server
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Health
+  - name: Auth
+  - name: Profiles
+  - name: Companies
+  - name: Masters
+  - name: Jobs
+  - name: Applications
+  - name: Notifications
+  - name: Alerts
+  - name: Admin
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    PaginationMeta:
+      type: object
+      properties:
+        page: { type: integer, example: 1 }
+        page_size: { type: integer, example: 12 }
+        total: { type: integer, example: 40 }
+        total_pages: { type: integer, example: 4 }
+        next: { type: string, nullable: true }
+        previous: { type: string, nullable: true }
+
+    ErrorDetail:
+      type: object
+      required: [message]
+      properties:
+        field: { type: string, nullable: true, example: "email" }
+        message: { type: string, example: "Enter a valid email address." }
+
+    ErrorEnvelope:
+      type: object
+      required: [success, error]
+      properties:
+        success: { type: boolean, const: false }
+        error:
+          type: object
+          required: [code, message, details]
+          properties:
+            code: { type: string, example: "VALIDATION_ERROR" }
+            message: { type: string, example: "Validation failed." }
+            details:
+              type: array
+              items: { $ref: "#/components/schemas/ErrorDetail" }
+            request_id: { type: string, example: "req_01j..." }
+
+    SuccessEnvelope:
+      type: object
+      required: [success, data, meta]
+      properties:
+        success: { type: boolean, const: true }
+        data: {}
+        meta: { type: object }
+
+    JobCard:
+      type: object
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        title: { type: string }
+        company:
+          type: object
+          properties:
+            id: { type: integer }
+            name: { type: string }
+            slug: { type: string }
+            logo_url: { type: string, nullable: true }
+            is_verified: { type: boolean }
+        location: { type: string }
+        work_mode: { type: string, enum: [onsite, hybrid, remote] }
+        job_type: { type: string, enum: [full_time, part_time, contract, internship, freelance] }
+        experience_min: { type: integer }
+        experience_max: { type: integer }
+        experience_level: { type: string, enum: [fresher, junior, mid, senior, lead, executive] }
+        salary_display: { type: string, example: "12–18 LPA" }
+        skills: { type: array, items: { type: string } }
+        is_featured: { type: boolean }
+        is_urgent: { type: boolean }
+        is_saved: { type: boolean }
+        has_applied: { type: boolean }
+        published_at: { type: string, format: date-time }
+
+paths:
+  # ---------------- Health ----------------
+  /health/:
+    get:
+      tags: [Health]
+      security: []
+      summary: Liveness probe
+      responses: { "200": { description: Service alive } }
+  /ready/:
+    get:
+      tags: [Health]
+      security: []
+      summary: Readiness probe (MySQL + Redis)
+      responses:
+        "200": { description: Ready }
+        "503": { description: Dependency unavailable }
+
+  # ---------------- Auth (Phase 2) ----------------
+  /auth/register/:
+    post: { tags: [Auth], security: [], summary: Register job_seeker or recruiter }
+  /auth/login/:
+    post: { tags: [Auth], security: [], summary: Login and issue JWT access + rotating refresh token }
+  /auth/logout/:
+    post: { tags: [Auth], summary: Logout current session and blacklist refresh token }
+  /auth/logout-all/:
+    post: { tags: [Auth], summary: Revoke all sessions and refresh tokens for user }
+  /auth/refresh/:
+    post: { tags: [Auth], security: [], summary: Rotate refresh token with reuse detection }
+  /auth/me/:
+    get: { tags: [Auth], summary: Current authenticated user summary }
+  /auth/change-password/:
+    post: { tags: [Auth], summary: Change password and revoke other sessions }
+  /auth/forgot-password/:
+    post: { tags: [Auth], security: [], summary: Send signed expiring password reset link }
+  /auth/reset-password/:
+    post: { tags: [Auth], security: [], summary: Complete password reset with signed token }
+  /auth/verify-email/:
+    post: { tags: [Auth], security: [], summary: Verify email address with token }
+  /auth/resend-verification/:
+    post: { tags: [Auth], summary: Resend verification email }
+  /auth/otp/send/:
+    post: { tags: [Auth], summary: Send phone OTP via pluggable provider }
+  /auth/otp/verify/:
+    post: { tags: [Auth], summary: Verify phone OTP }
+  /auth/sessions/:
+    get: { tags: [Auth], summary: List active devices/sessions }
+  /auth/sessions/{id}/revoke/:
+    post: { tags: [Auth], summary: Revoke a specific session }
+
+  # ---------------- Profiles (Phase 3) ----------------
+  /profiles/me/:
+    get: { tags: [Profiles], summary: Retrieve own job seeker profile + completion % }
+    patch: { tags: [Profiles], summary: Update own job seeker profile }
+  /profiles/me/photo/:
+    post: { tags: [Profiles], summary: Upload/replace profile photo }
+  /profiles/me/resumes/:
+    get: { tags: [Profiles], summary: List uploaded resumes }
+    post: { tags: [Profiles], summary: Upload PDF/DOCX resume (private storage + parse task) }
+  /profiles/me/resumes/{id}/:
+    delete: { tags: [Profiles], summary: Soft delete resume }
+  /profiles/me/resumes/{id}/download-url/:
+    get: { tags: [Profiles], summary: Issue short-lived signed download URL }
+  /profiles/me/resumes/{id}/set-default/:
+    post: { tags: [Profiles], summary: Mark resume as default }
+  /profiles/me/skills/:
+    get: { tags: [Profiles], summary: List candidate skills }
+    post: { tags: [Profiles], summary: Add/update skill }
+  /profiles/me/skills/{id}/:
+    delete: { tags: [Profiles], summary: Remove skill }
+  /profiles/me/education/:
+    get: { tags: [Profiles], summary: List education entries }
+    post: { tags: [Profiles], summary: Create education entry }
+  /profiles/me/education/{id}/:
+    patch: { tags: [Profiles], summary: Update education entry }
+    delete: { tags: [Profiles], summary: Delete education entry }
+  /profiles/me/experience/:
+    get: { tags: [Profiles], summary: List work experience entries }
+    post: { tags: [Profiles], summary: Create work experience entry }
+  /profiles/me/experience/{id}/:
+    patch: { tags: [Profiles], summary: Update work experience entry }
+    delete: { tags: [Profiles], summary: Delete work experience entry }
+
+  # ---------------- Companies (Phase 3) ----------------
+  /companies/:
+    get: { tags: [Companies], security: [], summary: List verified/active companies }
+  /companies/{slug}/:
+    get: { tags: [Companies], security: [], summary: Company detail with stats & open jobs }
+  /companies/{slug}/reviews/:
+    get: { tags: [Companies], security: [], summary: Approved company reviews }
+    post: { tags: [Companies], summary: Submit review (pending moderation) }
+
+  # ---------------- Masters & Content (Phase 3) ----------------
+  /masters/:
+    get: { tags: [Masters], security: [], summary: Combined cached master lists }
+  /masters/industries/:
+    get: { tags: [Masters], security: [], summary: List industries }
+  /masters/departments/:
+    get: { tags: [Masters], security: [], summary: List departments }
+  /masters/skills/:
+    get: { tags: [Masters], security: [], summary: List/autocomplete skills }
+  /masters/locations/:
+    get: { tags: [Masters], security: [], summary: List Indian locations }
+  /masters/education-levels/:
+    get: { tags: [Masters], security: [], summary: List education levels }
+  /articles/:
+    get: { tags: [Masters], security: [], summary: Published career advice articles }
+  /articles/{slug}/:
+    get: { tags: [Masters], security: [], summary: Career advice article detail }
+
+  # ---------------- Jobs (Phase 4) ----------------
+  /jobs/:
+    get:
+      tags: [Jobs]
+      security: []
+      summary: Search & filter published jobs
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: location, in: query, schema: { type: array, items: { type: string } } }
+        - { name: experience, in: query, schema: { type: integer } }
+        - { name: experience_level, in: query, schema: { type: array, items: { type: string } } }
+        - { name: job_type, in: query, schema: { type: array, items: { type: string } } }
+        - { name: work_mode, in: query, schema: { type: array, items: { type: string } } }
+        - { name: salary_min, in: query, schema: { type: number } }
+        - { name: salary_max, in: query, schema: { type: number } }
+        - { name: industry, in: query, schema: { type: array, items: { type: string } } }
+        - { name: department, in: query, schema: { type: array, items: { type: string } } }
+        - { name: education, in: query, schema: { type: array, items: { type: string } } }
+        - { name: company, in: query, schema: { type: array, items: { type: string } } }
+        - { name: skills, in: query, schema: { type: array, items: { type: string } } }
+        - { name: posted_within, in: query, schema: { type: integer, description: "Days (1,3,7,14,30)" } }
+        - { name: sort, in: query, schema: { type: string, enum: [relevance, latest, salary] } }
+        - { name: page, in: query, schema: { type: integer, default: 1 } }
+        - { name: page_size, in: query, schema: { type: integer, default: 12, maximum: 100 } }
+      responses:
+        "200": { description: Paginated list of JobCard }
+  /jobs/facets/:
+    get: { tags: [Jobs], security: [], summary: Live Redis-cached sidebar filter counts }
+  /jobs/popular-searches/:
+    get: { tags: [Jobs], security: [], summary: Top trending search tags }
+  /jobs/{slug}/:
+    get: { tags: [Jobs], security: [], summary: Job detail + view count + screening questions }
+  /jobs/{slug}/similar/:
+    get: { tags: [Jobs], security: [], summary: Similar published jobs }
+  /jobs/{slug}/save/:
+    post: { tags: [Jobs], summary: Toggle save/unsave job }
+  /jobs/saved/:
+    get: { tags: [Jobs], summary: List current user's saved jobs }
+
+  # ---------------- Applications (Phase 5) ----------------
+  /applications/:
+    get: { tags: [Applications], summary: Current job seeker's applications }
+    post: { tags: [Applications], summary: Apply to a job (resume + cover letter + screening answers) }
+  /applications/{id}/:
+    get: { tags: [Applications], summary: Application detail with status history }
+  /applications/{id}/withdraw/:
+    post: { tags: [Applications], summary: Candidate withdraws application }
+
+  # ---------------- Notifications & Alerts (Phase 5) ----------------
+  /notifications/:
+    get: { tags: [Notifications], summary: List in-app notifications }
+  /notifications/unread-count/:
+    get: { tags: [Notifications], summary: Unread badge count }
+  /notifications/{id}/read/:
+    post: { tags: [Notifications], summary: Mark single notification read }
+  /notifications/read-all/:
+    post: { tags: [Notifications], summary: Mark all notifications read }
+  /alerts/:
+    get: { tags: [Alerts], summary: List saved-search job alerts }
+    post: { tags: [Alerts], summary: Create job alert }
+  /alerts/{id}/:
+    patch: { tags: [Alerts], summary: Update/pause alert }
+    delete: { tags: [Alerts], summary: Soft delete alert }
+
+  # ---------------- Admin / Recruiter (Phase 6) ----------------
+  /admin/dashboard/:
+    get: { tags: [Admin], summary: KPIs + time-series (scoped to company for recruiters) }
+  /admin/jobs/:
+    get: { tags: [Admin], summary: Manage jobs }
+    post: { tags: [Admin], summary: Create job }
+  /admin/jobs/{id}/:
+    get: { tags: [Admin], summary: Job detail for edit }
+    patch: { tags: [Admin], summary: Update job }
+    delete: { tags: [Admin], summary: Soft delete job }
+  /admin/jobs/{id}/duplicate/:
+    post: { tags: [Admin], summary: Duplicate job as draft }
+  /admin/jobs/bulk/:
+    post: { tags: [Admin], summary: Bulk publish/close/delete jobs }
+  /admin/applications/:
+    get: { tags: [Admin], summary: Scoped applications list / Kanban }
+  /admin/applications/{id}/:
+    get: { tags: [Admin], summary: Application detail + candidate resume signed URL }
+  /admin/applications/{id}/status/:
+    post: { tags: [Admin], summary: Transition status + note + notify candidate }
+  /admin/applications/{id}/notes/:
+    post: { tags: [Admin], summary: Add private recruiter note }
+  /admin/applications/bulk-status/:
+    post: { tags: [Admin], summary: Bulk transition statuses }
+  /admin/applications/export/:
+    get: { tags: [Admin], summary: Export CSV or XLSX report }
+  /admin/companies/:
+    get: { tags: [Admin], summary: List/manage companies }
+    post: { tags: [Admin], summary: Create company }
+  /admin/companies/{id}/:
+    patch: { tags: [Admin], summary: Update/verify company }
+    delete: { tags: [Admin], summary: Soft delete company }
+  /admin/reviews/:
+    get: { tags: [Admin], summary: Moderation queue for company reviews }
+  /admin/reviews/{id}/moderate/:
+    post: { tags: [Admin], summary: Approve or reject review }
+  /admin/users/:
+    get: { tags: [Admin], summary: List users (super_admin/moderator) }
+  /admin/users/{id}/block/:
+    post: { tags: [Admin], summary: Block or unblock user }
+  /admin/masters/{resource}/:
+    get: { tags: [Admin], summary: CRUD master resource }
+    post: { tags: [Admin], summary: Create master record }
+  /admin/masters/{resource}/{id}/:
+    patch: { tags: [Admin], summary: Update master record }
+    delete: { tags: [Admin], summary: Soft delete master record }
+  /admin/articles/:
+    get: { tags: [Admin], summary: Manage career advice articles }
+    post: { tags: [Admin], summary: Create article }
+  /admin/articles/{id}/:
+    patch: { tags: [Admin], summary: Update article }
+    delete: { tags: [Admin], summary: Soft delete article }
+  /admin/reports/:
+    get: { tags: [Admin], summary: Date-range analytics reports }
+  /admin/audit-logs/:
+    get: { tags: [Admin], summary: Immutable admin action audit log }
+  /admin/settings/:
+    get: { tags: [Admin], summary: Read site settings }
+    patch: { tags: [Admin], summary: Update site settings }

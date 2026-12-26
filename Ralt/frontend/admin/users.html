@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users — RALT Hiring Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <div class="hh-admin-shell"><aside id="admin-sidebar"></aside>
+    <main class="hh-admin-main">
+      <div class="flex justify-between items-center flex-wrap gap-3 mb-4">
+        <h1>Users Management</h1>
+        <div class="flex gap-2">
+          <input id="u-q" class="hh-input" placeholder="Search email/name..." style="width:220px;">
+          <select id="u-role" class="hh-select" style="width:auto;"><option value="">All Roles</option><option value="job_seeker">Job Seeker</option><option value="recruiter">Recruiter</option><option value="moderator">Moderator</option><option value="super_admin">Super Admin</option></select>
+        </div>
+      </div>
+      <div id="users-host"></div><div id="users-pag"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/adminUsers.js"></script>
+</body></html>

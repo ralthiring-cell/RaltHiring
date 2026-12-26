@@ -1,0 +1,117 @@
+/* ==========================================================================
+   RALT Hiring Design Tokens (Light + Dark Mode)
+   Reference: RaltHiring Browse Jobs (#2563EB, Inter, crisp card layout)
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --hh-primary: #2563eb;
+  --hh-primary-hover: #1d4ed8;
+  --hh-primary-soft: #eff6ff;
+  --hh-primary-ring: rgba(37, 99, 235, 0.25);
+
+  /* Neutrals */
+  --hh-navy: #0b1b3f;
+  --hh-bg: #f5f8fd;
+  --hh-surface: #ffffff;
+  --hh-surface-subtle: #f8fafc;
+  --hh-text: #1e293b;
+  --hh-text-muted: #64748b;
+  --hh-border: #e2e8f0;
+  --hh-border-strong: #cbd5e1;
+
+  /* Semantic */
+  --hh-success: #16a34a;
+  --hh-success-soft: #f0fdf4;
+  --hh-warning: #d97706;
+  --hh-warning-soft: #fffbeb;
+  --hh-danger: #dc2626;
+  --hh-danger-soft: #fef2f2;
+  --hh-info: #0284c7;
+  --hh-info-soft: #f0f9ff;
+  --hh-purple: #7c3aed;
+  --hh-purple-soft: #f5f3ff;
+
+  /* Typography */
+  --hh-font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --hh-text-xs: 0.75rem;
+  --hh-text-sm: 0.875rem;
+  --hh-text-base: 0.9375rem;
+  --hh-text-lg: 1.125rem;
+  --hh-text-xl: 1.25rem;
+  --hh-text-2xl: 1.5rem;
+  --hh-text-3xl: 2rem;
+
+  /* Layout & Spacing */
+  --hh-container: 1240px;
+  --hh-header-h: 68px;
+  --hh-sidebar-w: 276px;
+  --hh-admin-sidebar-w: 256px;
+
+  /* Radii */
+  --hh-radius-sm: 8px;
+  --hh-radius-md: 10px;
+  --hh-radius-lg: 14px;
+  --hh-radius-xl: 18px;
+  --hh-radius-full: 9999px;
+
+  /* Elevation */
+  --hh-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --hh-shadow-sm: 0 4px 14px rgba(15, 40, 95, 0.06);
+  --hh-shadow-md: 0 12px 28px rgba(15, 40, 95, 0.1);
+  --hh-shadow-lg: 0 20px 44px rgba(15, 40, 95, 0.16);
+
+  /* Motion */
+  --hh-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --hh-t-fast: 150ms;
+  --hh-t-base: 220ms;
+
+  /* Layers */
+  --hh-z-header: 40;
+  --hh-z-dropdown: 50;
+  --hh-z-drawer: 60;
+  --hh-z-modal: 80;
+  --hh-z-toast: 100;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hh-navy: #f1f5f9;
+    --hh-bg: #0b1120;
+    --hh-surface: #111827;
+    --hh-surface-subtle: #1e293b;
+    --hh-text: #e2e8f0;
+    --hh-text-muted: #94a3b8;
+    --hh-border: #1e293b;
+    --hh-border-strong: #334155;
+    --hh-primary-soft: rgba(37, 99, 235, 0.16);
+    --hh-success-soft: rgba(22, 163, 74, 0.16);
+    --hh-warning-soft: rgba(217, 119, 6, 0.16);
+    --hh-danger-soft: rgba(220, 38, 38, 0.16);
+    --hh-info-soft: rgba(2, 132, 199, 0.16);
+    --hh-purple-soft: rgba(124, 58, 237, 0.16);
+    --hh-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --hh-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --hh-shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  --hh-navy: #f1f5f9;
+  --hh-bg: #0b1120;
+  --hh-surface: #111827;
+  --hh-surface-subtle: #1e293b;
+  --hh-text: #e2e8f0;
+  --hh-text-muted: #94a3b8;
+  --hh-border: #1e293b;
+  --hh-border-strong: #334155;
+  --hh-primary-soft: rgba(37, 99, 235, 0.16);
+  --hh-success-soft: rgba(22, 163, 74, 0.16);
+  --hh-warning-soft: rgba(217, 119, 6, 0.16);
+  --hh-danger-soft: rgba(220, 38, 38, 0.16);
+  --hh-info-soft: rgba(2, 132, 199, 0.16);
+  --hh-purple-soft: rgba(124, 58, 237, 0.16);
+  --hh-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --hh-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --hh-shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.55);
+}

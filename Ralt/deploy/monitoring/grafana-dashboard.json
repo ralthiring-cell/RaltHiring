@@ -1,0 +1,52 @@
+{
+  "title": "RALT Hiring — API & Operations Dashboard",
+  "uid": "ralt-hiring-ops",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request Rate (req/s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "sum(rate(ralt_http_requests_total[5m])) by (status)", "legendFormat": "HTTP {{status}}" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "API Latency p50 / p95 / p99 (s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(ralt_http_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, sum(rate(ralt_http_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, sum(rate(ralt_http_request_duration_seconds_bucket[5m])) by (le))", "legendFormat": "p99" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "5xx Error Ratio (%)",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "100 * sum(rate(ralt_http_requests_total{status=~\"5..\"}[5m])) / clamp_min(sum(rate(ralt_http_requests_total[5m])), 0.001)" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Celery Default Queue Depth",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 8 },
+      "targets": [{ "expr": "ralt_celery_queue_depth" }]
+    },
+    {
+      "id": 5,
+      "title": "Open DB Connections",
+      "type": "stat",
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 8 },
+      "targets": [{ "expr": "ralt_db_connections_open" }]
+    }
+  ]
+}

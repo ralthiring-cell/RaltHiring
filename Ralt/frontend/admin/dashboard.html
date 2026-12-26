@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — RALT Hiring Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="hh-admin-shell">
+    <aside id="admin-sidebar"></aside>
+    <main class="hh-admin-main">
+      <div class="flex justify-between items-center flex-wrap gap-3 mb-4">
+        <div><h1>Dashboard</h1><p id="scope-label" class="text-sm text-muted">Loading overview...</p></div>
+        <select id="range-days" class="hh-select" style="width:auto;">
+          <option value="7">Last 7 days</option>
+          <option value="14" selected>Last 14 days</option>
+          <option value="30">Last 30 days</option>
+        </select>
+      </div>
+      <div id="kpi-grid" class="hh-kpi-grid"></div>
+      <div class="hh-chart-grid">
+        <div class="hh-card" style="padding:20px;"><h3 class="mb-3">Applications / Day</h3><canvas id="chart-apps" height="120"></canvas></div>
+        <div class="hh-card" style="padding:20px;"><h3 class="mb-3">Jobs by Industry</h3><canvas id="chart-industry" height="120"></canvas></div>
+      </div>
+      <div class="hh-card mt-6" style="padding:20px;"><h3 class="mb-3">Pipeline Funnel</h3><canvas id="chart-funnel" height="90"></canvas></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/adminDashboard.js"></script>
+</body>
+</html>
