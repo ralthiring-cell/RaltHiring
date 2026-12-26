@@ -9,6 +9,7 @@ from applications import interview_views as intv_admin
 from companies import admin_views as company_admin
 from core import admin_views as core_admin
 from jobs import admin_views as job_admin
+from moderation import admin_views as mod_admin
 
 app_name = "admin_api"
 
@@ -54,4 +55,15 @@ urlpatterns = [
     # Immutable audit log & site settings
     path("audit-logs/", core_admin.AdminAuditLogListView.as_view(), name="audit-logs"),
     path("settings/", core_admin.AdminSiteSettingsView.as_view(), name="site-settings"),
+    # Phase 2 Trust & Safety
+    path("moderation/jobs/", mod_admin.AdminModerationQueueView.as_view(), name="mod-jobs-queue"),
+    path("moderation/jobs/bulk/", mod_admin.AdminModerationBulkView.as_view(), name="mod-jobs-bulk"),
+    path("moderation/jobs/<int:job_id>/decide/", mod_admin.AdminModerationDecideView.as_view(), name="mod-jobs-decide"),
+    path("reports/", mod_admin.AdminReportsQueueView.as_view(), name="reports-queue"),
+    path("reports/<int:report_id>/handle/", mod_admin.AdminReportHandleView.as_view(), name="reports-handle"),
+    path("appeals/<int:appeal_id>/review/", mod_admin.AdminAppealReviewView.as_view(), name="appeals-review"),
+    path("blocklist/", mod_admin.AdminBlocklistView.as_view(), name="blocklist"),
+    path("kyc/", mod_admin.AdminKYCListCreateView.as_view(), name="kyc-list-create"),
+    path("kyc/domain-confirm/", mod_admin.AdminKYCDomainConfirmView.as_view(), name="kyc-domain-confirm"),
+    path("kyc/<int:kyc_id>/review/", mod_admin.AdminKYCReviewView.as_view(), name="kyc-review"),
 ]

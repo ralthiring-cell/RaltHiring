@@ -242,6 +242,14 @@ class AdminJobListCreateView(APIView):
                 display_order=idx,
             )
 
+        from moderation.services import evaluate_job_on_submit
+
+        risk_info = evaluate_job_on_submit(
+            job=job,
+            actor=request.user,
+            requested_status=data["status"],
+            request=request._request,
+        )
         _sync_company_active_jobs(company.id)
         invalidate_jobs_cache()
         if job.status == Job.Status.PUBLISHED:
@@ -252,11 +260,15 @@ class AdminJobListCreateView(APIView):
             action="JOB_CREATED",
             entity_type="Job",
             entity_id=job.id,
-            description=f"title={job.title} status={job.status}",
+            description=f"title={job.title} status={job.status} risk={risk_info.get('score', 0)}",
             request=request._request,
         )
         fresh = _get_scoped_job(request.user, job.id)
-        return api_response(AdminJobOutputSerializer(fresh).data, status=http_status.HTTP_201_CREATED)
+        return api_response(
+            AdminJobOutputSerializer(fresh).data,
+            meta={"risk": risk_info},
+            status=http_status.HTTP_201_CREATED,
+        )
 
 
 class AdminJobDetailView(APIView):

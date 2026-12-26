@@ -28,6 +28,12 @@ class Company(SoftDeleteModel):
         LARGE = "1001-5000", "1,001–5,000 employees"
         ENTERPRISE = "5001+", "5,001+ employees"
 
+    class VerificationLevel(models.TextChoices):
+        UNVERIFIED = "unverified", "Unverified"
+        DOMAIN_VERIFIED = "domain_verified", "Domain Verified"
+        KYC_VERIFIED = "kyc_verified", "KYC Verified"
+        TRUSTED = "trusted", "Trusted Employer"
+
     name = models.CharField(max_length=160)
     slug = models.SlugField(max_length=180, unique=True)
     tagline = models.CharField(max_length=200, blank=True)
@@ -57,6 +63,13 @@ class Company(SoftDeleteModel):
     )
     is_verified = models.BooleanField(default=False)
     verified_at = models.DateTimeField(null=True, blank=True)
+    verified_expires_at = models.DateTimeField(null=True, blank=True)
+    verification_level = models.CharField(
+        max_length=24,
+        choices=VerificationLevel.choices,
+        default=VerificationLevel.UNVERIFIED,
+    )
+    is_suspended = models.BooleanField(default=False)
     avg_rating = models.DecimalField(max_digits=3, decimal_places=2, default=0)
     reviews_count = models.PositiveIntegerField(default=0)
     active_jobs_count = models.PositiveIntegerField(default=0)

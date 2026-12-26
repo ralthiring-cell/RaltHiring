@@ -47,6 +47,9 @@ class Job(SoftDeleteModel):
 
     class Status(models.TextChoices):
         DRAFT = "draft", "Draft"
+        PENDING_REVIEW = "pending_review", "Pending Review"
+        NEEDS_CHANGES = "needs_changes", "Needs Changes"
+        REJECTED = "rejected", "Rejected"
         PUBLISHED = "published", "Published"
         CLOSED = "closed", "Closed"
         EXPIRED = "expired", "Expired"

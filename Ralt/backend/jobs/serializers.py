@@ -77,6 +77,7 @@ class JobCardOutputSerializer(serializers.ModelSerializer):
             "slug": obj.company.slug,
             "logo_url": logo_url,
             "is_verified": obj.company.is_verified,
+            "verification_level": obj.company.verification_level,
             "avg_rating": str(obj.company.avg_rating),
         }
 

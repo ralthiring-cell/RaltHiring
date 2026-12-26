@@ -17,6 +17,7 @@ urlpatterns = [
     path("alerts/", include("jobs.alerts_urls", namespace="alerts")),
     path("assessments/", include("profiles.assessment_urls", namespace="assessments")),
     path("privacy/", include("core.privacy_urls", namespace="privacy")),
+    path("moderation/", include("moderation.urls", namespace="moderation")),
     path("masters/", include((masters_urlpatterns, "masters"))),
     path("articles/", include((articles_urlpatterns, "articles"))),
     path("admin/", include("hirehub.admin_api_urls", namespace="admin_api")),

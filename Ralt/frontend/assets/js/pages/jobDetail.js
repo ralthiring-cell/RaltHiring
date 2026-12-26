@@ -1,5 +1,6 @@
 import { openApplyModal } from "../components/applyModal.js";
 import { createJobCard } from "../components/jobCard.js";
+import { openModal } from "../components/modal.js";
 import { toast } from "../components/toast.js";
 import { createErrorState } from "../components/ui.js";
 import { api } from "../core/api.js";
@@ -148,6 +149,52 @@ async function init() {
       },
     });
 
+    const reportBtn = el("button", {
+      type: "button",
+      class: "hh-btn hh-btn-sm hh-btn-outline",
+      style: "color:var(--hh-danger,#b91c1c);border-color:#fecaca;",
+      text: "🚩 Report",
+      onClick: () => {
+        if (!isAuthenticated()) {
+          window.location.href = `/user/login.html?next=${encodeURIComponent(window.location.href)}`;
+          return;
+        }
+        const reasonSel = el("select", { class: "hh-select" }, [
+          ["scam_fee", "Asking for Money / Fee"],
+          ["fake_job", "Fake / Misleading Listing"],
+          ["spam", "Spam / Duplicate"],
+          ["inaccurate", "Inaccurate Information"],
+          ["other", "Other"],
+        ].map(([v, l]) => el("option", { value: v, text: l })));
+        const detailsIn = el("textarea", { class: "hh-textarea", rows: "3", placeholder: "Describe what looked suspicious..." });
+        const modal = openModal({
+          title: `Report "${job.title}"`,
+          body: el("div", { class: "flex flex-col gap-3" }, [
+            el("div", {}, [el("label", { class: "hh-label", text: "Reason" }), reasonSel]),
+            el("div", {}, [el("label", { class: "hh-label", text: "Details (optional)" }), detailsIn]),
+          ]),
+          footer: [
+            el("button", { type: "button", class: "hh-btn hh-btn-outline", text: "Cancel", onClick: () => modal.close() }),
+            el("button", {
+              type: "button", class: "hh-btn hh-btn-danger", text: "Submit Report",
+              onClick: async () => {
+                try {
+                  await api.post("/moderation/reports/", {
+                    target_type: "job",
+                    target_id: job.id,
+                    reason: reasonSel.value,
+                    details: detailsIn.value.trim(),
+                  });
+                  toast.success("Report submitted confidentially. Thank you!");
+                  modal.close();
+                } catch (err) { toast.error(err.message); }
+              },
+            }),
+          ],
+        });
+      },
+    });
+
     host.replaceChildren(
       el("article", { class: "hh-card", style: "padding:28px;" }, [
         el("div", { class: "flex justify-between flex-wrap gap-4 items-start" }, [
@@ -165,13 +212,13 @@ async function init() {
                   class: "fw-600",
                   text: job.company.name,
                 }),
-                job.company.is_verified ? el("span", { class: "hh-chip hh-chip-success", text: "✓ Verified" }) : null,
+                job.company.is_verified ? el("span", { class: "hh-chip hh-chip-success", text: `✓ ${job.company.verification_level === "kyc_verified" ? "KYC Verified" : job.company.verification_level === "domain_verified" ? "Domain Verified" : "Verified"}` }) : null,
                 job.is_featured ? el("span", { class: "hh-chip hh-chip-primary", text: "Top Hiring" }) : null,
                 job.is_urgent ? el("span", { class: "hh-chip hh-chip-danger", text: "Urgent" }) : null,
               ]),
             ]),
           ]),
-          el("div", { class: "flex gap-2 flex-wrap" }, [saveBtn, shareBtn, applyBtn]),
+          el("div", { class: "flex gap-2 flex-wrap" }, [saveBtn, shareBtn, reportBtn, applyBtn]),
         ]),
         el("div", { class: "hh-job-meta mt-4", style: "padding:14px 0;border-top:1px solid var(--hh-border);border-bottom:1px solid var(--hh-border);" }, [
           el("span", { text: `📍 ${job.location.city}, ${job.location.state}` }),
