@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — RALT Hiring Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css"><link rel="stylesheet" href="/assets/css/base.css"><link rel="stylesheet" href="/assets/css/components.css"><link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <div class="hh-admin-shell"><aside id="admin-sidebar"></aside>
+    <main class="hh-admin-main">
+      <h1 class="mb-4">Date-Range Reports</h1>
+      <form id="rep-form" class="hh-card flex gap-3 flex-wrap items-end mb-4" style="padding:18px;">
+        <div class="hh-field" style="margin:0;"><label class="hh-label" for="r-start">Start Date</label><input id="r-start" type="date" class="hh-input"></div>
+        <div class="hh-field" style="margin:0;"><label class="hh-label" for="r-end">End Date</label><input id="r-end" type="date" class="hh-input"></div>
+        <button type="submit" class="hh-btn hh-btn-primary">Run Report</button>
+      </form>
+      <div id="rep-kpis" class="hh-kpi-grid mb-4"></div>
+      <div id="rep-table"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/adminReports.js"></script>
+</body></html>

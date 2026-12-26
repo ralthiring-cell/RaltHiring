@@ -1,0 +1,13 @@
+{% extends "emails/base_email.html" %}
+{% block content %}
+  <h2 style="margin:0 0 12px;color:#0f172a;font-size:20px;">Verify your email address</h2>
+  <p style="margin:0 0 14px;color:#334155;font-size:15px;line-height:1.6;">
+    Hi {{ recipient_name|default:"there" }}, please confirm your email address to secure your RALT Hiring account and receive interview alerts.
+  </p>
+  <p style="margin:20px 0;">
+    <a href="{{ verify_url }}" style="display:inline-block;padding:12px 22px;background:#2563eb;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;">
+      Verify Email
+    </a>
+  </p>
+  <p style="margin:0;color:#64748b;font-size:12px;">This link expires in {{ expiry_hours|default:24 }} hours. If you did not sign up, ignore this message.</p>
+{% endblock %}

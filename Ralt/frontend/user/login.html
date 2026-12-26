@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — RALT Hiring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/naukri-theme.css">
+</head>
+<body data-auth-mode="login">
+  <div id="hh-navbar"></div>
+  <main class="hh-auth-wrap">
+    <div class="hh-card hh-auth-card">
+      <h1 style="font-size:1.5rem;">Welcome back</h1>
+      <p class="text-sm text-muted mt-2 mb-4">Sign in to your RALT Hiring account.</p>
+      <div id="auth-error" class="hh-field-error mb-2" role="alert"></div>
+      <form id="login-form" novalidate>
+        <div class="hh-field">
+          <label class="hh-label" for="email">Email</label>
+          <input id="email" class="hh-input" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="hh-field">
+          <div class="flex justify-between">
+            <label class="hh-label" for="password">Password</label>
+            <a href="/user/forgot-password.html" class="text-xs fw-600">Forgot password?</a>
+          </div>
+          <input id="password" class="hh-input" type="password" autocomplete="current-password" required placeholder="••••••••">
+        </div>
+        <button id="auth-submit" type="submit" class="hh-btn hh-btn-primary" style="width:100%;">Sign In</button>
+      </form>
+      <p class="text-sm text-muted mt-4" style="text-align:center;">
+        New to RALT Hiring? <a href="/user/register.html" class="fw-600">Create account</a>
+      </p>
+    </div>
+  </main>
+  <script type="module" src="/assets/js/pages/authPages.js"></script>
+</body>
+</html>

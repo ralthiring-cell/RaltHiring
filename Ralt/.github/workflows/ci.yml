@@ -1,0 +1,61 @@
+name: HireHub CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths: ["Ralt/**"]
+  pull_request:
+    paths: ["Ralt/**"]
+
+jobs:
+  backend-quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Ralt/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: Ralt/backend/requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Lint (ruff + black)
+        run: |
+          ruff check .
+          black --check .
+
+      - name: Type check (mypy)
+        run: mypy core accounts profiles companies jobs applications notifications analytics
+
+      - name: Django system check & migration drift
+        env:
+          DJANGO_SETTINGS_MODULE: hirehub.settings.test
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+
+      - name: Run pytest with coverage gate (>= 85%)
+        env:
+          DJANGO_SETTINGS_MODULE: hirehub.settings.test
+        run: pytest --cov=. --cov-report=term-missing --cov-fail-under=85
+
+      - name: Security scans (bandit + pip-audit)
+        run: |
+          bandit -r . -x tests,migrations -ll
+          pip-audit -r requirements.txt
+
+  docker-build:
+    needs: backend-quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production Docker image
+        working-directory: Ralt
+        run: docker build -t hirehub-api:${{ github.sha }} .

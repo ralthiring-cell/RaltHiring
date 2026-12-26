@@ -1,0 +1,12 @@
+{% extends "emails/base_email.html" %}
+{% block content %}
+  <h2 style="margin:0 0 12px;color:#0b1b3f;font-size:20px;">New Jobs Matching "{{ alert_name }}"</h2>
+  <p style="margin:0 0 18px;line-height:1.6;">Hi {{ recipient_name }}, we found {{ jobs|length }} new role(s) matching your alert:</p>
+  {% for job in jobs %}
+    <div style="border:1px solid #e5ebf4;border-radius:10px;padding:14px 16px;margin-bottom:12px;">
+      <div style="font-weight:700;font-size:15px;color:#0b1b3f;">{{ job.title }}</div>
+      <div style="font-size:13px;color:#475569;margin:4px 0 8px;">{{ job.company_name }} · {{ job.location_city }} · {{ job.salary_display }}</div>
+      <a href="{{ job.url }}" style="font-size:13px;font-weight:600;color:#2563EB;text-decoration:none;">View &amp; Apply &rarr;</a>
+    </div>
+  {% endfor %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "emails/base_email.html" %}
+{% block content %}
+  <h2 style="margin:0 0 12px;color:#0f172a;font-size:20px;">{{ title|default:"Interview Invite" }}</h2>
+  <p style="margin:0 0 12px;color:#334155;font-size:15px;line-height:1.6;">
+    Hi {{ recipient_name|default:"Candidate" }}, {{ message }}
+  </p>
+  {% if note %}
+    <div style="margin:12px 0;padding:12px 14px;background:#f8fafc;border-left:3px solid #2563eb;border-radius:6px;color:#334155;font-size:14px;">
+      {{ note }}
+    </div>
+  {% endif %}
+  {% if cta_url %}
+    <p style="margin:20px 0;">
+      <a href="{{ cta_url }}" style="display:inline-block;padding:12px 22px;background:#2563eb;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;">
+        {{ cta_label|default:"View & RSVP" }}
+      </a>
+    </p>
+  {% endif %}
+  {% if unsubscribe_url %}
+    <p style="margin:20px 0 0;color:#64748b;font-size:12px;">
+      <a href="{{ unsubscribe_url }}" style="color:#2563eb;">Manage email preferences</a>
+    </p>
+  {% endif %}
+{% endblock %}

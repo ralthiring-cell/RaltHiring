@@ -1,0 +1,161 @@
+/* ==========================================================================
+   RALT Hiring Page Layouts (Job Seeker + Admin Shell)
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.hh-hero {
+  background: linear-gradient(180deg, var(--hh-primary-soft) 0%, var(--hh-bg) 100%);
+  padding: 48px 0 36px;
+}
+
+.hh-hero-title {
+  font-size: clamp(2rem, 4.5vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  max-width: 720px;
+}
+
+.hh-hero-title .accent { color: var(--hh-primary); }
+
+/* ---------- Browse Jobs Two-Column Layout ---------- */
+.hh-browse-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 24px 0 48px;
+}
+
+@media (min-width: 980px) {
+  .hh-browse-grid {
+    grid-template-columns: var(--hh-sidebar-w) 1fr;
+    align-items: start;
+  }
+}
+
+.hh-filter-sidebar {
+  background: var(--hh-surface);
+  border: 1px solid var(--hh-border);
+  border-radius: var(--hh-radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--hh-shadow-sm);
+}
+
+@media (min-width: 980px) {
+  .hh-filter-sidebar {
+    position: sticky;
+    top: calc(var(--hh-header-h) + 16px);
+    max-height: calc(100vh - var(--hh-header-h) - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 12px;
+  }
+}
+
+.hh-jobs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hh-jobs-list.is-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px;
+}
+
+/* ---------- Auth Pages ---------- */
+.hh-auth-wrap {
+  min-height: calc(100vh - var(--hh-header-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.hh-auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+}
+
+/* ---------- Admin Sidebar Layout ---------- */
+.hh-admin-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+}
+
+@media (min-width: 960px) {
+  .hh-admin-shell {
+    grid-template-columns: var(--hh-admin-sidebar-w) 1fr;
+  }
+}
+
+.hh-admin-sidebar {
+  background: var(--hh-surface);
+  border-right: 1px solid var(--hh-border);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (min-width: 960px) {
+  .hh-admin-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.hh-admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--hh-radius-md);
+  color: var(--hh-text);
+  font-size: var(--hh-text-sm);
+  font-weight: 500;
+}
+
+.hh-admin-nav-link:hover,
+.hh-admin-nav-link.active {
+  background: var(--hh-primary-soft);
+  color: var(--hh-primary);
+  font-weight: 600;
+}
+
+.hh-admin-main {
+  padding: 24px;
+  max-width: 1320px;
+  width: 100%;
+}
+
+.hh-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.hh-chart-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+@media (min-width: 900px) {
+  .hh-chart-grid { grid-template-columns: 1.5fr 1fr; }
+}
+
+.hh-footer {
+  border-top: 1px solid var(--hh-border);
+  background: var(--hh-surface);
+  padding: 28px 0;
+  color: var(--hh-text-muted);
+  font-size: var(--hh-text-sm);
+  margin-top: 40px;
+}

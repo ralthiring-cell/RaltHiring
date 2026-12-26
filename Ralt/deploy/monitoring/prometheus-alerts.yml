@@ -1,0 +1,37 @@
+groups:
+  - name: ralt_hiring_uptime_and_slo
+    rules:
+      - alert: RaltHighErrorRate
+        expr: |
+          (sum(rate(ralt_http_requests_total{status=~"5.."}[5m])) /
+          clamp_min(sum(rate(ralt_http_requests_total[5m])), 0.001)) > 0.02
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "RALT Hiring API 5xx error rate > 2% for 5m"
+
+      - alert: RaltHighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum(rate(ralt_http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "RALT Hiring API p95 latency > 500ms for 10m"
+
+      - alert: RaltCeleryBacklogHigh
+        expr: ralt_celery_queue_depth > 250
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Celery queue backlog exceeds 250 pending jobs"
+
+      - alert: RaltServiceDown
+        expr: up{job="ralt-hiring-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "RALT Hiring API target is unreachable"

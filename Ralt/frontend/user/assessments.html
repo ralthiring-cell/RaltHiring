@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Assessments & Verified Badges — RALT Hiring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/naukri-theme.css">
+</head>
+<body>
+  <div id="hh-navbar"></div>
+  <main class="container mt-6" style="padding-bottom:64px;">
+    <div id="assessments-hero" class="nh-card mb-6" style="padding:26px 28px;background:linear-gradient(135deg,#eff6ff 0%,#ffffff 65%,#ecfdf5 100%);border:1px solid #bfdbfe;">
+      <div class="flex justify-between flex-wrap gap-4 items-center">
+        <div>
+          <span class="hh-chip hh-chip-primary mb-2">Stand out to recruiters</span>
+          <h1 style="font-size:1.7rem;color:var(--nh-ink);">Skill Assessments &amp; Verified Badges</h1>
+          <p class="text-sm text-muted mt-1" style="max-width:600px;">
+            Pass short timed quizzes to earn tamper-evident Verified Skill Badges on your profile and boost your Smart Match ranking with hiring teams.
+          </p>
+        </div>
+        <div id="my-badges-summary" class="flex gap-2 flex-wrap"></div>
+      </div>
+    </div>
+
+    <div id="assessments-stage"></div>
+    <section id="attempts-section" class="mt-8 hidden">
+      <h2 style="font-size:1.2rem;" class="mb-3">Recent Attempts</h2>
+      <div id="attempts-list" class="flex flex-col gap-2"></div>
+    </section>
+  </main>
+  <div id="hh-footer"></div>
+  <script type="module" src="/assets/js/pages/assessments.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Moderation Queue — RALT Hiring Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/naukri-theme.css">
+</head>
+<body>
+  <div class="hh-admin-layout">
+    <aside id="admin-sidebar"></aside>
+    <main class="hh-admin-main">
+      <div class="flex justify-between items-center flex-wrap gap-3 mb-5">
+        <div>
+          <h1>Job Moderation Queue</h1>
+          <p class="text-sm text-muted">Review pending jobs, automated risk scores, SLA timers, and edit diffs.</p>
+        </div>
+        <div class="flex gap-2 items-center flex-wrap">
+          <select id="mod-decision-filter" class="hh-select" style="width:auto;">
+            <option value="pending">Pending Review</option>
+            <option value="approved">Approved</option>
+            <option value="needs_changes">Needs Changes</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <button id="btn-bulk-approve" type="button" class="hh-btn hh-btn-sm hh-btn-primary">Bulk Approve Selected</button>
+          <button id="btn-bulk-reject" type="button" class="hh-btn hh-btn-sm hh-btn-danger">Bulk Reject Selected</button>
+        </div>
+      </div>
+      <div id="mod-queue-host" class="flex flex-col gap-3"></div>
+    </main>
+  </div>
+  <script type="module" src="/assets/js/pages/adminModeration.js"></script>
+</body>
+</html>

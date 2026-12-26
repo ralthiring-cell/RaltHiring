@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin &amp; Recruiter Login — RALT Hiring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <main class="hh-auth-wrap" style="min-height:100vh;">
+    <div class="hh-card hh-auth-card">
+      <div class="hh-brand mb-4"><span class="hh-brand-mark">R</span><span>RALT <span class="accent">Hiring</span> Admin</span></div>
+      <p class="text-sm text-muted mb-4">Sign in with a Recruiter, Moderator, or Super Admin account.</p>
+      <div id="admin-login-err" class="hh-field-error mb-2" role="alert"></div>
+      <form id="admin-login-form" novalidate>
+        <div class="hh-field"><label class="hh-label" for="email">Work Email</label><input id="email" class="hh-input" type="email" required placeholder="priya.hr@hirehub.demo"></div>
+        <div class="hh-field"><label class="hh-label" for="password">Password</label><input id="password" class="hh-input" type="password" required placeholder="••••••••"></div>
+        <button id="btn-submit" type="submit" class="hh-btn hh-btn-primary" style="width:100%;">Sign In to Panel</button>
+      </form>
+      <p class="text-xs text-muted mt-4" style="text-align:center;"><a href="/user/index.html">← Back to Job Seeker Portal</a></p>
+    </div>
+  </main>
+  <script type="module" src="/assets/js/pages/adminLogin.js"></script>
+</body>
+</html>
