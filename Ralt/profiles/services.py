@@ -28,6 +28,8 @@ def update_seeker_profile(*, user, validated_data: dict) -> JobSeekerProfile:
     for attr in ("first_name", "last_name", "phone"):
         if attr in validated_data:
             setattr(user, attr, validated_data.pop(attr))
+            if attr == "phone":
+                user.mobile = user.phone
             user_changed = True
     if user_changed:
         if "first_name" in validated_data or "last_name" in validated_data or user.first_name or user.last_name:

@@ -228,7 +228,7 @@
               <div class="fw-600 text-truncate">{{ resume.original_filename }}</div>
               <div class="small text-muted-cb">{{ resume.file_size|filesizeformat }} · Uploaded {{ resume.created_at|date:"d M Y" }}</div>
             </div>
-            <a class="btn-icon" style="width:36px;height:36px" href="{% url 'ralthiring:candidate_resume_download' %}" title="Download"><i class="bi bi-download"></i></a>
+            <a class="btn-icon" style="width:36px;height:36px" href="{{ resume.file.url }}" download title="Download"><i class="bi bi-download"></i></a>
           </div>
         {% else %}
           <div class="text-muted-cb small py-2">

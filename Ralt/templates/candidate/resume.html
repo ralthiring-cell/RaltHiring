@@ -18,10 +18,12 @@
           <div class="mb-3">
             <label class="form-label">Resume Title <span class="text-muted-cb small">(optional)</span></label>
             <input class="form-control form-control-cb" name="title" maxlength="100" value="{{ form.title.value|default:'' }}" placeholder="Defaults to the file name">
+            {% for error in form.title.errors %}<div class="cb-field-error">{{ error }}</div>{% endfor %}
           </div>
           <div class="mb-3">
             <label class="form-label">File (PDF, DOC, DOCX · max 5 MB) <span class="req">*</span></label>
             <input type="file" class="form-control form-control-cb" name="file" accept=".pdf,.doc,.docx" required>
+            {% for error in form.file.errors %}<div class="cb-field-error">{{ error }}</div>{% endfor %}
             <div class="small text-muted-cb mt-2">
               <i class="bi bi-info-circle me-1"></i>Uploading a new resume will replace your current one.
             </div>

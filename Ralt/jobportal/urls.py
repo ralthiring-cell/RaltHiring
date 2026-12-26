@@ -20,6 +20,7 @@ urlpatterns = [
     path("pricing/", views.pricing, name="pricing"),
     # Authentication
     path("login/", views.login, name="login"),
+    path("logout/", views.logout_view, name="logout"),
     path("register/", views.register, name="register"),
     path("register/candidate/", views.register_candidate, name="register_candidate"),
     path("register/employer/", views.register_employer, name="register_employer"),
@@ -34,6 +35,26 @@ urlpatterns = [
         name="candidate_edit_profile",
     ),
     path(
+        "candidate/profile/experience/save/",
+        views.candidate_experience_save,
+        name="candidate_experience_save",
+    ),
+    path(
+        "candidate/profile/experience/<int:experience_id>/delete/",
+        views.candidate_experience_delete,
+        name="candidate_experience_delete",
+    ),
+    path(
+        "candidate/profile/education/save/",
+        views.candidate_education_save,
+        name="candidate_education_save",
+    ),
+    path(
+        "candidate/profile/education/<int:education_id>/delete/",
+        views.candidate_education_delete,
+        name="candidate_education_delete",
+    ),
+    path(
         "candidate/applications/",
         views.candidate_applications,
         name="candidate_applications",
@@ -45,6 +66,16 @@ urlpatterns = [
         name="candidate_recommended_jobs",
     ),
     path("candidate/resume/", views.candidate_resume, name="candidate_resume"),
+    path(
+        "candidate/resume/download/",
+        views.candidate_resume_download,
+        name="candidate_resume_download",
+    ),
+    path(
+        "candidate/resume/delete/",
+        views.candidate_resume_delete,
+        name="candidate_resume_delete",
+    ),
     path(
         "candidate/notifications/",
         views.candidate_notifications,
