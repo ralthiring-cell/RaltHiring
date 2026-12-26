@@ -594,8 +594,27 @@ def confirm_password_reset(
 
 @transaction.atomic
 def send_phone_otp(*, user: User, phone: str, request: HttpRequest | None = None) -> None:
-    """Generate a 6-digit OTP, persist its hash, and deliver via the configured OTP provider."""
-    minutes = int(getattr(settings, "OTP_EXPIRY_MINUTES", 10))
+    """Generate a 6-digit OTP, enforce resend cooldown + per-phone hourly cap, and deliver."""
+    from django.core.cache import cache
+
+    from core.exceptions import RateLimitAppError
+    from core.features import require_feature
+
+    require_feature("SMS_OTP")
+    cooldown_s = int(getattr(settings, "OTP_RESEND_COOLDOWN_SECONDS", 60))
+    phone_hash = _hash_token(phone.strip())[:16]
+    cooldown_key = f"otp:cooldown:{phone_hash}"
+    if cache.get(cooldown_key):
+        raise RateLimitAppError(
+            f"Please wait {cooldown_s} seconds before requesting another OTP."
+        )
+
+    hourly_key = f"otp:hourly:{phone_hash}"
+    sent_count = int(cache.get(hourly_key) or 0)
+    if sent_count >= 5:
+        raise RateLimitAppError("Too many OTP requests for this phone number. Try again in an hour.")
+
+    minutes = int(getattr(settings, "OTP_EXPIRY_MINUTES", 5))
     user.phone = phone
     user.is_phone_verified = False
     user.phone_verified_at = None
@@ -606,6 +625,8 @@ def send_phone_otp(*, user: User, phone: str, request: HttpRequest | None = None
     )
     provider = get_otp_provider()
     provider.send_otp(phone, otp_code)
+    cache.set(cooldown_key, "1", timeout=cooldown_s)
+    cache.set(hourly_key, sent_count + 1, timeout=3600)
     record_audit_log(
         actor=user,
         action="PHONE_OTP_SENT",

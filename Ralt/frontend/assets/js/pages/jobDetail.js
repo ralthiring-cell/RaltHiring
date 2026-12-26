@@ -40,6 +40,48 @@ function renderMultiline(text) {
   );
 }
 
+function renderMatchCard(match) {
+  if (!match || typeof match.score !== "number") return null;
+  const barColor =
+    match.tier === "excellent" ? "#16a34a" :
+    match.tier === "good" ? "#2563eb" :
+    match.tier === "partial" ? "#d97706" : "#64748b";
+  const matched = match.matched_skills || [];
+  const missing = match.missing_skills || [];
+
+  return el("div", { class: "mt-4", style: "padding:16px 18px;border:1px solid var(--hh-border);border-radius:14px;background:var(--hh-surface-subtle);" }, [
+    el("div", { class: "flex justify-between items-center flex-wrap gap-2 mb-2" }, [
+      el("div", { class: "flex items-center gap-2" }, [
+        el("strong", { text: "Smart Job Match Score" }),
+        el("span", { class: `hh-match-pill hh-match-${match.tier || "good"}`, text: `✦ ${match.score}% Match` }),
+      ]),
+      missing.length
+        ? el("a", {
+            href: "/user/assessments.html",
+            class: "text-xs fw-700",
+            style: "color:#2563eb;",
+            text: "Earn Verified Skill Badges →",
+          })
+        : el("span", { class: "text-xs fw-600", style: "color:#166534;", text: "All listed skills matched!" }),
+    ]),
+    el("div", { class: "hh-match-bar-track mb-3" }, [
+      el("div", { class: "hh-match-bar-fill", style: `width:${match.score}%;background:${barColor};` }),
+    ]),
+    (match.reasons || []).length
+      ? el("div", { class: "text-xs text-muted mb-3", text: match.reasons.join(" · ") })
+      : null,
+    el("div", { class: "flex gap-2 flex-wrap" }, [
+      ...matched.map((s) => el("span", { class: "hh-chip hh-chip-success", text: `✓ ${s}` })),
+      ...missing.map((m) =>
+        el("span", {
+          class: "hh-chip hh-chip-warning",
+          text: `${m.is_required ? "Missing (Req): " : "Missing: "}${m.name}`,
+        })
+      ),
+    ]),
+  ]);
+}
+
 async function init() {
   await initUserPage();
   const slug = getQueryParams().slug;
@@ -141,6 +183,7 @@ async function init() {
           el("span", { text: `👁 ${job.views_count} views` }),
           el("span", { text: `Posted ${formatDate(job.published_at)}` }),
         ]),
+        renderMatchCard(job.match),
         el("div", { class: "mt-4" }, [
           el("h3", { class: "mb-2", text: "Skills Required" }),
           el("div", { class: "flex gap-2 flex-wrap" }, (job.skills || []).map((s) => el("span", { class: "hh-chip hh-chip-primary", text: s }))),

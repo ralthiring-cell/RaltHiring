@@ -537,6 +537,17 @@ function render() {
               )
             : el("span", { class: "text-sm text-muted", text: "No key skills added yet." })
           ),
+          el("div", { class: "mt-4", style: "padding-top:12px;border-top:1px solid var(--nh-card-border);" }, [
+            el("div", { class: "flex justify-between items-center mb-2 flex-wrap gap-2" }, [
+              el("strong", { class: "text-sm", text: "Verified Skill Badges" }),
+              el("a", { href: "/user/assessments.html", class: "text-xs fw-700", style: "color:var(--nh-blue);", text: "Take Skill Quiz →" }),
+            ]),
+            (profile.verified_badges || []).length
+              ? el("div", { class: "flex gap-2 flex-wrap" }, profile.verified_badges.map((b) =>
+                  el("span", { class: "hh-badge-verified", text: `✓ ${b.skill_name} · ${b.best_score_pct}%` })
+                ))
+              : el("span", { class: "text-xs text-muted", text: "Pass a short skill quiz to earn a recruiter-visible Verified Badge." }),
+          ]),
         ]),
 
         // Employment

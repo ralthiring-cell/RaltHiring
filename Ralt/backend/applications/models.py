@@ -143,3 +143,62 @@ class RecruiterNote(TimeStampedModel):
 
     def __str__(self) -> str:
         return f"Note #{self.pk} on App {self.application_id}"
+
+
+class Interview(SoftDeleteModel):
+    """Scheduled interview round linked to an application with calendar invite support."""
+
+    class InterviewType(models.TextChoices):
+        VIDEO = "video", "Video Call"
+        PHONE = "phone", "Phone Screen"
+        ONSITE = "onsite", "On-site"
+
+    class Status(models.TextChoices):
+        SCHEDULED = "scheduled", "Scheduled"
+        RESCHEDULED = "rescheduled", "Rescheduled"
+        COMPLETED = "completed", "Completed"
+        CANCELLED = "cancelled", "Cancelled"
+        NO_SHOW = "no_show", "No Show"
+
+    class CandidateResponse(models.TextChoices):
+        PENDING = "pending", "Pending"
+        ACCEPTED = "accepted", "Accepted"
+        DECLINED = "declined", "Declined"
+
+    application = models.ForeignKey(
+        Application, on_delete=models.CASCADE, related_name="interviews"
+    )
+    scheduled_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        related_name="scheduled_interviews",
+    )
+    round_title = models.CharField(max_length=120, default="Technical Interview")
+    interview_type = models.CharField(
+        max_length=20, choices=InterviewType.choices, default=InterviewType.VIDEO
+    )
+    scheduled_at = models.DateTimeField()
+    duration_minutes = models.PositiveSmallIntegerField(default=45)
+    meeting_link = models.URLField(max_length=400, blank=True)
+    location_address = models.CharField(max_length=255, blank=True)
+    interviewer_names = models.CharField(max_length=200, blank=True)
+    notes = models.TextField(max_length=1000, blank=True)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.SCHEDULED)
+    candidate_response = models.CharField(
+        max_length=20,
+        choices=CandidateResponse.choices,
+        default=CandidateResponse.PENDING,
+    )
+    response_note = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        db_table = "applications_interview"
+        ordering = ["scheduled_at", "id"]
+        indexes = [
+            models.Index(fields=["application", "scheduled_at"], name="idx_intv_app_sched"),
+            models.Index(fields=["status", "scheduled_at"], name="idx_intv_status_sched"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.round_title} for App {self.application_id} @ {self.scheduled_at.isoformat()}"

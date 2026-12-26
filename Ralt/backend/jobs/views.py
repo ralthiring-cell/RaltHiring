@@ -14,6 +14,7 @@ from core.permissions import IsActiveUser
 from core.responses import api_response
 from core.throttles import SearchRateThrottle
 from jobs import selectors, services
+from jobs.matching import load_candidate_snapshot
 from jobs.serializers import JobCardOutputSerializer, JobDetailOutputSerializer
 
 
@@ -40,7 +41,11 @@ class JobListView(APIView):
         serializer = JobCardOutputSerializer(
             page,
             many=True,
-            context={"saved_job_ids": saved_ids, "applied_job_ids": applied_ids},
+            context={
+                "saved_job_ids": saved_ids,
+                "applied_job_ids": applied_ids,
+                "candidate_snapshot": load_candidate_snapshot(request.user),
+            },
         )
         return paginator.get_paginated_response(serializer.data)
 
@@ -76,7 +81,11 @@ class SavedJobsListView(APIView):
         serializer = JobCardOutputSerializer(
             page,
             many=True,
-            context={"saved_job_ids": saved_ids, "applied_job_ids": applied_ids},
+            context={
+                "saved_job_ids": saved_ids,
+                "applied_job_ids": applied_ids,
+                "candidate_snapshot": load_candidate_snapshot(request.user),
+            },
         )
         return paginator.get_paginated_response(serializer.data)
 
@@ -95,7 +104,11 @@ class JobDetailView(APIView):
         return api_response(
             JobDetailOutputSerializer(
                 job,
-                context={"saved_job_ids": saved_ids, "applied_job_ids": applied_ids},
+                context={
+                    "saved_job_ids": saved_ids,
+                    "applied_job_ids": applied_ids,
+                    "candidate_snapshot": load_candidate_snapshot(request.user),
+                },
             ).data
         )
 
@@ -116,7 +129,11 @@ class SimilarJobsView(APIView):
             JobCardOutputSerializer(
                 similar,
                 many=True,
-                context={"saved_job_ids": saved_ids, "applied_job_ids": applied_ids},
+                context={
+                    "saved_job_ids": saved_ids,
+                    "applied_job_ids": applied_ids,
+                    "candidate_snapshot": load_candidate_snapshot(request.user),
+                },
             ).data
         )
 

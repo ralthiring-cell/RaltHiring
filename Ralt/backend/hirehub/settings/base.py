@@ -39,7 +39,9 @@ env = environ.Env(
     ACCOUNT_LOCKOUT_MINUTES=(int, 30),
     EMAIL_VERIFY_TOKEN_HOURS=(int, 24),
     PASSWORD_RESET_TOKEN_MINUTES=(int, 30),
-    OTP_EXPIRY_MINUTES=(int, 10),
+    OTP_EXPIRY_MINUTES=(int, 5),
+    OTP_MAX_ATTEMPTS=(int, 5),
+    OTP_RESEND_COOLDOWN_SECONDS=(int, 60),
     SIGNED_URL_EXPIRY_SECONDS=(int, 300),
     MAX_RESUME_SIZE_MB=(int, 5),
     MAX_IMAGE_SIZE_MB=(int, 2),
@@ -49,6 +51,38 @@ env = environ.Env(
     SITE_NAME=(str, "RALT Hiring"),
     OTP_PROVIDER=(str, "console"),
     OTP_PROVIDER_API_KEY=(str, ""),
+    MSG91_TEMPLATE_ID=(str, ""),
+    TWILIO_ACCOUNT_SID=(str, ""),
+    TWILIO_AUTH_TOKEN=(str, ""),
+    TWILIO_FROM_NUMBER=(str, ""),
+    # Storage (S3-compatible)
+    AWS_ACCESS_KEY_ID=(str, ""),
+    AWS_SECRET_ACCESS_KEY=(str, ""),
+    AWS_STORAGE_BUCKET_NAME=(str, ""),
+    AWS_PRIVATE_BUCKET_NAME=(str, ""),
+    AWS_S3_REGION_NAME=(str, "ap-south-1"),
+    AWS_S3_ENDPOINT_URL=(str, ""),
+    AWS_PUBLIC_CDN_DOMAIN=(str, ""),
+    # EmailService v2
+    EMAIL_PROVIDER=(str, "console"),
+    SENDGRID_API_KEY=(str, ""),
+    BREVO_API_KEY=(str, ""),
+    EMAIL_WEBHOOK_SECRET=(str, ""),
+    # Observability
+    SENTRY_DSN=(str, ""),
+    SENTRY_TRACES_SAMPLE_RATE=(float, 0.1),
+    PROMETHEUS_METRICS_TOKEN=(str, ""),
+    ENVIRONMENT=(str, "development"),
+    # DPDP Privacy & Retention
+    ACCOUNT_DELETE_GRACE_DAYS=(int, 14),
+    DATA_RETENTION_INACTIVE_DAYS=(int, 730),
+    # Feature Flags
+    FEATURE_S3_STORAGE=(bool, False),
+    FEATURE_EMAIL_V2=(bool, True),
+    FEATURE_SMS_OTP=(bool, True),
+    FEATURE_OBSERVABILITY=(bool, True),
+    FEATURE_DPDP_PRIVACY=(bool, True),
+    FEATURE_SEO=(bool, True),
 )
 
 env_file = PROJECT_ROOT / ".env"
@@ -98,6 +132,7 @@ INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [
     "core.middleware.RequestIDMiddleware",
+    "core.metrics.MetricsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "core.middleware.SecurityHeadersMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -230,6 +265,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "jobs.send_daily_job_alert_digests_task",
         "schedule": crontab(hour=3, minute=30),  # 09:00 IST
     },
+    "dpdp-data-retention-daily": {
+        "task": "core.run_data_retention_task",
+        "schedule": crontab(hour=2, minute=0),  # 07:30 IST
+    },
 }
 
 # Security Policy Settings
@@ -238,9 +277,56 @@ ACCOUNT_LOCKOUT_MINUTES = env("ACCOUNT_LOCKOUT_MINUTES")
 EMAIL_VERIFY_TOKEN_HOURS = env("EMAIL_VERIFY_TOKEN_HOURS")
 PASSWORD_RESET_TOKEN_MINUTES = env("PASSWORD_RESET_TOKEN_MINUTES")
 OTP_EXPIRY_MINUTES = env("OTP_EXPIRY_MINUTES")
+OTP_MAX_ATTEMPTS = env("OTP_MAX_ATTEMPTS")
+OTP_RESEND_COOLDOWN_SECONDS = env("OTP_RESEND_COOLDOWN_SECONDS")
 OTP_PROVIDER = env("OTP_PROVIDER")
 OTP_PROVIDER_API_KEY = env("OTP_PROVIDER_API_KEY")
+MSG91_TEMPLATE_ID = env("MSG91_TEMPLATE_ID")
+TWILIO_ACCOUNT_SID = env("TWILIO_ACCOUNT_SID")
+TWILIO_AUTH_TOKEN = env("TWILIO_AUTH_TOKEN")
+TWILIO_FROM_NUMBER = env("TWILIO_FROM_NUMBER")
 SLOW_QUERY_MS = env("SLOW_QUERY_MS")
+
+# Phase 1 Feature Flags (centralized toggle)
+FEATURE_S3_STORAGE = env("FEATURE_S3_STORAGE")
+FEATURE_EMAIL_V2 = env("FEATURE_EMAIL_V2")
+FEATURE_SMS_OTP = env("FEATURE_SMS_OTP")
+FEATURE_OBSERVABILITY = env("FEATURE_OBSERVABILITY")
+FEATURE_DPDP_PRIVACY = env("FEATURE_DPDP_PRIVACY")
+FEATURE_SEO = env("FEATURE_SEO")
+FEATURE_FLAGS = {
+    "S3_STORAGE": FEATURE_S3_STORAGE,
+    "EMAIL_V2": FEATURE_EMAIL_V2,
+    "SMS_OTP": FEATURE_SMS_OTP,
+    "OBSERVABILITY": FEATURE_OBSERVABILITY,
+    "DPDP_PRIVACY": FEATURE_DPDP_PRIVACY,
+    "SEO": FEATURE_SEO,
+}
+
+# Storage (S3-compatible)
+AWS_ACCESS_KEY_ID = env("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = env("AWS_SECRET_ACCESS_KEY")
+AWS_STORAGE_BUCKET_NAME = env("AWS_STORAGE_BUCKET_NAME")
+AWS_PRIVATE_BUCKET_NAME = env("AWS_PRIVATE_BUCKET_NAME")
+AWS_S3_REGION_NAME = env("AWS_S3_REGION_NAME")
+AWS_S3_ENDPOINT_URL = env("AWS_S3_ENDPOINT_URL")
+AWS_PUBLIC_CDN_DOMAIN = env("AWS_PUBLIC_CDN_DOMAIN")
+
+# EmailService v2
+EMAIL_PROVIDER = env("EMAIL_PROVIDER")
+SENDGRID_API_KEY = env("SENDGRID_API_KEY")
+BREVO_API_KEY = env("BREVO_API_KEY")
+EMAIL_WEBHOOK_SECRET = env("EMAIL_WEBHOOK_SECRET")
+
+# Observability
+SENTRY_DSN = env("SENTRY_DSN")
+SENTRY_TRACES_SAMPLE_RATE = env("SENTRY_TRACES_SAMPLE_RATE")
+PROMETHEUS_METRICS_TOKEN = env("PROMETHEUS_METRICS_TOKEN")
+ENVIRONMENT = env("ENVIRONMENT")
+
+# DPDP Privacy & Retention
+ACCOUNT_DELETE_GRACE_DAYS = env("ACCOUNT_DELETE_GRACE_DAYS")
+DATA_RETENTION_INACTIVE_DAYS = env("DATA_RETENTION_INACTIVE_DAYS")
 
 # Email
 EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")

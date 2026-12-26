@@ -104,6 +104,7 @@ async function openProfileDrawer(user, unreadCount) {
       menuLink("briefcase", "Recommended Jobs", "/user/jobs.html"),
       user.role === "job_seeker" ? menuLink("clipboard", "Application Status", "/user/my-applications.html") : null,
       user.role === "job_seeker" ? menuLink("bookmark", "Saved Jobs", "/user/saved-jobs.html") : null,
+      user.role === "job_seeker" ? menuLink("award", "Skill Assessments", "/user/assessments.html") : null,
       user.role === "job_seeker" ? menuLink("clock", "Job Alerts", "/user/alerts.html") : null,
       menuLink("bell", `Notifications${unreadCount ? ` (${unreadCount})` : ""}`, "/user/notifications.html"),
       menuLink("book", "Career Advice", "/user/career-advice.html"),
@@ -210,6 +211,7 @@ export async function mountNavbar(container, { activePath = window.location.path
         el("nav", { class: "nh-nav-links", "aria-label": "Primary navigation" }, [
           el("div", { class: "nh-nav-item" }, [jobsBtn, jobsDrop]),
           el("a", { class: `nh-nav-link ${activePath.endsWith("/companies.html") ? "active" : ""}`, href: "/user/companies.html", text: "Companies" }),
+          el("a", { class: `nh-nav-link ${activePath.endsWith("/assessments.html") ? "active" : ""}`, href: "/user/assessments.html", text: "Assessments" }),
           el("a", { class: `nh-nav-link ${activePath.endsWith("/career-advice.html") ? "active" : ""}`, href: "/user/career-advice.html", text: "Career Advice" }),
         ]),
       ]),

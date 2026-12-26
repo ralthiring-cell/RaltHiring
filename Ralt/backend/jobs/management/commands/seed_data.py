@@ -701,6 +701,10 @@ class Command(BaseCommand):
                 },
             )
 
+        from profiles.seed_assessments import seed_assessments_and_interviews
+
+        seed_assessments_and_interviews(self.stdout)
+
         self.stdout.write(
             self.style.SUCCESS(
                 "Seed complete: "

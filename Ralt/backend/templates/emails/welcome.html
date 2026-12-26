@@ -1,0 +1,19 @@
+{% extends "emails/base_email.html" %}
+{% block content %}
+  <h2 style="margin:0 0 12px;color:#0f172a;font-size:20px;">Welcome to RALT Hiring, {{ recipient_name|default:"there" }}!</h2>
+  <p style="margin:0 0 14px;color:#334155;font-size:15px;line-height:1.6;">
+    Your account is ready. Complete your profile, upload your resume, and start applying to verified opportunities across India.
+  </p>
+  {% if cta_url %}
+    <p style="margin:20px 0;">
+      <a href="{{ cta_url }}" style="display:inline-block;padding:12px 22px;background:#2563eb;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;">
+        {{ cta_label|default:"Explore Jobs" }}
+      </a>
+    </p>
+  {% endif %}
+  {% if unsubscribe_url %}
+    <p style="margin:20px 0 0;color:#64748b;font-size:12px;">
+      Manage preferences or <a href="{{ unsubscribe_url }}" style="color:#2563eb;">unsubscribe</a>.
+    </p>
+  {% endif %}
+{% endblock %}

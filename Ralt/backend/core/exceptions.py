@@ -76,6 +76,12 @@ class ConflictAppError(AppError):
     status_code = http_status.HTTP_409_CONFLICT
 
 
+class RateLimitAppError(AppError):
+    default_code = "RATE_LIMITED"
+    default_message = "Too many requests. Please try again later."
+    status_code = http_status.HTTP_429_TOO_MANY_REQUESTS
+
+
 def _flatten_drf_errors(data: Any, prefix: str = "") -> list[dict[str, Any]]:
     """Flatten nested DRF serializer errors into [{field, message}, ...]."""
     items: list[dict[str, Any]] = []

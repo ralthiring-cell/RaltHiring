@@ -21,8 +21,22 @@ if USE_SQLITE_DEV:
     }
 
 # Allow local redis fallback to LocMemCache when Redis is not running in dev
+def _redis_reachable(url: str) -> bool:
+    import socket
+    from urllib.parse import urlparse
+
+    parsed = urlparse(url)
+    host = parsed.hostname or "127.0.0.1"
+    port = parsed.port or 6379
+    try:
+        with socket.create_connection((host, port), timeout=0.15):
+            return True
+    except OSError:
+        return False
+
+
 USE_LOCAL_CACHE = env.bool("USE_LOCAL_CACHE", default=False)  # noqa: F405
-if USE_LOCAL_CACHE:
+if USE_LOCAL_CACHE or not _redis_reachable(env("REDIS_URL", default="redis://127.0.0.1:6379/0")):  # noqa: F405
     CACHES = {
         "default": {
             "BACKEND": "django.core.cache.backends.locmem.LocMemCache",

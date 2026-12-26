@@ -10,6 +10,8 @@ from core.validators import (
     validate_linkedin_url,
     validate_safe_url,
 )
+from profiles.assessment_models import VerifiedSkillBadge
+from profiles.assessment_serializers import VerifiedSkillBadgeSerializer
 from profiles.models import (
     CandidateSkill,
     Education,
@@ -94,6 +96,7 @@ class JobSeekerProfileOutputSerializer(serializers.ModelSerializer):
     education = EducationOutputSerializer(source="education_entries", many=True, read_only=True)
     experience = WorkExperienceOutputSerializer(source="experience_entries", many=True, read_only=True)
     resumes = ResumeOutputSerializer(many=True, read_only=True)
+    verified_badges = serializers.SerializerMethodField()
 
     class Meta:
         model = JobSeekerProfile
@@ -119,6 +122,7 @@ class JobSeekerProfileOutputSerializer(serializers.ModelSerializer):
             "education",
             "experience",
             "resumes",
+            "verified_badges",
             "it_skills",
             "projects",
             "accomplishments",
@@ -137,6 +141,14 @@ class JobSeekerProfileOutputSerializer(serializers.ModelSerializer):
 
     def get_photo_url(self, obj: JobSeekerProfile) -> str | None:
         return obj.photo.url if obj.photo else None
+
+    def get_verified_badges(self, obj: JobSeekerProfile) -> list[dict]:
+        badges = (
+            VerifiedSkillBadge.objects.select_related("skill", "assessment")
+            .filter(user_id=obj.user_id)
+            .order_by("-earned_at")
+        )
+        return VerifiedSkillBadgeSerializer(badges, many=True).data
 
 
 class ProfileUpdateInputSerializer(StrictSerializerMixin, serializers.Serializer):

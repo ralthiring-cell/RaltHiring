@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/admin/jobs.html", label: "Jobs", icon: "💼", roles: ["recruiter", "moderator", "super_admin"] },
   { href: "/admin/job-form.html", label: "Post a Job", icon: "➕", roles: ["recruiter", "moderator", "super_admin"] },
   { href: "/admin/applications.html", label: "Applications", icon: "🗂", roles: ["recruiter", "moderator", "super_admin"] },
+  { href: "/admin/interviews.html", label: "Interviews", icon: "📅", roles: ["recruiter", "moderator", "super_admin"] },
   { href: "/admin/companies.html", label: "Companies & Reviews", icon: "🏢", roles: ["recruiter", "moderator", "super_admin"] },
   { href: "/admin/reports.html", label: "Reports", icon: "📈", roles: ["recruiter", "moderator", "super_admin"] },
   { href: "/admin/users.html", label: "Users", icon: "👥", roles: ["moderator", "super_admin"] },

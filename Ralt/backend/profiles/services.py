@@ -230,14 +230,25 @@ def delete_resume(*, profile: JobSeekerProfile, resume_id: int) -> None:
 
 
 def generate_signed_resume_url(*, resume: Resume, requester_id: int) -> dict[str, Any]:
-    """Mint a short-lived signed download token for private resume retrieval."""
+    """Mint a short-lived signed download URL (S3 presigned when enabled, else signed API URL)."""
+    from core.storage import generate_presigned_private_url
+
     expiry_seconds = int(getattr(settings, "SIGNED_URL_EXPIRY_SECONDS", 300))
+    s3_url = generate_presigned_private_url(resume.file, expires_seconds=expiry_seconds)
+    if s3_url:
+        return {
+            "download_url": s3_url,
+            "expires_in_seconds": expiry_seconds,
+            "filename": resume.original_filename,
+            "storage": "s3",
+        }
     signer = signing.TimestampSigner(salt=RESUME_SIGNING_SALT)
     payload = signer.sign_object({"resume_id": resume.id, "uid": requester_id})
     return {
         "download_url": f"/api/v1/profiles/resumes/download/?token={payload}",
         "expires_in_seconds": expiry_seconds,
         "filename": resume.original_filename,
+        "storage": "local",
     }
 
 

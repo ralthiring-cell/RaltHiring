@@ -65,6 +65,10 @@ function renderKanban(host) {
           }, [
             el("a", { class: "fw-700 text-sm", href: `/admin/application-detail.html?id=${a.id}`, text: a.candidate.full_name }),
             el("div", { class: "text-xs text-muted mt-1", text: a.job.title }),
+            el("div", { class: "flex gap-1 flex-wrap mt-1" }, [
+              a.match ? el("span", { class: `hh-match-pill hh-match-${a.match.tier || "good"}`, style: "font-size:0.68rem;padding:2px 7px;", text: `${a.match.score}%` }) : null,
+              ...((a.candidate.verified_badges || []).slice(0, 2).map((b) => el("span", { class: "hh-badge-verified", style: "font-size:0.66rem;padding:1px 6px;", text: `✓ ${b.skill_name}` }))),
+            ]),
             el("div", { class: "text-xs text-muted mt-1", text: `Applied ${formatDate(a.created_at)}` }),
           ])
         ),
@@ -83,6 +87,8 @@ function renderTable(host) {
         { label: "Candidate", render: (r) => el("a", { class: "fw-600", href: `/admin/application-detail.html?id=${r.id}`, text: r.candidate.full_name }) },
         { label: "Email", render: (r) => r.candidate.email },
         { label: "Job", render: (r) => r.job.title },
+        { label: "Match", render: (r) => r.match ? el("span", { class: `hh-match-pill hh-match-${r.match.tier || "good"}`, text: `${r.match.score}%` }) : "—" },
+        { label: "Verified Skills", render: (r) => (r.candidate.verified_badges || []).length ? el("div", { class: "flex gap-1 flex-wrap" }, r.candidate.verified_badges.map((b) => el("span", { class: "hh-badge-verified", text: `✓ ${b.skill_name}` }))) : "—" },
         { label: "Status", render: (r) => el("span", { class: "hh-chip hh-chip-primary", text: r.status_label }) },
         { label: "Applied", render: (r) => formatDate(r.created_at) },
       ],

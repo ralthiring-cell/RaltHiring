@@ -39,3 +39,10 @@ whitenoise>=6.9
 
 # Logging & Monitoring
 python-json-logger>=3.2
+sentry-sdk>=2.20
+prometheus-client>=0.21
+
+# Cloud Storage & HTTP Providers
+django-storages>=1.14
+boto3>=1.36
+requests>=2.32

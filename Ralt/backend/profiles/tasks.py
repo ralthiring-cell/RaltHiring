@@ -18,21 +18,22 @@ YEARS_EXP_RE = re.compile(r"\b(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:years?|yrs?)\b", re.
 
 
 def _extract_text_from_resume(resume: Resume) -> str:
-    """Extract plain text from PDF or DOCX bytes inside private storage."""
-    path = resume.file.path
+    """Extract plain text from PDF or DOCX bytes using storage-agnostic file.open()."""
     if resume.mime_type == "application/pdf" or resume.original_filename.lower().endswith(".pdf"):
         try:
             from pypdf import PdfReader
 
-            reader = PdfReader(path)
-            return "\n".join(page.extract_text() or "" for page in reader.pages[:10])
+            with resume.file.open("rb") as fh:
+                reader = PdfReader(fh)
+                return "\n".join(page.extract_text() or "" for page in reader.pages[:10])
         except Exception:
             logger.warning("PDF text extraction failed for resume_id=%s", resume.id)
             return ""
     if resume.original_filename.lower().endswith(".docx"):
         try:
-            with zipfile.ZipFile(path) as zf:
-                xml_bytes = zf.read("word/document.xml")
+            with resume.file.open("rb") as fh:
+                with zipfile.ZipFile(fh) as zf:
+                    xml_bytes = zf.read("word/document.xml")
             root = ElementTree.fromstring(xml_bytes)  # noqa: S314
             return " ".join(elem.text for elem in root.iter() if elem.text)
         except Exception:

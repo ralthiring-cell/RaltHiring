@@ -130,6 +130,13 @@ function buildRecCard(job) {
             el("a", { href: `/user/company-detail.html?slug=${encodeURIComponent(job.company.slug)}`, style: "color:var(--nh-sub);font-weight:500;", text: job.company.name }),
             el("span", { style: "color:#d97706;font-weight:600;", text: `★ ${job.company.avg_rating || "4.1"}` }),
             job.company.is_verified ? el("span", { class: "hh-chip hh-chip-success", text: "✓ Verified" }) : null,
+            job.match && typeof job.match.score === "number"
+              ? el("span", {
+                  class: `hh-match-pill hh-match-${job.match.tier || "good"}`,
+                  title: (job.match.reasons || []).join(" · "),
+                  text: `✦ ${job.match.score}% Match`,
+                })
+              : null,
             job.is_urgent ? el("span", { class: "hh-chip hh-chip-danger", text: "Urgent" }) : null,
           ]),
         ]),

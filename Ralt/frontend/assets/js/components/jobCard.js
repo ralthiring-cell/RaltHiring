@@ -18,6 +18,15 @@ export function createJobCard(job, { onToggleSave, onApply } = {}) {
   );
 
   const tags = [];
+  if (job.match && typeof job.match.score === "number") {
+    tags.push(
+      el("span", {
+        class: `hh-match-pill hh-match-${job.match.tier || "good"}`,
+        title: (job.match.reasons || []).join(" · "),
+        text: `✦ ${job.match.score}% Match`,
+      })
+    );
+  }
   if (job.is_featured) tags.push(el("span", { class: "hh-chip hh-chip-primary", text: "Top Hiring" }));
   if (job.is_urgent) tags.push(el("span", { class: "hh-chip hh-chip-danger", text: "Urgent" }));
   if (job.work_mode === "remote") tags.push(el("span", { class: "hh-chip hh-chip-success", text: "Remote" }));

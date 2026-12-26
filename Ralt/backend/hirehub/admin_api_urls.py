@@ -5,6 +5,7 @@ from django.urls import path
 from accounts import admin_views as account_admin
 from analytics import views as analytics_views
 from applications import admin_views as app_admin
+from applications import interview_views as intv_admin
 from companies import admin_views as company_admin
 from core import admin_views as core_admin
 from jobs import admin_views as job_admin
@@ -27,6 +28,15 @@ urlpatterns = [
     path("applications/<int:application_id>/", app_admin.AdminApplicationDetailView.as_view(), name="apps-detail"),
     path("applications/<int:application_id>/status/", app_admin.AdminApplicationStatusView.as_view(), name="apps-status"),
     path("applications/<int:application_id>/notes/", app_admin.AdminApplicationNoteView.as_view(), name="apps-notes"),
+    path(
+        "applications/<int:application_id>/interviews/",
+        intv_admin.AdminApplicationScheduleInterviewView.as_view(),
+        name="apps-schedule-interview",
+    ),
+    # Interviews scheduler
+    path("interviews/", intv_admin.AdminInterviewListView.as_view(), name="interviews-list"),
+    path("interviews/<int:interview_id>/", intv_admin.AdminInterviewDetailView.as_view(), name="interviews-detail"),
+    path("interviews/<int:interview_id>/ics/", intv_admin.AdminInterviewICSView.as_view(), name="interviews-ics"),
     # Companies & review moderation
     path("companies/", company_admin.AdminCompanyListCreateView.as_view(), name="companies-list-create"),
     path("companies/<int:company_id>/", company_admin.AdminCompanyDetailView.as_view(), name="companies-detail"),

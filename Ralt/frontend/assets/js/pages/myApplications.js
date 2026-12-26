@@ -10,7 +10,96 @@ const STATUS_BADGE = {
   applied: "hh-chip-primary", viewed: "hh-chip", shortlisted: "hh-chip-purple",
   interview: "hh-chip-warning", offered: "hh-chip-success", rejected: "hh-chip-danger", withdrawn: "hh-chip",
 };
+const INTV_BADGE = {
+  scheduled: "hh-chip-primary", rescheduled: "hh-chip-warning",
+  completed: "hh-chip-success", cancelled: "hh-chip-danger", no_show: "hh-chip",
+};
 let activeStatus = "";
+
+function formatDateTime(iso) {
+  try {
+    return new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+  } catch { return iso; }
+}
+
+async function downloadIcs(interviewId) {
+  try {
+    const blob = await api.downloadBlob(`/applications/interviews/${interviewId}/ics/`);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ralt-interview-${interviewId}.ics`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("Calendar invite (.ics) downloaded!");
+  } catch (err) { toast.error(err.message); }
+}
+
+async function loadInterviews() {
+  const sec = document.getElementById("interviews-section");
+  const list = document.getElementById("interviews-list");
+  if (!sec || !list) return;
+  try {
+    const { data } = await api.get("/applications/interviews/");
+    const items = data || [];
+    sec.classList.toggle("hidden", !items.length);
+    clearChildren(list);
+    items.forEach((iv) => {
+      const canRsvp = ["scheduled", "rescheduled"].includes(iv.status);
+      list.append(
+        el("div", { class: `hh-interview-card ${iv.status === "cancelled" ? "is-cancelled" : iv.status === "completed" ? "is-completed" : ""}` }, [
+          el("div", { class: "flex justify-between flex-wrap gap-2 items-start" }, [
+            el("div", {}, [
+              el("strong", { text: `${iv.round_title} — ${iv.job_title}` }),
+              el("div", { class: "text-sm text-muted mt-1", text: `${iv.company_name} · ${iv.interview_type_label} · ${formatDateTime(iv.scheduled_at)} (${iv.duration_minutes} mins)` }),
+              iv.interviewer_names ? el("div", { class: "text-xs text-muted mt-1", text: `Interviewer(s): ${iv.interviewer_names}` }) : null,
+              iv.notes ? el("div", { class: "text-xs mt-1", text: `Note: ${iv.notes}` }) : null,
+            ]),
+            el("div", { class: "flex gap-2 flex-wrap" }, [
+              el("span", { class: `hh-chip ${INTV_BADGE[iv.status] || ""}`, text: iv.status_label }),
+              el("span", { class: `hh-chip ${iv.candidate_response === "accepted" ? "hh-chip-success" : iv.candidate_response === "declined" ? "hh-chip-danger" : ""}`, text: `RSVP: ${iv.candidate_response_label}` }),
+            ]),
+          ]),
+          el("div", { class: "flex gap-2 flex-wrap items-center mt-1" }, [
+            iv.meeting_link && canRsvp
+              ? el("a", { href: iv.meeting_link, target: "_blank", rel: "noopener noreferrer", class: "hh-btn hh-btn-sm hh-btn-primary", text: "Join Meeting" })
+              : null,
+            iv.location_address
+              ? el("span", { class: "text-xs text-muted", text: `📍 ${iv.location_address}` })
+              : null,
+            el("button", { type: "button", class: "hh-btn hh-btn-sm hh-btn-outline", text: "Download .ics Invite", onClick: () => downloadIcs(iv.id) }),
+            canRsvp && iv.candidate_response !== "accepted"
+              ? el("button", {
+                  type: "button",
+                  class: "hh-btn hh-btn-sm hh-btn-soft",
+                  text: "Accept",
+                  onClick: async () => {
+                    await api.post(`/applications/interviews/${iv.id}/respond/`, { response: "accepted" });
+                    toast.success("Interview accepted! Recruiter notified.");
+                    loadInterviews();
+                  },
+                })
+              : null,
+            canRsvp && iv.candidate_response !== "declined"
+              ? el("button", {
+                  type: "button",
+                  class: "hh-btn hh-btn-sm hh-btn-danger",
+                  text: "Decline",
+                  onClick: async () => {
+                    if (await confirmDialog({ title: "Decline Interview", message: `Decline "${iv.round_title}" with ${iv.company_name}?`, confirmLabel: "Decline", danger: true })) {
+                      await api.post(`/applications/interviews/${iv.id}/respond/`, { response: "declined", note: "Declined by candidate." });
+                      toast.info("Interview declined and recruiter notified.");
+                      loadInterviews();
+                    }
+                  },
+                })
+              : null,
+          ]),
+        ])
+      );
+    });
+  } catch { /* silent */ }
+}
 
 async function viewTimeline(id) {
   const { data } = await api.get(`/applications/${id}/`);
@@ -83,7 +172,7 @@ async function init() {
     );
   };
   renderTabs();
-  await load();
+  await Promise.all([loadInterviews(), load()]);
 }
 
 init();

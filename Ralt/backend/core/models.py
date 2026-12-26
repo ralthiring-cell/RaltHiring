@@ -316,3 +316,11 @@ class AuditLog(TimeStampedModel):
 
     def __str__(self) -> str:
         return f"{self.action} on {self.entity_type}:{self.entity_id}"
+
+
+# Re-export DPDP privacy models so Django migrations auto-discover them under `core`.
+from core.privacy_models import (  # noqa: E402, F401
+    AccountDeletionRequest,
+    ConsentLog,
+    DataExportRequest,
+)

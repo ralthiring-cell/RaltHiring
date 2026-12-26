@@ -2,10 +2,13 @@
  * Shared layout bootstrap: applies theme, mounts Naukri-style navbar,
  * and builds the rich multi-column RALT Hiring footer.
  */
+import { mountCookieBanner } from "../components/cookieConsent.js";
 import { mountNavbar } from "../components/navbar.js";
+import { initTelemetry } from "../core/telemetry.js";
 import { el, initTheme } from "../core/utils.js";
 
 export async function initUserPage() {
+  initTelemetry();
   initTheme();
   const navHost = document.getElementById("hh-navbar");
   if (navHost) await mountNavbar(navHost);
@@ -33,7 +36,7 @@ export async function initUserPage() {
             ]),
             col([["About us", "/user/index.html"], ["Browse Jobs", "/user/jobs.html"], ["Employer home", "/admin/login.html"], ["Companies", "/user/companies.html"]]),
             col([["Career Advice", "/user/career-advice.html"], ["Job Alerts", "/user/alerts.html"], ["Saved Jobs", "/user/saved-jobs.html"], ["My Applications", "/user/my-applications.html"]]),
-            col([["Privacy policy", "#"], ["Terms & conditions", "#"], ["Fraud alert", "/user/career-advice.html"], ["Trust & safety", "#"]]),
+            col([["Privacy policy", "/user/privacy-policy.html"], ["Terms & conditions", "/user/terms.html"], ["Privacy Center (DPDP)", "/user/privacy-center.html"], ["Assessments", "/user/assessments.html"]]),
             el("div", { class: "nh-card", style: "padding:16px;border-radius:14px;" }, [
               el("div", { class: "fw-700 text-sm", text: "Apply on the go" }),
               el("div", { class: "text-xs text-muted mt-1", text: "Real-time job updates anywhere." }),
@@ -51,4 +54,5 @@ export async function initUserPage() {
       ])
     );
   }
+  mountCookieBanner();
 }

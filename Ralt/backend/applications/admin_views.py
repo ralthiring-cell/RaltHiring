@@ -17,9 +17,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from analytics.selectors import get_scoped_company_id
+from applications.interview_views import InterviewOutputSerializer
 from applications.models import (
     Application,
     ApplicationStatusHistory,
+    Interview,
     RecruiterNote,
     ScreeningAnswer,
 )
@@ -33,6 +35,9 @@ from core.pagination import StandardPageNumberPagination
 from core.permissions import IsRecruiterOrStaff
 from core.responses import api_response
 from core.validators import StrictSerializerMixin, escape_like_wildcards
+from jobs.matching import build_snapshots_for_users, compute_job_match
+from jobs.models import JobSkill
+from profiles.assessment_models import VerifiedSkillBadge
 from profiles.services import generate_signed_resume_url
 
 
@@ -46,12 +51,40 @@ def _neutralize_csv_cell(value: object) -> str:
 
 def _scoped_apps_qs(user):
     company_id = get_scoped_company_id(user)
-    qs = Application.objects.select_related(
-        "job", "job__company", "job__location", "candidate", "resume"
-    ).order_by("-created_at")
+    qs = (
+        Application.objects.select_related(
+            "job", "job__company", "job__location", "candidate", "resume"
+        )
+        .prefetch_related(
+            Prefetch(
+                "job__skill_links",
+                queryset=JobSkill.objects.select_related("skill").order_by("-is_required", "skill__name"),
+            )
+        )
+        .order_by("-created_at")
+    )
     if company_id is not None:
         qs = qs.filter(job__company_id=company_id)
     return qs
+
+
+def _build_candidate_badges_map(user_ids: list[int]) -> dict[int, list[dict]]:
+    if not user_ids:
+        return {}
+    badges_map: dict[int, list[dict]] = {}
+    for badge in (
+        VerifiedSkillBadge.objects.select_related("skill")
+        .filter(user_id__in=set(user_ids))
+        .order_by("-best_score_pct")
+    ):
+        badges_map.setdefault(badge.user_id, []).append(
+            {
+                "skill_name": badge.skill.name,
+                "skill_slug": badge.skill.slug,
+                "best_score_pct": badge.best_score_pct,
+            }
+        )
+    return badges_map
 
 
 class AdminAppStatusInputSerializer(StrictSerializerMixin, serializers.Serializer):
@@ -85,41 +118,64 @@ class RecruiterNoteOutputSerializer(serializers.ModelSerializer):
 
 class AdminApplicationListSerializer(ApplicationListOutputSerializer):
     candidate = serializers.SerializerMethodField()
+    match = serializers.SerializerMethodField()
 
     class Meta(ApplicationListOutputSerializer.Meta):
-        fields = [*ApplicationListOutputSerializer.Meta.fields, "candidate"]
+        fields = [*ApplicationListOutputSerializer.Meta.fields, "candidate", "match"]
         read_only_fields = fields
 
     def get_candidate(self, obj: Application) -> dict:
+        badges_map = self.context.get("badges_map") or {}
         return {
             "id": obj.candidate.id,
             "full_name": obj.candidate.full_name,
             "email": obj.candidate.email,
             "phone": obj.candidate.phone,
+            "verified_badges": badges_map.get(obj.candidate_id, []),
         }
+
+    def get_match(self, obj: Application) -> dict | None:
+        snapshots = self.context.get("snapshots_map") or {}
+        snap = snapshots.get(obj.candidate_id)
+        if snap is None:
+            return None
+        return compute_job_match(obj.job, snap)
 
 
 class AdminApplicationDetailSerializer(ApplicationDetailOutputSerializer):
     candidate = serializers.SerializerMethodField()
+    match = serializers.SerializerMethodField()
     recruiter_notes = RecruiterNoteOutputSerializer(many=True, read_only=True)
+    interviews = InterviewOutputSerializer(many=True, read_only=True)
     resume_download = serializers.SerializerMethodField()
 
     class Meta(ApplicationDetailOutputSerializer.Meta):
         fields = [
             *ApplicationDetailOutputSerializer.Meta.fields,
             "candidate",
+            "match",
             "recruiter_notes",
+            "interviews",
             "resume_download",
         ]
         read_only_fields = fields
 
     def get_candidate(self, obj: Application) -> dict:
+        badges_map = self.context.get("badges_map") or {}
         return {
             "id": obj.candidate.id,
             "full_name": obj.candidate.full_name,
             "email": obj.candidate.email,
             "phone": obj.candidate.phone,
+            "verified_badges": badges_map.get(obj.candidate_id, []),
         }
+
+    def get_match(self, obj: Application) -> dict | None:
+        snapshots = self.context.get("snapshots_map") or {}
+        snap = snapshots.get(obj.candidate_id)
+        if snap is None:
+            return None
+        return compute_job_match(obj.job, snap)
 
     def get_resume_download(self, obj: Application) -> dict:
         requester_id = self.context.get("requester_id", 0)
@@ -152,7 +208,12 @@ class AdminApplicationListView(APIView):
         page = paginator.paginate_queryset(qs, request, view=self)
         meta = paginator.get_meta()
         meta["kanban_counts"] = {st: status_counts.get(st, 0) for st, _ in Application.Status.choices}
-        return api_response(AdminApplicationListSerializer(page, many=True).data, meta=meta)
+        cand_ids = [a.candidate_id for a in page]
+        ctx = {
+            "snapshots_map": build_snapshots_for_users(cand_ids),
+            "badges_map": _build_candidate_badges_map(cand_ids),
+        }
+        return api_response(AdminApplicationListSerializer(page, many=True, context=ctx).data, meta=meta)
 
 
 class AdminApplicationDetailView(APIView):
@@ -175,6 +236,12 @@ class AdminApplicationDetailView(APIView):
                     "recruiter_notes",
                     queryset=RecruiterNote.objects.select_related("author"),
                 ),
+                Prefetch(
+                    "interviews",
+                    queryset=Interview.objects.select_related(
+                        "application__job", "application__job__company", "application__candidate", "scheduled_by"
+                    ).order_by("scheduled_at", "id"),
+                ),
             )
             .filter(pk=application_id)
             .first()
@@ -182,7 +249,14 @@ class AdminApplicationDetailView(APIView):
         if app is None:
             raise NotFoundAppError("Application not found.")
         return api_response(
-            AdminApplicationDetailSerializer(app, context={"requester_id": request.user.id}).data
+            AdminApplicationDetailSerializer(
+                app,
+                context={
+                    "requester_id": request.user.id,
+                    "snapshots_map": build_snapshots_for_users([app.candidate_id]),
+                    "badges_map": _build_candidate_badges_map([app.candidate_id]),
+                },
+            ).data
         )
 
 

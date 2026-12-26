@@ -5,6 +5,7 @@ from __future__ import annotations
 from django.conf import settings
 from rest_framework import serializers
 
+from jobs.matching import compute_job_match
 from jobs.models import Job, ScreeningQuestion
 
 
@@ -26,6 +27,7 @@ class JobCardOutputSerializer(serializers.ModelSerializer):
     salary_display = serializers.CharField(read_only=True)
     is_saved = serializers.SerializerMethodField()
     has_applied = serializers.SerializerMethodField()
+    match = serializers.SerializerMethodField()
     work_mode_label = serializers.CharField(source="get_work_mode_display", read_only=True)
     job_type_label = serializers.CharField(source="get_job_type_display", read_only=True)
     experience_level_label = serializers.CharField(source="get_experience_level_display", read_only=True)
@@ -61,6 +63,7 @@ class JobCardOutputSerializer(serializers.ModelSerializer):
             "saves_count",
             "is_saved",
             "has_applied",
+            "match",
             "published_at",
             "expires_at",
         ]
@@ -99,6 +102,12 @@ class JobCardOutputSerializer(serializers.ModelSerializer):
 
     def get_has_applied(self, obj: Job) -> bool:
         return obj.id in self.context.get("applied_job_ids", set())
+
+    def get_match(self, obj: Job) -> dict | None:
+        snapshot = self.context.get("candidate_snapshot")
+        if snapshot is None:
+            return None
+        return compute_job_match(obj, snapshot)
 
     def to_representation(self, instance: Job) -> dict:
         data = super().to_representation(instance)

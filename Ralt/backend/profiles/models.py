@@ -14,9 +14,11 @@ from django.db.models import CheckConstraint, Q
 from core.models import EducationLevel, Location, Skill, SoftDeleteModel, TimeStampedModel
 
 
-def get_private_resume_storage() -> FileSystemStorage:
-    """Private filesystem storage root — never served directly by Nginx/Django."""
-    return FileSystemStorage(location=settings.PRIVATE_MEDIA_ROOT, base_url=None)
+def get_private_resume_storage():
+    """Private storage backend (S3 private bucket when enabled, else local non-public disk)."""
+    from core.storage import get_private_storage
+
+    return get_private_storage()
 
 
 def resume_upload_path(instance: Resume, filename: str) -> str:
@@ -251,3 +253,12 @@ class WorkExperience(TimeStampedModel):
 
     def __str__(self) -> str:
         return f"{self.job_title} @ {self.company_name}"
+
+
+# Re-export assessment models so Django migrations auto-discover them under `profiles`.
+from profiles.assessment_models import (  # noqa: E402, F401
+    AssessmentAttempt,
+    AssessmentQuestion,
+    SkillAssessment,
+    VerifiedSkillBadge,
+)
